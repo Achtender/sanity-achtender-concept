@@ -11,6 +11,7 @@
         "@sanity/assist": "^7.0.0",
         "@sanity/block-insert-picker": "^2.0.0",
         "@sanity/cli": "^8.39.1",
+        "@sanity/client": "^8.17.0",
         "@sanity/code-input": "^8.0.0",
         "@sanity/dashboard": "^7.0.0",
         "@sanity/image-url": "^2.2.0",
