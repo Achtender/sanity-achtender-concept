@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "build-website": {
+      "commit": "036e91c8073a7e403bc5c7fc55665758205930b6",
+      "computedHash": "5915cefc7ced2d80da8ff811b121a9f28ccd173aee77dfc6bed871f2dbe1d1b6",
+      "skillPath": "skills/build-website/SKILL.md",
+      "source": "sanitypress/skills",
+      "sourceType": "github"
+    },
+    "generate-markdown": {
+      "commit": "036e91c8073a7e403bc5c7fc55665758205930b6",
+      "computedHash": "3289e8638d743b7bb26f0169e38ec8117f4cbe47ce404458966a5d78d961fd20",
+      "skillPath": "skills/generate-markdown/SKILL.md",
+      "source": "sanitypress/skills",
+      "sourceType": "github"
+    },
+    "new-module": {
+      "commit": "036e91c8073a7e403bc5c7fc55665758205930b6",
+      "computedHash": "34235a58962ad7e94819ac67bb343da4a07444ff1455c8500428db69f076d3c4",
+      "skillPath": "skills/new-module/SKILL.md",
+      "source": "sanitypress/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
