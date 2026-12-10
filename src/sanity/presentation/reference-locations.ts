@@ -30,8 +30,8 @@ export function referenceLocations(type: string): DocumentLocationResolver {
 					title,
 					'slug': metadata.slug.current
 				},
-				'posts': *[_type == 'blog.post' && references($id)] | order(metadata.title asc) {
-					'title': metadata.title,
+				'posts': *[_type == 'blog.post' && references($id)] | order(title asc) {
+					title,
 					'slug': metadata.slug.current,
 					'category': category->slug.current
 				}
@@ -60,11 +60,11 @@ export function referenceLocations(type: string): DocumentLocationResolver {
 						const posts = result?.posts ?? []
 						const locations = [
 							...pages.map((p) => ({
-								title: p.title || 'Untitled',
+								title: p.title || 'Ohne Titel',
 								href: !p.slug || p.slug === 'index' ? '/' : `/${p.slug}`,
 							})),
 							...posts.map((p) => ({
-								title: p.title || 'Untitled',
+								title: p.title || 'Ohne Titel',
 								href:
 									p.slug && p.category
 										? `/aktuelles/${p.category}/${p.slug}`
@@ -74,7 +74,7 @@ export function referenceLocations(type: string): DocumentLocationResolver {
 
 						if (!locations.length) {
 							return {
-								message: 'Not used on any pages',
+								message: 'Wird von keiner Seite und keinem Beitrag direkt verwendet',
 								tone: 'caution' as const,
 							}
 						}

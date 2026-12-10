@@ -44,11 +44,11 @@ export default presentationTool({
 		locations: locationResolvers({
 			// global
 			site: defineLocations({
-				message: 'Global settings used on all pages',
+				message: 'Globale Einstellungen – wirken auf allen Seiten',
 				tone: 'positive',
 			}),
 			'global-module': defineLocations({
-				message: 'Modules are added to all pages in the target path',
+				message: 'Die Abschnitte erscheinen auf allen Seiten im Zielpfad',
 				tone: 'positive',
 			}),
 			// Used on...
@@ -65,7 +65,7 @@ export default presentationTool({
 			}),
 			'blog.post': defineLocations({
 				select: {
-					title: 'metadata.title',
+					title: 'title',
 					slug: 'metadata.slug.current',
 					category: 'category->slug.current',
 				},

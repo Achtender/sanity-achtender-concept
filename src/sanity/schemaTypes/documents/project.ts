@@ -11,7 +11,7 @@ export default defineType({
 	groups: [
 		{ name: 'content', title: 'Inhalt', default: true },
 		{ name: 'options', title: 'Einstellungen' },
-		{ name: 'metadata', title: 'SEO' },
+		{ name: 'metadata', title: 'URL & SEO' },
 	],
 	fields: [
 		defineField({
@@ -65,10 +65,12 @@ export default defineType({
 			name: 'publishDate',
 			title: 'Veröffentlicht am',
 			type: 'date',
+			options: { dateFormat: 'DD.MM.YYYY' },
 			group: 'options',
 		}),
 		defineField({
 			name: 'metadata',
+			title: 'URL & SEO',
 			type: 'metadata',
 			group: 'metadata',
 		}),

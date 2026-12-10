@@ -10,6 +10,13 @@ import {
 const notHome = ({ parent }: any) => parent?.variant === 'home'
 const onlyHome = ({ parent }: any) => parent?.variant !== 'home'
 
+const variants = [
+	{ title: 'Große Überschrift', value: 'display' },
+	{ title: 'Kompakte Überschrift', value: 'dense' },
+	{ title: 'Einleitungstext als Überschrift', value: 'excerpt' },
+	{ title: 'Startseite', value: 'home' },
+]
+
 export default defineModule({
 	name: 'hero',
 	title: 'Seitenkopf',
@@ -22,12 +29,7 @@ export default defineModule({
 			title: 'Darstellung',
 			type: 'string',
 			options: {
-				list: [
-					{ title: 'Große Überschrift', value: 'display' },
-					{ title: 'Kompakte Überschrift', value: 'dense' },
-					{ title: 'Einleitungstext als Überschrift', value: 'excerpt' },
-					{ title: 'Startseite', value: 'home' },
-				],
+				list: variants,
 			},
 			initialValue: 'display',
 			validation: (Rule) => Rule.required(),
@@ -96,7 +98,7 @@ export default defineModule({
 		select: { title: 'title', variant: 'variant' },
 		prepare: ({ title, variant }) => ({
 			title: blockText(title) || 'Seitenkopf',
-			subtitle: `Seitenkopf (${variant ?? 'display'})`,
+			subtitle: `Seitenkopf (${variants.find((item) => item.value === (variant ?? 'display'))?.title ?? variant})`,
 		}),
 	},
 })

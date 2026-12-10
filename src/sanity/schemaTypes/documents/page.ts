@@ -8,16 +8,19 @@ import modules from '../fragments/modules'
 
 export default defineType({
 	name: 'page',
-	title: 'Page',
+	title: 'Seite',
 	type: 'document',
 	groups: [
-		{ name: 'content', default: true },
-		{ name: 'markdown' },
-		{ name: 'metadata' },
+		{ name: 'content', title: 'Inhalt', default: true },
+		{ name: 'markdown', title: 'Markdown' },
+		{ name: 'metadata', title: 'URL & SEO' },
 	],
 	fields: [
 		defineField({
 			name: 'title',
+			title: 'Titel',
+			description:
+				'Erscheint in der Breadcrumb-Navigation und als Standard-Linktext. Den Titel für Suchmaschinen und den URL-Pfad im Tab „URL & SEO“ pflegen.',
 			type: 'string',
 			group: 'content',
 			validation: (Rule) => Rule.required(),
@@ -36,9 +39,10 @@ export default defineType({
 		}),
 		defineField({
 			name: 'markdown',
+			title: 'Markdown-Version',
 			type: 'code',
 			description:
-				'Served at <slug>.md; Leave empty to disable route generation.',
+				'Textfassung der Seite für KI-Assistenten, abrufbar unter <pfad>.md. Leer lassen, wenn es keine Markdown-Version geben soll.',
 			options: {
 				language: 'markdown',
 				languageAlternatives: [{ title: 'Markdown', value: 'markdown' }],
@@ -47,6 +51,7 @@ export default defineType({
 		}),
 		defineField({
 			name: 'metadata',
+			title: 'URL & SEO',
 			type: 'metadata',
 			group: 'metadata',
 		}),
@@ -59,7 +64,7 @@ export default defineType({
 		},
 		prepare: ({ title, slug, noIndex }) => ({
 			title,
-			subtitle: `/${slug === 'index' ? '' : slug}`,
+			subtitle: slug ? `/${slug === 'index' ? '' : slug}` : 'Kein URL-Pfad',
 			media:
 				(slug === 'index' && HomeIcon) ||
 				(slug === '404' && ErrorScreenIcon) ||
@@ -71,7 +76,7 @@ export default defineType({
 	orderings: [
 		{
 			name: 'title',
-			title: 'Title',
+			title: 'Titel',
 			by: [{ field: 'title', direction: 'asc' }],
 		},
 	],

@@ -1,8 +1,16 @@
 import { defineField, defineType, type ObjectDefinition } from 'sanity'
 import modulePreview from '@/sanity/ui/module-preview'
 
+/** German titles of the field groups shared by the modules (unless a module sets its own). */
+const GROUP_TITLES: Record<string, string> = {
+	content: 'Inhalt',
+	options: 'Optionen',
+	attributes: 'Erweitert',
+}
+
 /**
- * Object module schema: injects `module-attributes`, preview `hidden` select, and default preview component.
+ * Object module schema: injects `module-attributes`, German group titles, preview `hidden` select,
+ * and default preview component.
  */
 export default function defineModule(
 	props: Omit<ObjectDefinition, 'groups' | 'fields' | 'preview'> & {
@@ -13,10 +21,14 @@ export default function defineModule(
 ) {
 	return defineType({
 		...props,
-		groups: [...(props.groups || []), { name: 'attributes' }],
+		groups: [...(props.groups || []), { name: 'attributes' }].map((group) => ({
+			title: GROUP_TITLES[group.name],
+			...group,
+		})),
 		fields: [
 			defineField({
 				name: 'attributes',
+				title: 'Erweiterte Einstellungen',
 				type: 'module-attributes',
 				group: 'attributes',
 			}),

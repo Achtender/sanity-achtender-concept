@@ -1,5 +1,6 @@
 import { defineField, defineType } from 'sanity'
 import { EditIcon } from '@sanity/icons/Edit'
+import { formatDate } from '@/lib/format-date'
 import { imageField, richTextField } from '../fragments/fields'
 
 export default defineType({
@@ -9,8 +10,8 @@ export default defineType({
 	icon: EditIcon,
 	groups: [
 		{ name: 'content', title: 'Inhalt', default: true },
-		{ name: 'markdown' },
-		{ name: 'metadata', title: 'SEO' },
+		{ name: 'markdown', title: 'Markdown' },
+		{ name: 'metadata', title: 'URL & SEO' },
 	],
 	fields: [
 		defineField({
@@ -24,7 +25,7 @@ export default defineType({
 			name: 'heroImage',
 			title: 'Beitragsbild',
 			description:
-				'Vorschaubild in Übersichten. Wird auch beim Teilen verwendet, falls im SEO-Tab kein Bild gesetzt ist. Erscheint nicht im Beitrag selbst.',
+				'Vorschaubild in Übersichten. Wird auch beim Teilen verwendet, falls im Tab „URL & SEO“ kein Bild gesetzt ist. Erscheint nicht im Beitrag selbst.',
 			group: 'content',
 		}),
 		imageField({
@@ -38,7 +39,7 @@ export default defineType({
 			name: 'excerpt',
 			title: 'Kurzbeschreibung',
 			description:
-				'Optional. Wird als Meta-Beschreibung verwendet, falls im SEO-Tab keine gesetzt ist.',
+				'Optional. Wird als Beschreibung für Suchmaschinen verwendet, falls im Tab „URL & SEO“ keine gesetzt ist.',
 			type: 'text',
 			rows: 3,
 			group: 'content',
@@ -56,13 +57,17 @@ export default defineType({
 		defineField({
 			name: 'publishDate',
 			title: 'Veröffentlicht am',
+			description: 'Bestimmt die Reihenfolge in Übersichten (neueste zuerst).',
 			type: 'date',
+			options: { dateFormat: 'DD.MM.YYYY' },
 			group: 'content',
 		}),
 		defineField({
 			name: 'markdown',
+			title: 'Markdown-Version',
 			type: 'code',
-			description: 'Served at <slug>.md; Leave empty to disable route generation.',
+			description:
+				'Textfassung des Beitrags für KI-Assistenten, abrufbar unter <pfad>.md. Leer lassen, wenn es keine Markdown-Version geben soll.',
 			options: {
 				language: 'markdown',
 				languageAlternatives: [{ title: 'Markdown', value: 'markdown' }],
@@ -71,6 +76,7 @@ export default defineType({
 		}),
 		defineField({
 			name: 'metadata',
+			title: 'URL & SEO',
 			type: 'metadata',
 			group: 'metadata',
 		}),
@@ -78,9 +84,15 @@ export default defineType({
 	preview: {
 		select: {
 			title: 'title',
-			subtitle: 'publishDate',
+			publishDate: 'publishDate',
+			category: 'category.title',
 			media: 'heroImage',
 		},
+		prepare: ({ title, publishDate, category, media }) => ({
+			title,
+			subtitle: [formatDate(publishDate) || 'Ohne Datum', category].filter(Boolean).join(' · '),
+			media,
+		}),
 	},
 	orderings: [
 		{

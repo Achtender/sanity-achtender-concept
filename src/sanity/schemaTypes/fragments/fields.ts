@@ -75,6 +75,7 @@ const linkAnnotation = {
 		defineField({
 			name: 'href',
 			title: 'URL',
+			description: 'Z. B. https://…, /pfad/, mailto:… oder tel:…',
 			type: 'url',
 			validation: (Rule) =>
 				Rule.uri({ scheme: ['http', 'https', 'mailto', 'tel'], allowRelative: true }),
@@ -102,12 +103,12 @@ export const richTextField = ({
 				type: 'block',
 				styles:
 					variant === 'simple'
-						? [{ title: 'Normal', value: 'normal' }]
+						? [{ title: 'Absatz', value: 'normal' }]
 						: [
-								{ title: 'Normal', value: 'normal' },
-								{ title: 'H2', value: 'h2' },
-								{ title: 'H3', value: 'h3' },
-								{ title: 'H4', value: 'h4' },
+								{ title: 'Absatz', value: 'normal' },
+								{ title: 'Überschrift 2', value: 'h2' },
+								{ title: 'Überschrift 3', value: 'h3' },
+								{ title: 'Überschrift 4', value: 'h4' },
 								{ title: 'Zitat', value: 'blockquote' },
 							],
 				lists:
@@ -129,6 +130,7 @@ export const richTextField = ({
 				? [
 						defineArrayMember({
 							type: 'image',
+							title: 'Bild',
 							options: { hotspot: true, metadata: ['lqip'] },
 							fields: [
 								defineField({ name: 'alt', title: 'Alternativtext', type: 'string' }),
@@ -175,7 +177,7 @@ export const headlineField = (options: FieldOptions = {}) =>
 		of: [
 			defineArrayMember({
 				type: 'block',
-				styles: [{ title: 'Normal', value: 'normal' }],
+				styles: [{ title: 'Zeile', value: 'normal' }],
 				lists: [],
 				marks: {
 					decorators: [

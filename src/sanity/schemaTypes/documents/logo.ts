@@ -9,10 +9,12 @@ export default defineType({
 	fields: [
 		defineField({
 			name: 'title',
+			title: 'Titel',
 			type: 'string',
 		}),
 		defineField({
 			name: 'image',
+			title: 'Varianten',
 			type: 'object',
 			options: {
 				columns: 3,
@@ -20,6 +22,7 @@ export default defineType({
 			fields: [
 				defineField({
 					name: 'default',
+					title: 'Standard',
 					type: 'image',
 					options: {
 						hotspot: true,
@@ -27,7 +30,8 @@ export default defineType({
 				}),
 				defineField({
 					name: 'light',
-					description: 'On dark backgrounds',
+					title: 'Hell',
+					description: 'Für dunkle Hintergründe',
 					type: 'image',
 					options: {
 						hotspot: true,
@@ -35,7 +39,8 @@ export default defineType({
 				}),
 				defineField({
 					name: 'dark',
-					description: 'On light backgrounds',
+					title: 'Dunkel',
+					description: 'Für helle Hintergründe',
 					type: 'image',
 					options: {
 						hotspot: true,

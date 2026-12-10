@@ -29,6 +29,36 @@ export const LINK_QUERY = groq`
 	}
 `
 
+/**
+ * Path matching of `global-module` documents against the page path `$slug`
+ * (without leading/trailing slash, `index` for the home page). Matches whole
+ * segments: `leistungen` targets `leistungen` and `leistungen/…`, but not
+ * `leistungen-extra`. A trailing slash (`leistungen/`) targets only the
+ * subpages. Shared by the page query, the draft-mode banner and the Assist
+ * markdown source so they always agree.
+ */
+// @sanity-typegen-ignore
+export const GLOBAL_MODULE_EXCLUDE_QUERY = groq`
+	select(
+		defined(excludePaths) => count(excludePaths[
+			select(
+				string::split(@, '/')[-1] == '' => string::startsWith($slug, @),
+				$slug == @ || string::startsWith($slug, @ + '/')
+			)
+		]) == 0,
+		true
+	)
+`
+
+// @sanity-typegen-ignore
+export const GLOBAL_MODULE_PATH_QUERY = groq`
+	select(
+		string::split(path, '/')[-1] == '' => string::startsWith($slug, path),
+		$slug == path || string::startsWith($slug, path + '/')
+	)
+	&& ${GLOBAL_MODULE_EXCLUDE_QUERY}
+`
+
 /** Resolves the links and references of every module. */
 // @sanity-typegen-ignore
 export const MODULES_QUERY = groq`

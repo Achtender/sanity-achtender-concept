@@ -45,10 +45,7 @@ async function cachedGlobalModules({
 	if (segments.length === 3 && segments[0] === AKTUELLES_BASE) {
 		const { data } = await sanityFetch({
 			query: BLOG_POST_GLOBAL_MODULES_QUERY,
-			params: {
-				slug: segments[2],
-				blogDir: `/${segments[0]}/${segments[1]}/`,
-			},
+			params: { blogDir: `${AKTUELLES_BASE}/` },
 			perspective,
 			stega,
 		})
@@ -78,13 +75,12 @@ const PAGE_GLOBAL_MODULES_QUERY = groq`
 	}
 `
 
+// Blog posts only render the "after" modules of the `aktuelles/` entry (see the post page).
 const BLOG_POST_GLOBAL_MODULES_QUERY = groq`
 	*[
 		_type == 'global-module'
-		&& (
-			(path == '*' && ${GLOBAL_MODULE_EXCLUDE_QUERY})
-			|| path == $blogDir
-		)
+		&& path == $blogDir
+		&& count(after) > 0
 	]|order(path asc){
 		_id,
 		identifier,

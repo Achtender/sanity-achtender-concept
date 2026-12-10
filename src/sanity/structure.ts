@@ -3,6 +3,7 @@ import { CaseIcon } from '@sanity/icons/Case'
 import { DocumentIcon } from '@sanity/icons/Document'
 import { EarthGlobeIcon } from '@sanity/icons/EarthGlobe'
 import { EmptyIcon } from '@sanity/icons/Empty'
+import { InboxIcon } from '@sanity/icons/Inbox'
 import { UsersIcon } from '@sanity/icons/Users'
 import { apiVersion } from './env'
 import { singleton } from './lib/builders'
@@ -18,6 +19,16 @@ export default structureTool({
 				singleton(S, 'site').title('Website-Einstellungen').icon(EarthGlobeIcon),
 				S.documentTypeListItem('navigation').title('Navigationen'),
 				S.documentTypeListItem('form').title('Formulare'),
+				S.listItem()
+					.id('form-submissions')
+					.title('Formular-Eingänge')
+					.icon(InboxIcon)
+					.schemaType('form.submission')
+					.child(
+						S.documentTypeList('form.submission')
+							.title('Formular-Eingänge')
+							.defaultOrdering([{ field: 'submittedAt', direction: 'desc' }]),
+					),
 				S.documentTypeListItem('global-module').title('Globale Abschnitte'),
 				S.documentTypeListItem('redirect').title('Weiterleitungen'),
 

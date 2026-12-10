@@ -12,7 +12,7 @@ export default function (
 			<Box flex={1}>{render}</Box>
 
 			{props.hidden ? (
-				<Badge padding={2} marginRight={2}>
+				<Badge padding={2} marginRight={2} title="Ausgeblendet">
 					<VscEyeClosed />
 				</Badge>
 			) : (

@@ -16,6 +16,7 @@
     "@sanity/dashboard": "^7.0.0",
     "@sanity/icons": "5.4.0",
     "@sanity/image-url": "^2.2.0",
+    "@sanity/locale-de-de": "1.1.39",
     "@sanity/ui": "4.4.14",
     "@sanity/vision": "^6.27.0",
     "@tailwindcss/typography": "^0.5.20",

@@ -1,11 +1,23 @@
 ﻿import { groq } from 'next-sanity'
 import type { SITE_QUERY_RESULT } from '@/sanity/types'
-import { DOC_PATH_QUERY, LINK_QUERY, MODULES_QUERY } from './fragments'
+import {
+	DOC_PATH_QUERY,
+	GLOBAL_MODULE_EXCLUDE_QUERY,
+	GLOBAL_MODULE_PATH_QUERY,
+	LINK_QUERY,
+	MODULES_QUERY,
+} from './fragments'
 import { sanityFetch, type DynamicFetchOptions } from './live'
 
 /* fragments */
 
-export { DOC_PATH_QUERY, LINK_QUERY, MODULES_QUERY }
+export {
+	DOC_PATH_QUERY,
+	GLOBAL_MODULE_EXCLUDE_QUERY,
+	GLOBAL_MODULE_PATH_QUERY,
+	LINK_QUERY,
+	MODULES_QUERY,
+}
 
 // @sanity-typegen-ignore
 const NAVIGATION_QUERY = groq`
@@ -28,18 +40,6 @@ const SITE_QUERY = groq`*[_type == 'site'][0]{
 	},
 	projectBadgeLink{ ${LINK_QUERY} },
 }`
-
-export const GLOBAL_MODULE_EXCLUDE_QUERY = groq`
-	select(
-		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,
-		true
-	)
-`
-
-export const GLOBAL_MODULE_PATH_QUERY = groq`
-	string::startsWith($slug, path)
-	&& ${GLOBAL_MODULE_EXCLUDE_QUERY}
-`
 
 /** Fields of a post card (see `ui/cards/post-card.tsx`). */
 // @sanity-typegen-ignore

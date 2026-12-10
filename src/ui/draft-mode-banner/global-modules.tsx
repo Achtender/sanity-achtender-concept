@@ -25,7 +25,7 @@ export default function GlobalModules() {
 
 	return (
 		<li className="mt-[.5lh] border-t border-current/15 pt-[.5lh]">
-			<p>Global modules on this page:</p>
+			<p>Globale Abschnitte auf dieser Seite:</p>
 
 			<ul className="list-disc ps-[2ch]">
 				{items.map(({ _id, identifier, path }) => (
@@ -43,7 +43,7 @@ export default function GlobalModules() {
 								path: 'identifier',
 							}).toString()}
 						>
-							{identifier || path || 'Untitled'}
+							{identifier || path || 'Ohne Bezeichnung'}
 						</a>
 					</li>
 				))}

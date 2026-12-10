@@ -4,6 +4,13 @@ import defineModule from '@/sanity/schemaTypes/fragments/define-module'
 import { count } from '@/lib/utils'
 import { linkField } from '@/sanity/schemaTypes/fragments/fields'
 
+const layouts = [
+	{ title: 'Versetzte Paare', value: 'pairs' },
+	{ title: 'Ein großes Bild', value: 'single' },
+	{ title: 'Drei nebeneinander', value: 'row' },
+	{ title: 'Scrollbare Leiste (z. B. Website-Screenshots)', value: 'strip' },
+]
+
 export default defineModule({
 	name: 'gallery',
 	title: 'Bilder',
@@ -15,12 +22,7 @@ export default defineModule({
 			title: 'Anordnung',
 			type: 'string',
 			options: {
-				list: [
-					{ title: 'Versetzte Paare', value: 'pairs' },
-					{ title: 'Ein großes Bild', value: 'single' },
-					{ title: 'Drei nebeneinander', value: 'row' },
-					{ title: 'Scrollbare Leiste (z. B. Website-Screenshots)', value: 'strip' },
-				],
+				list: layouts,
 			},
 			initialValue: 'pairs',
 		}),
@@ -43,6 +45,7 @@ export default defineModule({
 			of: [
 				defineArrayMember({
 					type: 'image',
+					title: 'Bild',
 					options: { hotspot: true, metadata: ['lqip'] },
 					fields: [defineField({ name: 'alt', title: 'Alternativtext', type: 'string' })],
 				}),
@@ -54,7 +57,7 @@ export default defineModule({
 		select: { label: 'label', layout: 'layout', images: 'images', media: 'images.0' },
 		prepare: ({ label, layout, images, media }) => ({
 			title: label || count(images, 'Bild', 'Bilder'),
-			subtitle: `Bilder (${layout ?? 'pairs'})`,
+			subtitle: `Bilder (${layouts.find((item) => item.value === (layout ?? 'pairs'))?.title ?? layout})`,
 			media,
 		}),
 	},

@@ -8,6 +8,7 @@
 import { defineConfig } from 'sanity'
 import { assist } from '@sanity/assist'
 import { codeInput } from '@sanity/code-input'
+import { deDELocale } from '@sanity/locale-de-de'
 import {
 	dashboardTool,
 	projectInfoWidget,
@@ -35,6 +36,8 @@ export default defineConfig({
 	// Add and edit the content schema in the './sanity/schemaTypes' folder
 	schema,
 	plugins: [
+		// German Studio interface (buttons, menus, built-in validation messages)
+		deDELocale(),
 		structure,
 		presentation,
 		dashboardTool({

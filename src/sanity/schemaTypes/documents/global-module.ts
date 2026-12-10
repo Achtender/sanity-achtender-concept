@@ -3,41 +3,61 @@ import { CubeIcon } from '@sanity/icons/Cube'
 import { count } from '@/lib/utils'
 import modules from '../fragments/modules'
 
+/** `leistungen`, `leistungen/webdesign` or `leistungen/` (subpages only) — never a leading slash. */
+const EXCLUDE_PATH = /^[a-z0-9_-]+(\/[a-z0-9_-]+)*\/?$/
+const PATH = /^(\*|[a-z0-9_-]+(\/[a-z0-9_-]+)*\/?)$/
+
 export default defineType({
 	name: 'global-module',
-	title: 'Global module',
+	title: 'Globaler Abschnitt',
 	type: 'document',
 	icon: CubeIcon,
 	fieldsets: [
 		{
 			name: 'path',
+			title: 'Zielseiten',
 			description:
-				'Use * to target all pages. A trailing slash (.../) excludes the parent path.',
+				'Gilt für Seiten, nicht für Projekte. Beiträge zeigen nur die „Abschnitte danach“ eines Eintrags mit dem Pfad „aktuelles/“.',
 			options: { columns: 2 },
 		},
 	],
 	fields: [
 		defineField({
 			name: 'identifier',
+			title: 'Bezeichnung',
+			description: 'Nur zur Orientierung im Studio.',
 			type: 'string',
 		}),
 		defineField({
 			name: 'path',
-			title: 'Target path',
+			title: 'Pfad',
+			description:
+				'* = alle Seiten. „leistungen“ = die Seite /leistungen/ und alle ihre Unterseiten. Mit „/“ am Ende („leistungen/“) nur die Unterseiten. Ohne „/“ am Anfang.',
 			type: 'string',
-			placeholder: 'e.g. *, foo/bar, blog/, etc.',
-			validation: (Rule) => Rule.regex(/^(\*|[a-z0-9-_/]+\/?)$/),
+			placeholder: 'z. B. *, leistungen, aktuelles/',
+			validation: (Rule) =>
+				Rule.regex(PATH).error(
+					'Nur Kleinbuchstaben, Ziffern, „-“ und „_“, Ebenen mit „/“ getrennt, ohne „/“ am Anfang – oder * für alle Seiten.',
+				),
 			fieldset: 'path',
 		}),
 		defineField({
 			name: 'excludePaths',
-			title: 'Paths to exclude',
+			title: 'Ausgenommene Pfade',
+			description:
+				'Diese Seiten und ihre Unterseiten zeigen die Abschnitte nicht. Gleiche Schreibweise wie beim Pfad.',
 			type: 'array',
 			of: [
 				defineArrayMember({
 					type: 'string',
-					placeholder: 'e.g. foo/bar, blog/, etc.',
-					validation: (Rule) => Rule.required(),
+					title: 'Pfad',
+					placeholder: 'z. B. leistungen/archiv',
+					validation: (Rule) => [
+						Rule.required(),
+						Rule.regex(EXCLUDE_PATH).error(
+							'Nur Kleinbuchstaben, Ziffern, „-“ und „_“, Ebenen mit „/“ getrennt, ohne „/“ am Anfang.',
+						),
+					],
 				}),
 			],
 			fieldset: 'path',
@@ -45,12 +65,14 @@ export default defineType({
 		defineField({
 			...modules(),
 			name: 'before',
-			description: 'Added before all page modules',
+			title: 'Abschnitte davor',
+			description: 'Erscheinen vor den Abschnitten der Seite.',
 		}),
 		defineField({
 			...modules(),
 			name: 'after',
-			description: 'Added after all page modules',
+			title: 'Abschnitte danach',
+			description: 'Erscheinen nach den Abschnitten der Seite.',
 		}),
 	],
 	preview: {
@@ -61,10 +83,10 @@ export default defineType({
 			after: 'after',
 		},
 		prepare: ({ identifier, path, before, after }) => {
-			const modules = count([...(before ?? []), ...(after ?? [])], 'module')
+			const modules = count([...(before ?? []), ...(after ?? [])], 'Abschnitt', 'Abschnitte')
 			return {
 				title: identifier ? `${identifier} (${modules})` : modules,
-				subtitle: path,
+				subtitle: path === '*' ? 'Alle Seiten' : path ? `/${path}` : 'Kein Pfad',
 			}
 		},
 	},

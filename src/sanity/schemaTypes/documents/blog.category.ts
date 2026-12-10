@@ -1,5 +1,6 @@
 import { defineField, defineType } from 'sanity'
 import { TagIcon } from '@sanity/icons/Tag'
+import { SLUG_SEGMENT, slugifyDe } from '@/sanity/lib/slugify'
 
 export default defineType({
 	name: 'blog.category',
@@ -17,9 +18,18 @@ export default defineType({
 		}),
 		defineField({
 			name: 'slug',
+			title: 'URL-Pfad',
+			description: 'Ergibt die Adresse der Übersichtsseite, z. B. „blog“ → /aktuelles/blog/.',
 			type: 'slug',
-			options: { source: 'title' },
-			validation: (Rule) => Rule.required(),
+			options: { source: 'title', slugify: (input: string) => slugifyDe(input) },
+			validation: (Rule) => [
+				Rule.required(),
+				Rule.custom((slug) =>
+					!slug?.current || SLUG_SEGMENT.test(slug.current)
+						? true
+						: 'Nur Kleinbuchstaben, Ziffern und Bindestriche, ohne „/“ und Leerzeichen.',
+				),
+			],
 		}),
 		defineField({
 			name: 'archiveTitle',

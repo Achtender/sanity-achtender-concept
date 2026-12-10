@@ -8,6 +8,12 @@ const is =
 	({ parent }: any) =>
 		!check(parent ?? {})
 
+const sources = [
+	{ title: 'Projekte', value: 'projects' },
+	{ title: 'Beiträge', value: 'posts' },
+	{ title: 'Kunden', value: 'customers' },
+]
+
 export default defineModule({
 	name: 'collection-feed',
 	title: 'Übersicht (Projekte, Beiträge, Kunden)',
@@ -20,11 +26,7 @@ export default defineModule({
 			title: 'Inhalt',
 			type: 'string',
 			options: {
-				list: [
-					{ title: 'Projekte', value: 'projects' },
-					{ title: 'Beiträge', value: 'posts' },
-					{ title: 'Kunden', value: 'customers' },
-				],
+				list: sources,
 				layout: 'radio',
 			},
 			initialValue: 'projects',
@@ -155,7 +157,7 @@ export default defineModule({
 		select: { heading: 'heading', source: 'source' },
 		prepare: ({ heading, source }) => ({
 			title: heading || 'Übersicht',
-			subtitle: `Übersicht (${source ?? 'projects'})`,
+			subtitle: `Übersicht (${sources.find((item) => item.value === (source ?? 'projects'))?.title ?? source})`,
 		}),
 	},
 })

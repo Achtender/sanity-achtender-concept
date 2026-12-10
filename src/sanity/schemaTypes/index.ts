@@ -23,6 +23,7 @@ import blogCategory from './documents/blog.category'
 import blogPost from './documents/blog.post'
 import customer from './documents/customer'
 import form from './documents/form'
+import formSubmission from './documents/form.submission'
 import globalModule from './documents/global-module'
 import logo from './documents/logo'
 import navigation from './documents/navigation'
@@ -46,6 +47,7 @@ export const schema: SchemaPluginOptions = {
 		project,
 		redirect,
 		form,
+		formSubmission,
 		// references
 		blogCategory,
 		customer,
@@ -80,7 +82,8 @@ export const schema: SchemaPluginOptions = {
 	],
 
 	templates: (templates) =>
-		templates.filter(({ schemaType }) => !singletonTypes.includes(schemaType)),
+		templates.filter(({ schemaType }) => !noCreateTypes.includes(schemaType)),
 }
 
-const singletonTypes = ['site']
+// singletons, and submissions (created by the form API only)
+const noCreateTypes = ['site', 'form.submission']

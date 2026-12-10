@@ -80,7 +80,7 @@ export function useGenerateMarkdownAction(props: AssistFieldActionProps) {
 		if (!isMarkdownAssistPath(path)) return undefined
 
 		return defineAssistFieldAction({
-			title: 'Generate markdown',
+			title: 'Markdown erzeugen',
 			icon: ComposeSparklesIcon,
 			onAction: async () => {
 				const doc = getDocumentValue() as MarkdownDoc
@@ -89,9 +89,9 @@ export function useGenerateMarkdownAction(props: AssistFieldActionProps) {
 				if (!slug) {
 					pushToast({
 						status: 'warning',
-						title: 'Missing slug',
+						title: 'URL-Pfad fehlt',
 						description:
-							'Set metadata.slug before generating markdown so permalinks and the .md filename resolve correctly.',
+							'Bitte zuerst im Tab „URL & SEO“ einen URL-Pfad festlegen, damit Links und der Dateiname der Markdown-Version stimmen.',
 					})
 					return
 				}
@@ -104,7 +104,7 @@ export function useGenerateMarkdownAction(props: AssistFieldActionProps) {
 				if (!source) {
 					pushToast({
 						status: 'error',
-						title: 'Could not load document source',
+						title: 'Inhalt des Dokuments konnte nicht geladen werden',
 					})
 					return
 				}

@@ -74,9 +74,27 @@ const nextConfig: NextConfig = {
 			}`,
 		)
 
+		// One broken redirect document must not fail the whole build: Next.js rejects
+		// sources that don't start with `/` and empty destinations (e.g. a target without slug).
+		const validRedirects = (
+			sanityRedirects as { source?: string; destination?: string | null; permanent: boolean }[]
+		).filter((redirect): redirect is { source: string; destination: string; permanent: boolean } => {
+			const valid =
+				typeof redirect.source === 'string' &&
+				redirect.source.startsWith('/') &&
+				typeof redirect.destination === 'string' &&
+				redirect.destination.length > 0
+			if (!valid) {
+				console.warn(
+					`Skipping invalid redirect from Sanity: ${JSON.stringify(redirect)}`,
+				)
+			}
+			return valid
+		})
+
 		return [
 			{ source: '/index', destination: '/', permanent: true },
-			...sanityRedirects,
+			...validRedirects,
 		]
 	},
 }

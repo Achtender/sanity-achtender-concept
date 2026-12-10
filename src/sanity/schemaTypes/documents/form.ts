@@ -49,9 +49,31 @@ export default defineType({
 						defineField({
 							name: 'name',
 							title: 'Name (technisch)',
-							description: 'Kleinbuchstaben ohne Leerzeichen, z. B. „email“.',
+							description:
+								'Eindeutiger Feldname für die Auswertung: Kleinbuchstaben ohne Leerzeichen, z. B. „email“.',
 							type: 'string',
 							hidden: isMessage,
+							validation: (Rule) =>
+								Rule.custom((name: string | undefined, context) => {
+									const parent = context.parent as { kind?: string; _key?: string } | undefined
+									if (parent?.kind === 'message') return true
+									if (!name) return 'Bitte einen technischen Namen angeben.'
+									if (!/^[a-z][a-z0-9_-]*$/.test(name)) {
+										return 'Nur Kleinbuchstaben, Ziffern, „-“ und „_“, beginnend mit einem Buchstaben.'
+									}
+									const fields = (context.document?.fields ?? []) as {
+										_key?: string
+										kind?: string
+										name?: string
+									}[]
+									const taken = fields.some(
+										(field) =>
+											field._key !== parent?._key &&
+											field.kind !== 'message' &&
+											field.name === name,
+									)
+									return taken ? 'Dieser Name wird in diesem Formular bereits verwendet.' : true
+								}),
 						}),
 						defineField({ name: 'label', title: 'Beschriftung', type: 'string', hidden: isMessage }),
 						defineField({ name: 'placeholder', title: 'Platzhalter', type: 'string', hidden: isMessage }),

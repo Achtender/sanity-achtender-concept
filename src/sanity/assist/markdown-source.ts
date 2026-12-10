@@ -2,22 +2,15 @@ import { getImageAsset, isImageSource } from '@sanity/asset-utils'
 import groq from 'groq'
 import { AKTUELLES_BASE } from '@/lib/paths'
 import { dataset, projectId } from '@/sanity/env'
-import { LINK_QUERY, MODULES_QUERY } from '@/sanity/lib/fragments'
+// Imported from fragments.ts (not queries.ts) so this Studio module does not pull in next/headers via live.ts.
+import {
+	GLOBAL_MODULE_EXCLUDE_QUERY,
+	GLOBAL_MODULE_PATH_QUERY,
+	LINK_QUERY,
+	MODULES_QUERY,
+} from '@/sanity/lib/fragments'
 
 const PROJECT = { projectId, dataset } as const
-
-// Mirrored from queries.ts so this Studio module does not import next/headers via live.ts.
-const GLOBAL_MODULE_EXCLUDE_QUERY = groq`
-	select(
-		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,
-		true
-	)
-`
-
-const GLOBAL_MODULE_PATH_QUERY = groq`
-	string::startsWith($slug, path)
-	&& ${GLOBAL_MODULE_EXCLUDE_QUERY}
-`
 
 const BLOG_CONTENT_QUERY = groq`
 	content[]{
@@ -54,11 +47,9 @@ export const MARKDOWN_SOURCE_QUERY = groq`
 		_type == 'blog.post' => {
 			${BLOG_CONTENT_QUERY},
 			publishDate,
+			// same as the live post page: only the "after" modules of the 'aktuelles/' entry
 			'modules': (
-				*[_type == 'global-module' && path == '*' && ${GLOBAL_MODULE_EXCLUDE_QUERY}].before[]{ ${MODULES_QUERY} }
-				+ *[_type == 'global-module' && path == $blogDir].before[]{ ${MODULES_QUERY} }
-				+ *[_type == 'global-module' && path == $blogDir].after[]{ ${MODULES_QUERY} }
-				+ *[_type == 'global-module' && path == '*' && ${GLOBAL_MODULE_EXCLUDE_QUERY}].after[]{ ${MODULES_QUERY} }
+				*[_type == 'global-module' && path == $blogDir].after[]{ ${MODULES_QUERY} }
 			)[attributes.hidden != true]
 		}
 	}
@@ -129,7 +120,7 @@ export async function fetchMarkdownSource(
 	const data = await client.fetch(MARKDOWN_SOURCE_QUERY, {
 		id,
 		slug,
-		blogDir: `/${AKTUELLES_BASE}/`,
+		blogDir: `${AKTUELLES_BASE}/`,
 	})
 
 	if (!data) return null

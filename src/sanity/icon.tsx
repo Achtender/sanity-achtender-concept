@@ -7,8 +7,8 @@ export default function () {
 				objectFit: 'cover',
 				color: 'transparent',
 			}}
-			src="/favicon.ico"
-			alt="SanityPress"
+			src="/favicon.png"
+			alt="Achtender"
 		/>
 	)
 }

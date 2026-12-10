@@ -43,7 +43,7 @@ const dirItem = (S: StructureBuilder, dir: string) =>
 				.menuItems([
 					S.orderingMenuItem({
 						name: 'path',
-						title: 'Path',
+						title: 'Pfad',
 						by: [{ field: 'metadata.slug.current', direction: 'asc' }],
 					}),
 					...(S.documentTypeList('page').getMenuItems() ?? []),
@@ -70,7 +70,7 @@ const rootItem = (S: StructureBuilder) =>
 				.menuItems([
 					S.orderingMenuItem({
 						name: 'path',
-						title: 'Path',
+						title: 'Pfad',
 						by: [{ field: 'metadata.slug.current', direction: 'asc' }],
 					}),
 					...(S.documentTypeList('page').getMenuItems() ?? []),
@@ -83,7 +83,7 @@ export function pageDirectoriesListItem(
 ) {
 	return S.listItem()
 		.id('page-directories')
-		.title('Directories')
+		.title('Seiten nach Pfad')
 		.child(() =>
 			documentStore
 				.listenQuery(
@@ -94,7 +94,7 @@ export function pageDirectoriesListItem(
 				.pipe(
 					map((pages: { slug: string }[]) =>
 						S.list()
-							.title('Directories')
+							.title('Seiten nach Pfad')
 							.items([
 								rootItem(S),
 								...getUniqueDirs(pages.map((p) => p.slug)).map((dir) =>

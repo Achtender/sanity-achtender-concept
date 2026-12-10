@@ -3,17 +3,19 @@ import { UsersIcon } from '@sanity/icons/Users'
 
 export default defineType({
 	name: 'customer',
-	title: 'Customer',
+	title: 'Kunde',
 	type: 'document',
 	icon: UsersIcon,
 	fields: [
 		defineField({
 			name: 'name',
+			title: 'Name',
 			type: 'string',
 			validation: (Rule) => Rule.required(),
 		}),
 		defineField({
 			name: 'logo',
+			title: 'Logo',
 			type: 'image',
 			options: {
 				hotspot: true,
@@ -21,6 +23,7 @@ export default defineType({
 			fields: [
 				defineField({
 					name: 'alt',
+					title: 'Alternativtext',
 					type: 'string',
 				}),
 			],
@@ -45,6 +48,7 @@ export default defineType({
 		defineField({
 			name: 'order',
 			title: 'Reihenfolge',
+			description: 'Kleinere Zahlen stehen in Übersichten weiter vorne.',
 			type: 'number',
 		}),
 	],
@@ -56,7 +60,7 @@ export default defineType({
 		},
 		prepare: ({ title, media, featured }) => ({
 			title,
-			subtitle: featured ? 'Featured' : undefined,
+			subtitle: featured ? 'Markiert' : undefined,
 			media,
 		}),
 	},

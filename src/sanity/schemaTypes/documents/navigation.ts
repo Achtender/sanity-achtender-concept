@@ -12,6 +12,8 @@ export default defineType({
 	fields: [
 		defineField({
 			name: 'title',
+			title: 'Titel',
+			description: 'Nur zur Orientierung im Studio. Wo die Navigation erscheint, wird in den Website-Einstellungen festgelegt.',
 			type: 'string',
 			validation: (Rule) => Rule.required(),
 		}),
@@ -28,18 +30,18 @@ export default defineType({
 			items: 'items',
 		},
 		prepare: ({ title, items }) => {
-			const t = title.toLowerCase()
+			const t = (title ?? '').toLowerCase()
 
 			return {
 				title,
-				subtitle: count(items),
-				media: t.includes('social')
+				subtitle: count(items, 'Link', 'Links'),
+				media: /social/.test(t)
 					? IoShareSocialOutline
-					: t.includes('header')
+					: /haupt|kopf|header/.test(t)
 						? VscLayoutMenubar
-						: t.includes('footer')
+						: /fuß|fuss|footer/.test(t)
 							? VscLayoutPanelOff
-							: t.includes('legal')
+							: /recht|legal/.test(t)
 								? BillIcon
 								: null,
 			}

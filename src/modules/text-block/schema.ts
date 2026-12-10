@@ -9,6 +9,13 @@ import {
 	toneField,
 } from '@/sanity/schemaTypes/fragments/fields'
 
+const layouts = [
+	{ title: 'Überschrift links, Text rechts', value: 'sideHeading' },
+	{ title: 'Kleines Label links, Überschrift und Text rechts', value: 'sideLabel' },
+	{ title: 'Überschrift links (ein Drittel), Spalten rechts', value: 'split' },
+	{ title: 'Überschrift über dem Text', value: 'stacked' },
+]
+
 export default defineModule({
 	name: 'text-block',
 	title: 'Text',
@@ -21,12 +28,7 @@ export default defineModule({
 			title: 'Aufteilung',
 			type: 'string',
 			options: {
-				list: [
-					{ title: 'Überschrift links, Text rechts', value: 'sideHeading' },
-					{ title: 'Kleines Label links, Überschrift und Text rechts', value: 'sideLabel' },
-					{ title: 'Überschrift links (ein Drittel), Spalten rechts', value: 'split' },
-					{ title: 'Überschrift über dem Text', value: 'stacked' },
-				],
+				list: layouts,
 			},
 			initialValue: 'sideHeading',
 			group: 'content',
@@ -80,6 +82,7 @@ export default defineModule({
 			of: [
 				defineArrayMember({
 					type: 'image',
+					title: 'Bild',
 					options: { hotspot: true, metadata: ['lqip'] },
 					fields: [defineField({ name: 'alt', title: 'Alternativtext', type: 'string' })],
 				}),
@@ -92,7 +95,7 @@ export default defineModule({
 		select: { heading: 'heading', label: 'label', layout: 'layout' },
 		prepare: ({ heading, label, layout }) => ({
 			title: heading || label || 'Text',
-			subtitle: `Text (${layout ?? 'sideHeading'})`,
+			subtitle: `Text (${layouts.find((item) => item.value === (layout ?? 'sideHeading'))?.title ?? layout})`,
 		}),
 	},
 })

@@ -2,7 +2,7 @@
 
 import * as Dialog from '@radix-ui/react-dialog'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { CMSLink, resolveHref, type ResolvedLink } from '@/ui/cms-link'
 
@@ -68,6 +68,46 @@ export function SiteNavigation({ mainNav, menuNav, cta }: Props) {
 
 	const close = () => setOpen(false)
 
+	// Pin the close button exactly on top of the trigger. The scroll lock applied
+	// while the dialog is open hides the scrollbar and compensates body spacing,
+	// which browsers handle differently — so measure instead of relying on CSS.
+	const triggerRef = useRef<HTMLButtonElement>(null)
+	const closeRef = useRef<HTMLButtonElement>(null)
+	const [offset, setOffset] = useState({ x: 0, y: 0 })
+
+	useLayoutEffect(() => {
+		if (!open) {
+			setOffset({ x: 0, y: 0 })
+			return
+		}
+
+		let frame = 0
+		const align = () => {
+			const trigger = triggerRef.current?.getBoundingClientRect()
+			const closeBtn = closeRef.current?.getBoundingClientRect()
+			if (!trigger || !closeBtn) return
+			setOffset((prev) => {
+				const x = prev.x + (trigger.left - closeBtn.left)
+				const y = prev.y + (trigger.top - closeBtn.top)
+				return Math.abs(x - prev.x) < 0.5 && Math.abs(y - prev.y) < 0.5
+					? prev
+					: { x, y }
+			})
+		}
+		const schedule = () => {
+			cancelAnimationFrame(frame)
+			frame = requestAnimationFrame(align)
+		}
+
+		align()
+		schedule() // re-measure once the scroll lock styles have been applied
+		window.addEventListener('resize', schedule)
+		return () => {
+			cancelAnimationFrame(frame)
+			window.removeEventListener('resize', schedule)
+		}
+	}, [open])
+
 	const renderItems = (items: ResolvedLink[], className: string) => (
 		<ul className={className}>
 			{items.map((link, index) => {
@@ -88,7 +128,10 @@ export function SiteNavigation({ mainNav, menuNav, cta }: Props) {
 	)
 
 	return (
-		<nav aria-label="Hauptnavigation" className="flex flex-row items-center gap-6">
+		<nav
+			aria-label="Hauptnavigation"
+			className="flex flex-row items-center gap-6"
+		>
 			{mainNav?.length ? (
 				<ul className="hidden flex-row gap-6 lg:flex">
 					{mainNav.map((link, index) => {
@@ -108,24 +151,27 @@ export function SiteNavigation({ mainNav, menuNav, cta }: Props) {
 			) : null}
 
 			<Dialog.Root open={open} onOpenChange={setOpen}>
-				<Dialog.Trigger className={roundButton}>
+				<Dialog.Trigger ref={triggerRef} className={roundButton}>
 					<MenuIcon open={open} />
 					<span className="sr-only">Menü öffnen</span>
 				</Dialog.Trigger>
 
 				<Dialog.Portal>
-					<Dialog.Overlay className="fixed inset-0 z-40 bg-black/10 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+					<Dialog.Overlay className="data-[state=open]:animate-in data-[state=open]:fade-in-0 fixed inset-0 z-40 bg-black/10" />
 					<Dialog.Content
 						aria-describedby={undefined}
 						className="pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center outline-none"
 					>
 						<div className="wp-row items-end pt-[3px]">
-							<div className="pointer-events-auto -mr-2 w-60 max-w-[calc(100vw-20px)] rounded-xl bg-white pt-2 pr-2 shadow-sm">
+							<div
+								className="pointer-events-auto -mr-2 w-60 max-w-[calc(100vw-20px)] min-w-max rounded-xl bg-white pt-2 pr-2 shadow-sm"
+								style={{ translate: `${offset.x}px ${offset.y}px` }}
+							>
 								<div className="flex flex-row items-center justify-between gap-4 pt-2 pr-2 pl-8">
 									<Dialog.Title>
 										<span className="font-heading sr-only">Menü</span>
 									</Dialog.Title>
-									<Dialog.Close className={roundButton}>
+									<Dialog.Close ref={closeRef} className={roundButton}>
 										<MenuIcon open={open} />
 										<span className="sr-only">Menü schließen</span>
 									</Dialog.Close>
@@ -133,12 +179,14 @@ export function SiteNavigation({ mainNav, menuNav, cta }: Props) {
 
 								<nav
 									aria-label="Menü"
-									className="animate-nav-fade-in-up flex w-full flex-col gap-6 pb-6 pl-8"
+									className="animate-nav-fade-in-up flex w-full flex-col gap-6 pr-4 pb-6 pl-8"
 								>
 									{mainNav?.length
 										? renderItems(mainNav, 'flex flex-col gap-1 lg:hidden')
 										: null}
-									{menuNav?.length ? renderItems(menuNav, 'flex flex-col gap-0') : null}
+									{menuNav?.length
+										? renderItems(menuNav, 'flex flex-col gap-0')
+										: null}
 									{cta ? <CMSLink link={cta} onClick={close} /> : null}
 								</nav>
 							</div>
