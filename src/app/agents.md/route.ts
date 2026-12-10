@@ -1,9 +1,5 @@
-import { getAgentDirections } from '@/lib/agent-directions'
+import { NextResponse } from 'next/server'
 
-export async function GET() {
-	const body = await getAgentDirections()
-
-	return new Response(body, {
-		headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
-	})
+export async function GET(request: Request) {
+	return NextResponse.redirect(new URL('/llms.txt', request.url), 308)
 }

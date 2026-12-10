@@ -74,6 +74,15 @@ export default defineType({
 			type: 'metadata',
 			group: 'metadata',
 		}),
+		defineField({
+			name: 'markdown',
+			title: 'Markdown (für KI)',
+			description:
+				'Textfassung des Projekts für KI-Assistenten, abrufbar unter <pfad>.md. Leer lassen, wenn es keine Markdown-Version geben soll.',
+			type: 'code',
+			options: { language: 'markdown' },
+			group: 'metadata',
+		}),
 	],
 	preview: {
 		select: {

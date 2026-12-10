@@ -1,30 +1,21 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
 /**
- * Named AI agents/crawlers that should receive Markdown instead of HTML.
+ * Serve Markdown to clients that explicitly ask for it via content negotiation.
  *
- * Deliberately an allowlist: generic terms like `bot|crawl|spider` would also
- * match search engine crawlers (Googlebot, Bingbot, DuckDuckBot, Applebot,
- * YandexBot, Baiduspider, …), which must always get full HTML to be indexed.
- * `Google-Extended` is a robots.txt token, not a user agent, so it's omitted.
+ * We intentionally do NOT rewrite based on user-agent sniffing. The markdown
+ * route only serves pages that have a curated `markdown` field, so blind
+ * rewrites would return 404s to AI crawlers for most of the site (including
+ * projects and category pages). Crawlers get the full HTML; the markdown
+ * copies are discoverable via `alternates` link tags and `/llms.txt`.
  *
- * HTML:
- *   Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)
- *   Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)
- *   Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
- * Markdown:
- *   Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)
- *   Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)
+ * Example:
+ *   Accept: text/markdown  -> /api/md/<path>
  *
  * See src/proxy.test.ts.
  */
-export const AI_AGENT =
-	/gptbot|chatgpt-user|oai-searchbot|claudebot|claude-user|claude-searchbot|claude-web|anthropic-ai|perplexitybot|perplexity-user|ccbot/i
-
 export function proxy(req: NextRequest) {
-	const wantsMd =
-		req.headers.get('accept')?.includes('text/markdown') ||
-		AI_AGENT.test(req.headers.get('user-agent') ?? '')
+	const wantsMd = req.headers.get('accept')?.includes('text/markdown')
 	if (!wantsMd) return
 
 	const { pathname } = req.nextUrl
@@ -32,7 +23,7 @@ export function proxy(req: NextRequest) {
 	url.pathname = `/api/md${pathname === '/' ? '/index' : pathname}`
 
 	const res = NextResponse.rewrite(url)
-	res.headers.append('Vary', 'Accept, User-Agent')
+	res.headers.append('Vary', 'Accept')
 	return res
 }
 

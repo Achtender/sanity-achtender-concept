@@ -1,23 +1,46 @@
 import { groq } from 'next-sanity'
-import { ROUTES } from '@/lib/env'
-import { client } from '@/sanity/lib/client'
-import type { AGENT_DIRECTIONS_QUERY_RESULT } from '@/sanity/types'
+import { AKTUELLES_BASE, PROJECTS_BASE } from '@/lib/paths'
+import { sanityFetchMetadata } from '@/sanity/lib/live'
+
+type AgentItem = {
+	title: string | null
+	slug: unknown // typed `unknown` by typegen when built from a GROQ param
+	description: string | null
+}
+
+type AgentDirectionsData = {
+	site: { title?: string | null; description?: string | null } | null
+	home: { description?: string | null } | null
+	pages: AgentItem[]
+	projects: AgentItem[]
+	posts: AgentItem[]
+}
 
 export async function getAgentDirections() {
+	'use cache'
 	const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL ?? '').replace(/\/$/, '')
 
-	const { site, home, pages, posts } =
-		await client.fetch<AGENT_DIRECTIONS_QUERY_RESULT>(AGENT_DIRECTIONS_QUERY)
+	const { site, home, pages, projects, posts } =
+		(await sanityFetchMetadata({
+			query: AGENT_DIRECTIONS_QUERY,
+			perspective: 'published',
+		})) as AgentDirectionsData
 
 	const title = site?.title || (baseUrl && new URL(baseUrl).hostname) || 'Site'
+	const description = site?.description || home?.description
 
 	const lines = [
 		`# ${title}`,
-		...(home?.description ? ['', `> ${home.description}`] : []),
+		...(description ? ['', `> ${description}`] : []),
 		'',
 		'Markdown versions of the pages below are available by appending `.md` to their URL, or via content negotiation with an `Accept: text/markdown` header.',
-		...(pages.length ? ['', '## Pages', '', ...formatLinkList(pages)] : []),
-		...(posts.length ? ['', '## Blog Posts', '', ...formatLinkList(posts)] : []),
+		...(pages.length ? ['', '## Seiten', '', ...formatLinkList(pages, baseUrl)] : []),
+		...(projects.length
+			? ['', '## Referenzen', '', ...formatLinkList(projects, baseUrl)]
+			: []),
+		...(posts.length
+			? ['', '## Aktuelles', '', ...formatLinkList(posts, baseUrl)]
+			: []),
 		'',
 	]
 
@@ -25,21 +48,17 @@ export async function getAgentDirections() {
 }
 
 /**
- * @description Markdown list items linking to each item's `.md` copy, e.g. `- [Title](https://…/slug.md): description`
+ * Markdown list items linking to each item's `.md` copy,
+ * e.g. `- [Title](https://…/slug.md): description`
  */
-export function formatLinkList(
-	items: Array<{
-		title: string | null
-		slug: unknown // typed `unknown` by typegen when built from a GROQ param
-		description: string | null
-	}>,
-) {
-	const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL ?? '').replace(/\/$/, '')
+export function formatLinkList(items: AgentItem[], baseUrl = '') {
+	const base = baseUrl || (process.env.NEXT_PUBLIC_BASE_URL ?? '').replace(/\/$/, '')
 
-	return items.map(
-		({ title, slug, description }) =>
-			`- [${title}](${baseUrl}/${String(slug ?? '')}.md)${description ? ': ' + description : ''}`,
-	)
+	return items.map(({ title, slug, description }) => {
+		const path = String(slug ?? '').replace(/^\/+/, '')
+		const label = title || path || 'Untitled'
+		return `- [${label}](${base}/${path}.md)${description ? ': ' + description : ''}`
+	})
 }
 
 // Blog posts with a curated markdown copy, newest first
@@ -51,14 +70,27 @@ export const AGENT_POSTS_QUERY = groq`
 		&& length(markdown.code) > 0
 	] | order(publishDate desc) {
 		'title': coalesce(title, metadata.title),
-		'slug': 'aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,
+		'slug': '${AKTUELLES_BASE}/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,
 		'description': metadata.description,
+	}
+`
+
+const AGENT_PROJECTS_QUERY = groq`
+	*[_type == 'project'
+		&& defined(metadata.slug.current)
+		&& metadata.noIndex != true
+		&& length(markdown.code) > 0
+	] | order(order asc, title asc) {
+		'title': coalesce(metadata.title, title),
+		'slug': '${PROJECTS_BASE}/' + metadata.slug.current,
+		'description': coalesce(metadata.description, excerpt),
 	}
 `
 
 const AGENT_DIRECTIONS_QUERY = groq`{
 	'site': *[_type == 'site'][0]{
-		title
+		title,
+		description
 	},
 	'home': *[_type == 'page' && metadata.slug.current == 'index'][0]{
 		'description': metadata.description
@@ -76,5 +108,6 @@ const AGENT_DIRECTIONS_QUERY = groq`{
 		'slug': metadata.slug.current,
 		'description': metadata.description,
 	},
+	'projects': ${AGENT_PROJECTS_QUERY},
 	'posts': ${AGENT_POSTS_QUERY}
 }`

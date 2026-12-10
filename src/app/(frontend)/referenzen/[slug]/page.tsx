@@ -138,6 +138,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		},
 		alternates: {
 			canonical: project ? projectPath(slug) : undefined,
+			types: {
+				...(project?.hasMarkdown && {
+					'text/markdown': `/${PROJECTS_BASE}/${slug}.md`,
+				}),
+			},
 		},
 	}
 }
@@ -194,6 +199,7 @@ const PROJECT_METADATA_QUERY = groq`
 		title,
 		excerpt,
 		coverImage,
-		metadata
+		metadata,
+		'hasMarkdown': defined(markdown.code)
 	}
 `

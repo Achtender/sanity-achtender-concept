@@ -21,6 +21,15 @@ export default defineType({
 			group: 'branding',
 		}),
 		defineField({
+			name: 'description',
+			title: 'Kurzbeschreibung',
+			description:
+				'Ein bis zwei Sätze darüber, was Achtender macht, für wen und wo. Wird in /llms.txt als Zusammenfassung für KI-Assistenten ausgegeben.',
+			type: 'text',
+			rows: 3,
+			group: 'branding',
+		}),
+		defineField({
 			name: 'logo',
 			type: 'logo',
 			group: 'branding',

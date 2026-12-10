@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { groq } from 'next-sanity'
-import { ROUTES } from '@/lib/env'
+import { AKTUELLES_BASE, PROJECTS_BASE } from '@/lib/paths'
 import { sanityFetchMetadata } from '@/sanity/lib/live'
 
 export default async function (): Promise<MetadataRoute.Sitemap> {
+	const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL ?? '').replace(/\/$/, '')
 	const data = (await sanityFetchMetadata({
 		query: groq`{
 			'pages': *[
@@ -16,28 +17,23 @@ export default async function (): Promise<MetadataRoute.Sitemap> {
 					metadata.slug.current == 'index' => '/',
 					'/' + metadata.slug.current + '/'
 				),
-				'lastModified': _updatedAt,
-				'priority': select(
-					metadata.slug.current == 'index' => 1,
-					0.5
-				)
+				'lastModified': _updatedAt
 			},
 			'posts': *[
 				_type == 'blog.post'
 				&& defined(metadata.slug.current)
 				&& metadata.noIndex != true
 			]|order(publishDate desc){
-				'url': $baseUrl + '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current + '/',
-				'lastModified': coalesce(publishDate, _updatedAt),
-				'priority': 0.4
+				'url': $baseUrl + '/' + $blogBase + '/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current + '/',
+				'lastModified': _updatedAt
 			},
 			'categories': *[
 				_type == 'blog.category'
 				&& defined(slug.current)
+				&& count(*[_type == 'blog.post' && references(^._id) && metadata.noIndex != true]) > 0
 			]|order(title asc){
-				'url': $baseUrl + '/aktuelles/' + slug.current + '/',
-				'lastModified': _updatedAt,
-				'priority': 0.3
+				'url': $baseUrl + '/' + $blogBase + '/' + slug.current + '/',
+				'lastModified': _updatedAt
 			},
 			'projects': *[
 				_type == 'project'
@@ -45,13 +41,13 @@ export default async function (): Promise<MetadataRoute.Sitemap> {
 				&& metadata.noIndex != true
 			]|order(_updatedAt desc){
 				'url': $baseUrl + '/' + $projectsDir + '/' + metadata.slug.current + '/',
-				'lastModified': _updatedAt,
-				'priority': 0.5
+				'lastModified': _updatedAt
 			}
 		}`,
 		params: {
-			baseUrl: process.env.NEXT_PUBLIC_BASE_URL,
-			projectsDir: ROUTES.projects,
+			baseUrl,
+			blogBase: AKTUELLES_BASE,
+			projectsDir: PROJECTS_BASE,
 		},
 		perspective: 'published',
 	})) as {

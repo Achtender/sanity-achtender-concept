@@ -6,12 +6,14 @@ export default function robots(): MetadataRoute.Robots {
 		return { rules: { userAgent: '*', disallow: '/' } }
 	}
 
+	const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL ?? '').replace(/\/$/, '')
+
 	return {
 		rules: {
 			userAgent: '*',
 			allow: '/',
 			disallow: [`/${ROUTES.studio}/`, '/api/'],
 		},
-		sitemap: `${process.env.NEXT_PUBLIC_BASE_URL}/sitemap.xml`,
+		sitemap: baseUrl ? `${baseUrl}/sitemap.xml` : undefined,
 	}
 }

@@ -900,6 +900,15 @@ export type Project = {
 	order?: number
 	publishDate?: string
 	metadata?: Metadata
+	markdown?: Code
+}
+
+export type Code = {
+	_type: 'code'
+	language?: string
+	filename?: string
+	code?: string
+	highlightedLines?: Array<number>
 }
 
 export type Customer = {
@@ -988,14 +997,6 @@ export type BlogPost = {
 	publishDate?: string
 	markdown?: Code
 	metadata?: Metadata
-}
-
-export type Code = {
-	_type: 'code'
-	language?: string
-	filename?: string
-	code?: string
-	highlightedLines?: Array<number>
 }
 
 export type BlogCategory = {
@@ -1215,6 +1216,7 @@ export type Site = {
 	_updatedAt: string
 	_rev: string
 	title?: string
+	description?: string
 	logo?: {
 		title?: string
 		image?: {
@@ -1716,9 +1718,9 @@ export type AllSanitySchemaTypes =
 	| Redirect
 	| ProjectTagReference
 	| Project
+	| Code
 	| Customer
 	| BlogPost
-	| Code
 	| BlogCategory
 	| GlobalModule
 	| Page
@@ -4978,6 +4980,11 @@ export type PAGE_MD_QUERY_RESULT = string | null
 // Query: *[_type == 'blog.post' && metadata.slug.current == $slug && category->slug.current == $category][0].markdown.code
 export type BLOG_POST_MD_QUERY_RESULT = string | null
 
+// Source: src/app/(frontend)/api/md/[...slug]/route.ts
+// Variable: PROJECT_MD_QUERY
+// Query: *[_type == 'project' && metadata.slug.current == $slug][0].markdown.code
+export type PROJECT_MD_QUERY_RESULT = string | null
+
 // Source: src/app/(frontend)/api/og/route.tsx
 // Variable: OG_QUERY
 // Query: *[_type == $type && metadata.slug.current == $slug][0]{	'title': coalesce(metadata.title, title),}
@@ -7857,7 +7864,7 @@ export type PROJECT_QUERY_RESULT = {
 
 // Source: src/app/(frontend)/referenzen/[slug]/page.tsx
 // Variable: PROJECT_METADATA_QUERY
-// Query: *[_type == 'project' && metadata.slug.current == $slug][0]{		title,		excerpt,		coverImage,		metadata	}
+// Query: *[_type == 'project' && metadata.slug.current == $slug][0]{		title,		excerpt,		coverImage,		metadata,		'hasMarkdown': defined(markdown.code)	}
 export type PROJECT_METADATA_QUERY_RESULT = {
 	title: string | null
 	excerpt: string | null
@@ -7870,20 +7877,36 @@ export type PROJECT_METADATA_QUERY_RESULT = {
 		_type: 'image'
 	} | null
 	metadata: Metadata | null
+	hasMarkdown: false | true
 } | null
 
 // Source: src/lib/agent-directions.ts
+// Variable: AGENT_PROJECTS_QUERY
+// Query: *[_type == 'project'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& length(markdown.code) > 0	] | order(order asc, title asc) {		'title': coalesce(metadata.title, title),		'slug': 'referenzen/' + metadata.slug.current,		'description': coalesce(metadata.description, excerpt),	}
+export type AGENT_PROJECTS_QUERY_RESULT = Array<{
+	title: string | null
+	slug: string
+	description: string | null
+}>
+
+// Source: src/lib/agent-directions.ts
 // Variable: AGENT_DIRECTIONS_QUERY
-// Query: {	'site': *[_type == 'site'][0]{		title	},	'home': *[_type == 'page' && metadata.slug.current == 'index'][0]{		'description': metadata.description	},	'pages': *[_type == 'page'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& metadata.slug.current != '404'		&& length(markdown.code) > 0	] | order(metadata.slug.current != 'index', metadata.slug.current asc) {		'title': select(			metadata.slug.current == 'index' => coalesce(metadata.title, 'Home'),			coalesce(metadata.title, metadata.slug.current)		),		'slug': metadata.slug.current,		'description': metadata.description,	},	'posts': 	*[_type == 'blog.post'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& length(markdown.code) > 0	] | order(publishDate desc) {		'title': coalesce(title, metadata.title),		'slug': 'aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,		'description': metadata.description,	}}
+// Query: {	'site': *[_type == 'site'][0]{		title,		description	},	'home': *[_type == 'page' && metadata.slug.current == 'index'][0]{		'description': metadata.description	},	'pages': *[_type == 'page'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& metadata.slug.current != '404'		&& length(markdown.code) > 0	] | order(metadata.slug.current != 'index', metadata.slug.current asc) {		'title': select(			metadata.slug.current == 'index' => coalesce(metadata.title, 'Home'),			coalesce(metadata.title, metadata.slug.current)		),		'slug': metadata.slug.current,		'description': metadata.description,	},	'projects': 	*[_type == 'project'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& length(markdown.code) > 0	] | order(order asc, title asc) {		'title': coalesce(metadata.title, title),		'slug': 'referenzen/' + metadata.slug.current,		'description': coalesce(metadata.description, excerpt),	},	'posts': 	*[_type == 'blog.post'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& length(markdown.code) > 0	] | order(publishDate desc) {		'title': coalesce(title, metadata.title),		'slug': 'aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,		'description': metadata.description,	}}
 export type AGENT_DIRECTIONS_QUERY_RESULT = {
 	site: {
 		title: string | null
+		description: string | null
 	} | null
 	home: {
 		description: string | null
 	} | null
 	pages: Array<{
 		title: string | 'Home'
+		slug: string
+		description: string | null
+	}>
+	projects: Array<{
+		title: string | null
 		slug: string
 		description: string | null
 	}>
@@ -7904,6 +7927,7 @@ export type SITE_QUERY_RESULT = {
 	_updatedAt: string
 	_rev: string
 	title?: string
+	description?: string
 	logo?: {
 		title?: string
 		image?: {
@@ -11738,10 +11762,12 @@ declare global {
 		"{\n\t'markdown': *[_type == 'page' && metadata.slug.current == $slug][0].markdown.code,\n\t'posts': \n\t*[_type == 'blog.post'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& length(markdown.code) > 0\n\t] | order(publishDate desc) {\n\t\t'title': coalesce(title, metadata.title),\n\t\t'slug': 'aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t'description': metadata.description,\n\t}\n\n}": BLOG_INDEX_MD_QUERY_RESULT
 		"*[_type == 'page' && metadata.slug.current == $slug][0].markdown.code": PAGE_MD_QUERY_RESULT
 		"*[_type == 'blog.post' && metadata.slug.current == $slug && category->slug.current == $category][0].markdown.code": BLOG_POST_MD_QUERY_RESULT
+		"*[_type == 'project' && metadata.slug.current == $slug][0].markdown.code": PROJECT_MD_QUERY_RESULT
 		"*[_type == $type && metadata.slug.current == $slug][0]{\n\t'title': coalesce(metadata.title, title),\n}": OG_QUERY_RESULT
 		"\n\t*[_type == 'project' && metadata.slug.current == $slug][0]{\n\t\t_id,\n\t\ttitle,\n\t\texcerpt,\n\t\t'tags': tags[]->title,\n\t\t'overviewTitle': *[_type == 'page' && metadata.slug.current == $overview][0].title,\n\t\t'modules': modules[]{ \n\t...,\n\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n } },\n\tdefined(labelLink) => { labelLink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n } },\n\tdefined(links) => { links[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n } },\n\t_type == 'text-block' => {\n\t\tcolumns[]{\n\t\t\t...,\n\t\t\tlinks[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n }\n\t\t}\n\t},\n\tdefined(items) => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n } },\n\t\t\tdefined(links) => { links[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n } }\n\t\t}\n\t},\n\t_type == 'pricing' => {\n\t\tplans[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n }\n\t\t}\n\t},\n\t_type == 'form-block' => {\n\t\tform->\n\t},\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'link-button' => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n } }\n\t\t}\n\t}\n }\n\t}\n": PROJECT_QUERY_RESULT
-		"\n\t*[_type == 'project' && metadata.slug.current == $slug][0]{\n\t\ttitle,\n\t\texcerpt,\n\t\tcoverImage,\n\t\tmetadata\n\t}\n": PROJECT_METADATA_QUERY_RESULT
-		"{\n\t'site': *[_type == 'site'][0]{\n\t\ttitle\n\t},\n\t'home': *[_type == 'page' && metadata.slug.current == 'index'][0]{\n\t\t'description': metadata.description\n\t},\n\t'pages': *[_type == 'page'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& metadata.slug.current != '404'\n\t\t&& length(markdown.code) > 0\n\t] | order(metadata.slug.current != 'index', metadata.slug.current asc) {\n\t\t'title': select(\n\t\t\tmetadata.slug.current == 'index' => coalesce(metadata.title, 'Home'),\n\t\t\tcoalesce(metadata.title, metadata.slug.current)\n\t\t),\n\t\t'slug': metadata.slug.current,\n\t\t'description': metadata.description,\n\t},\n\t'posts': \n\t*[_type == 'blog.post'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& length(markdown.code) > 0\n\t] | order(publishDate desc) {\n\t\t'title': coalesce(title, metadata.title),\n\t\t'slug': 'aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t'description': metadata.description,\n\t}\n\n}": AGENT_DIRECTIONS_QUERY_RESULT
+		"\n\t*[_type == 'project' && metadata.slug.current == $slug][0]{\n\t\ttitle,\n\t\texcerpt,\n\t\tcoverImage,\n\t\tmetadata,\n\t\t'hasMarkdown': defined(markdown.code)\n\t}\n": PROJECT_METADATA_QUERY_RESULT
+		"\n\t*[_type == 'project'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& length(markdown.code) > 0\n\t] | order(order asc, title asc) {\n\t\t'title': coalesce(metadata.title, title),\n\t\t'slug': 'referenzen/' + metadata.slug.current,\n\t\t'description': coalesce(metadata.description, excerpt),\n\t}\n": AGENT_PROJECTS_QUERY_RESULT
+		"{\n\t'site': *[_type == 'site'][0]{\n\t\ttitle,\n\t\tdescription\n\t},\n\t'home': *[_type == 'page' && metadata.slug.current == 'index'][0]{\n\t\t'description': metadata.description\n\t},\n\t'pages': *[_type == 'page'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& metadata.slug.current != '404'\n\t\t&& length(markdown.code) > 0\n\t] | order(metadata.slug.current != 'index', metadata.slug.current asc) {\n\t\t'title': select(\n\t\t\tmetadata.slug.current == 'index' => coalesce(metadata.title, 'Home'),\n\t\t\tcoalesce(metadata.title, metadata.slug.current)\n\t\t),\n\t\t'slug': metadata.slug.current,\n\t\t'description': metadata.description,\n\t},\n\t'projects': \n\t*[_type == 'project'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& length(markdown.code) > 0\n\t] | order(order asc, title asc) {\n\t\t'title': coalesce(metadata.title, title),\n\t\t'slug': 'referenzen/' + metadata.slug.current,\n\t\t'description': coalesce(metadata.description, excerpt),\n\t}\n,\n\t'posts': \n\t*[_type == 'blog.post'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& length(markdown.code) > 0\n\t] | order(publishDate desc) {\n\t\t'title': coalesce(title, metadata.title),\n\t\t'slug': 'aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t'description': metadata.description,\n\t}\n\n}": AGENT_DIRECTIONS_QUERY_RESULT
 		"*[_type == 'site'][0]{\n\t...,\n\theader->{ \n\ttitle,\n\titems[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n }\n },\n\tmenu->{ \n\ttitle,\n\titems[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n }\n },\n\tmenuCta{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n },\n\tfooter->{ \n\ttitle,\n\titems[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n }\n },\n\tbottom->{ \n\ttitle,\n\titems[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n }\n },\n\tsocial->{ \n\ttitle,\n\titems[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n }\n },\n\tnewsletterForm->,\n\tprojectCta{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n }\n\t},\n\tprojectBadgeLink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': \n\tselect(\n\t\t_type == 'page' && metadata.slug.current == 'index' => '/',\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t_type == 'project' => '/referenzen/' + metadata.slug.current,\n\t\t'/' + metadata.slug.current\n\t)\n\n\t\t}\n\t},\n\ttype == 'file' => {\n\t\t'file': file.asset->{ url, mimeType, size }\n\t}\n },\n}": SITE_QUERY_RESULT
 		"\n\t*[\n\t\t_type == 'global-module'\n\t\t&& (\n\t\t\t(path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[\n\t\t\tselect(\n\t\t\t\tstring::split(@, '/')[-1] == '' => string::startsWith($slug, @),\n\t\t\t\t$slug == @ || string::startsWith($slug, @ + '/')\n\t\t\t)\n\t\t]) == 0,\n\t\ttrue\n\t)\n)\n\t\t\t|| (path != '*' && \n\tselect(\n\t\tstring::split(path, '/')[-1] == '' => string::startsWith($slug, path),\n\t\t$slug == path || string::startsWith($slug, path + '/')\n\t)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[\n\t\t\tselect(\n\t\t\t\tstring::split(@, '/')[-1] == '' => string::startsWith($slug, @),\n\t\t\t\t$slug == @ || string::startsWith($slug, @ + '/')\n\t\t\t)\n\t\t]) == 0,\n\t\ttrue\n\t)\n\n)\n\t\t)\n\t]|order(path asc){\n\t\t_id,\n\t\tidentifier,\n\t\tpath\n\t}\n": PAGE_GLOBAL_MODULES_QUERY_RESULT
 		"\n\t*[\n\t\t_type == 'global-module'\n\t\t&& path == $blogDir\n\t\t&& count(after) > 0\n\t]|order(path asc){\n\t\t_id,\n\t\tidentifier,\n\t\tpath\n\t}\n": BLOG_POST_GLOBAL_MODULES_QUERY_RESULT
