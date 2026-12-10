@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
 import { groq, stegaClean } from 'next-sanity'
-import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
-import { Suspense, ViewTransition } from 'react'
-import { BASE_URL, dev } from '@/lib/env'
+import { BASE_URL } from '@/lib/env'
 import { resolveOgImage } from '@/lib/og'
 import { AKTUELLES_BASE, categoryPath, pagePath, postPath } from '@/lib/paths'
 import ModulesResolver from '@/modules'
@@ -26,35 +24,17 @@ import { Breadcrumbs } from '@/ui/breadcrumbs'
 import { PostCard, postMeta, type PostCardData } from '@/ui/cards/post-card'
 import { PostCarousel } from '@/ui/cards/post-carousel'
 import { FooterCta } from '@/ui/layout/footer-cta'
-import Loading from '@/ui/loading'
 import { imageSizes, Media } from '@/ui/media'
 import RichText from '@/ui/rich-text'
+
+// No <Suspense>/loading state; see `[[...slug]]/page.tsx`
+export const instant = false
 
 type Props = {
 	params: Promise<{ category: string; slug: string }>
 }
 
 export default async function ({ params }: Props) {
-	const { isEnabled: isDraftMode } = await draftMode()
-	const showDrafts = isDraftMode || dev
-
-	if (showDrafts) {
-		return (
-			<ViewTransition update="auto" default="none">
-				<Suspense fallback={<Loading className="wp-section" />}>
-					<DynamicPost params={params} />
-				</Suspense>
-			</ViewTransition>
-		)
-	}
-
-	const { category, slug } = await params
-	return (
-		<CachedPost category={category} slug={slug} perspective="published" stega={false} />
-	)
-}
-
-async function DynamicPost({ params }: Pick<Props, 'params'>) {
 	const [{ category, slug }, { perspective, stega }] = await Promise.all([
 		params,
 		getDynamicFetchOptions(),

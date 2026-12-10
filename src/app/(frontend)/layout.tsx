@@ -2,13 +2,12 @@ import type { Metadata, Viewport } from 'next'
 import { VisualEditing } from 'next-sanity/visual-editing'
 import localFont from 'next/font/local'
 import { draftMode } from 'next/headers'
-import { Suspense, ViewTransition } from 'react'
 import { preconnect } from 'react-dom'
 import { BASE_URL, dev } from '@/lib/env'
-import { SanityLive } from '@/sanity/lib/live'
+import { getDynamicFetchOptions, SanityLive } from '@/sanity/lib/live'
 import DraftModeBanner from '@/ui/draft-mode-banner'
-import { DynamicSiteFooter, SiteFooter } from '@/ui/layout/site-footer'
-import { DynamicSiteHeader, SiteHeader } from '@/ui/layout/site-header'
+import { SiteFooter } from '@/ui/layout/site-footer'
+import { SiteHeader } from '@/ui/layout/site-header'
 import '@/app.css'
 
 const satoshi = localFont({
@@ -48,8 +47,13 @@ export default async function RootLayout({
 }>) {
 	preconnect('https://cdn.sanity.io')
 
-	const { isEnabled: isDraftMode } = await draftMode()
-	const showDrafts = isDraftMode || dev
+	// Resolved up front and rendered without <Suspense>/<ViewTransition>, so
+	// header, main and footer arrive together: no loading fallback, no layout
+	// shift and no transition animation
+	const [{ isEnabled: isDraftMode }, fetchOptions] = await Promise.all([
+		draftMode(),
+		getDynamicFetchOptions(),
+	])
 
 	return (
 		<html lang="de" className={satoshi.variable} data-scroll-behavior="smooth">
@@ -61,31 +65,15 @@ export default async function RootLayout({
 					Zum Inhalt springen
 				</a>
 
-				{showDrafts ? (
-					<ViewTransition update="auto" default="none">
-						<Suspense fallback={<div className="h-20" />}>
-							<DynamicSiteHeader />
-						</Suspense>
-					</ViewTransition>
-				) : (
-					<SiteHeader perspective="published" stega={false} />
-				)}
+				<SiteHeader {...fetchOptions} />
 
 				<main id="main" className="wp-main" tabIndex={-1}>
 					{children}
 				</main>
 
-				{showDrafts ? (
-					<ViewTransition update="auto" default="none">
-						<Suspense>
-							<DynamicSiteFooter />
-						</Suspense>
-					</ViewTransition>
-				) : (
-					<SiteFooter perspective="published" stega={false} />
-				)}
+				<SiteFooter {...fetchOptions} />
 
-				<SanityLive includeDrafts={showDrafts} />
+				<SanityLive includeDrafts={isDraftMode || dev} />
 
 				{isDraftMode && (
 					<>

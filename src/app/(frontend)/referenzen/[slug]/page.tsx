@@ -1,9 +1,6 @@
 import type { Metadata } from 'next'
 import { groq, stegaClean } from 'next-sanity'
-import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
-import { Suspense, ViewTransition } from 'react'
-import { dev } from '@/lib/env'
 import { resolveOgImage } from '@/lib/og'
 import { pagePath, PROJECTS_BASE, projectPath } from '@/lib/paths'
 import ModulesResolver from '@/modules'
@@ -19,32 +16,16 @@ import { HintStartProject } from '@/ui/brand/hint-start-project'
 import { Breadcrumbs } from '@/ui/breadcrumbs'
 import { resolveHref } from '@/ui/cms-link'
 import { FooterCta } from '@/ui/layout/footer-cta'
-import Loading from '@/ui/loading'
 import { ProjectTags } from '@/ui/section'
+
+// No <Suspense>/loading state; see `[[...slug]]/page.tsx`
+export const instant = false
 
 type Props = {
 	params: Promise<{ slug: string }>
 }
 
 export default async function ({ params }: Props) {
-	const { isEnabled: isDraftMode } = await draftMode()
-	const showDrafts = isDraftMode || dev
-
-	if (showDrafts) {
-		return (
-			<ViewTransition update="auto" default="none">
-				<Suspense fallback={<Loading className="wp-section" />}>
-					<DynamicProject params={params} />
-				</Suspense>
-			</ViewTransition>
-		)
-	}
-
-	const { slug } = await params
-	return <CachedProject slug={slug} perspective="published" stega={false} />
-}
-
-async function DynamicProject({ params }: Pick<Props, 'params'>) {
 	const [{ slug }, { perspective, stega }] = await Promise.all([
 		params,
 		getDynamicFetchOptions(),

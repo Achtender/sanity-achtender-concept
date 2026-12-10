@@ -1,17 +1,9 @@
-import {
-	getDynamicFetchOptions,
-	type DynamicFetchOptions,
-} from '@/sanity/lib/live'
+import type { DynamicFetchOptions } from '@/sanity/lib/live'
 import { getSite } from '@/sanity/lib/queries'
 import { BrandLogo } from '@/ui/brand/brand-logo'
 import type { ResolvedLink } from '@/ui/cms-link'
 import { SiteNavigation } from './site-navigation'
 import { StickyHeader } from './sticky-header'
-
-export async function DynamicSiteHeader() {
-	const { perspective, stega } = await getDynamicFetchOptions()
-	return <SiteHeader perspective={perspective} stega={stega} />
-}
 
 export async function SiteHeader({ perspective, stega }: DynamicFetchOptions) {
 	'use cache'

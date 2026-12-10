@@ -1,38 +1,21 @@
 import type { Metadata } from 'next'
 import { groq } from 'next-sanity'
-import { draftMode } from 'next/headers'
-import { Suspense, ViewTransition } from 'react'
-import { dev } from '@/lib/env'
 import {
 	getDynamicFetchOptions,
 	sanityFetchStaticParams,
 } from '@/sanity/lib/live'
-import Loading from '@/ui/loading'
 import { CachedPage, pageMetadata } from '@/views/page-view'
+
+// Rendered without <Suspense> on purpose (no loading states); navigations may
+// block until the page is ready. Opts out of dev-only instant-navigation
+// validation, which can't validate `notFound()` on unknown slugs.
+export const instant = false
 
 type Props = {
 	params: Promise<{ slug?: string[] }>
 }
 
 export default async function Page({ params }: Props) {
-	const { isEnabled: isDraftMode } = await draftMode()
-	const showDrafts = isDraftMode || dev
-
-	if (showDrafts) {
-		return (
-			<ViewTransition update="auto" default="none">
-				<Suspense fallback={<Loading className="wp-section" />}>
-					<DynamicPage params={params} />
-				</Suspense>
-			</ViewTransition>
-		)
-	}
-
-	const { slug } = await params
-	return <CachedPage slug={slug} perspective="published" stega={false} />
-}
-
-async function DynamicPage({ params }: Pick<Props, 'params'>) {
 	const [{ slug }, { perspective, stega }] = await Promise.all([
 		params,
 		getDynamicFetchOptions(),

@@ -1,17 +1,9 @@
 import Link from 'next/link'
-import {
-	getDynamicFetchOptions,
-	type DynamicFetchOptions,
-} from '@/sanity/lib/live'
+import type { DynamicFetchOptions } from '@/sanity/lib/live'
 import { getSite } from '@/sanity/lib/queries'
 import { BrandLogo } from '@/ui/brand/brand-logo'
 import { CMSLink, type ResolvedLink } from '@/ui/cms-link'
 import { FormRenderer, type FormDocument } from '@/ui/forms/form-renderer'
-
-export async function DynamicSiteFooter() {
-	const { perspective, stega } = await getDynamicFetchOptions()
-	return <SiteFooter perspective={perspective} stega={stega} />
-}
 
 export async function SiteFooter({ perspective, stega }: DynamicFetchOptions) {
 	'use cache'
