@@ -13,7 +13,7 @@ import { CustomerTile, type CustomerTileData } from '@/ui/cards/customer-tile'
 import { PostCard, type PostCardData } from '@/ui/cards/post-card'
 import { PostCarousel } from '@/ui/cards/post-carousel'
 import { ProjectCard, type ProjectCardData } from '@/ui/cards/project-card'
-import { ShuffleList } from '@/ui/cards/shuffle-list'
+import { getShuffleSeed, seededShuffle } from '@/lib/shuffle'
 import { CMSLink, type ResolvedLink } from '@/ui/cms-link'
 import { Section, SideLabel } from '@/ui/section'
 
@@ -96,9 +96,13 @@ async function renderFeed(
 	const isSelection = populateBy === 'selection'
 	const limit = props.limit ?? null
 
-	// A random selection needs all candidates, the list picks `limit` of them in the browser.
+	// A random selection needs all candidates; `limit` of them are picked after
+	// a time-seeded shuffle on the server (see `getShuffleSeed`).
 	const shuffle = Boolean(props.shuffle) && !isSelection && source !== 'posts'
 	const queryLimit = shuffle ? null : limit
+	const seed = shuffle ? await getShuffleSeed() : null
+	const pick = <T,>(items: T[]) =>
+		seed === null ? items : seededShuffle(items, seed).slice(0, limit ?? undefined)
 
 	if (source === 'projects') {
 		const projects = await getProjects({
@@ -109,11 +113,11 @@ async function renderFeed(
 		if (!projects.length) return null
 
 		return (
-			<ShuffleList className="page-pattern-grid" limit={limit} shuffle={shuffle}>
-				{projects.map((project) => (
+			<ul className="page-pattern-grid">
+				{pick(projects).map((project) => (
 					<ProjectCard key={project._id} project={project} />
 				))}
-			</ShuffleList>
+			</ul>
 		)
 	}
 
@@ -127,15 +131,11 @@ async function renderFeed(
 		if (!customers.length) return null
 
 		return (
-			<ShuffleList
-				className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4"
-				limit={limit}
-				shuffle={shuffle}
-			>
-				{customers.map((customer) => (
+			<ul className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
+				{pick(customers).map((customer) => (
 					<CustomerTile key={customer._id} customer={customer} />
 				))}
-			</ShuffleList>
+			</ul>
 		)
 	}
 
