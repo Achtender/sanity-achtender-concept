@@ -181,16 +181,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		getSite({ perspective, stega: false }),
 	])
 	const title = post?.metadata?.title || post?.title
-	const description = post?.metadata?.description || post?.excerpt
+	const description = post?.metadata?.description || post?.excerpt || site?.description || undefined
 	const path = postPath(category, slug)
 
 	return {
 		title,
-		description,
+		...(description && { description }),
 		openGraph: {
 			type: 'article',
 			title,
-			description,
+			...(description && { description }),
 			url: path,
 			images: [
 				resolveOgImage({

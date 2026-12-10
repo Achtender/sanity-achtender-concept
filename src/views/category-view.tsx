@@ -104,20 +104,23 @@ export async function categoryMetadata({
 	page,
 	perspective,
 }: { category: string; page: number } & Pick<DynamicFetchOptions, 'perspective'>): Promise<Metadata> {
-	const data = (await sanityFetchMetadata({
-		query: CATEGORY_METADATA_QUERY,
-		params: { category },
-		perspective,
-	})) as any
+	const [data, site] = (await Promise.all([
+		sanityFetchMetadata({
+			query: CATEGORY_METADATA_QUERY,
+			params: { category },
+			perspective,
+		}),
+		getSite({ perspective, stega: false }),
+	])) as any[]
 	const base = data?.archiveTitle || data?.title || 'Aktuelles'
+	const description = data?.description || site?.description || undefined
 	return {
-		title: page > 1 ? `${base} – Seite ${page}` : base,
-		description: data?.description || undefined,
+		title: page > 1 ? `${base} ? Seite ${page}` : base,
+		...(description && { description }),
 		alternates: { canonical: categoryPath(category, page) },
 	}
 }
 
-/** Categories and their number of archive pages. */
 export async function categoryArchives() {
 	const categories = (await sanityFetchStaticParams({
 		query: groq`*[_type == 'blog.category' && defined(slug.current)]{

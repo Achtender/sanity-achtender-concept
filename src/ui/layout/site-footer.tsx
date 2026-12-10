@@ -112,7 +112,7 @@ export async function SiteFooter({ perspective, stega }: DynamicFetchOptions) {
 						<div className="flex flex-col gap-4 sm:flex-row sm:items-center">
 							<span className="flex flex-wrap items-center gap-x-2">
 								© {new Date().getFullYear()}
-								<Link href="/" className="inline-flex items-center hover:text-primary">
+								<Link href="/" className="inline-flex min-h-8 items-center hover:text-primary">
 									{site?.companyName}
 								</Link>
 							</span>
@@ -125,7 +125,7 @@ export async function SiteFooter({ perspective, stega }: DynamicFetchOptions) {
 											<CMSLink
 												link={link}
 												appearance="plain"
-												className="flex items-center hover:text-primary"
+												className="flex min-h-8 items-center hover:text-primary"
 											/>
 										</li>
 									))}

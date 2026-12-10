@@ -1,7 +1,10 @@
 import { groq } from 'next-sanity'
 import { notFound } from 'next/navigation'
 import { NextResponse } from 'next/server'
-import { AGENT_POSTS_QUERY, formatLinkList } from '@/lib/agent-directions'
+import {
+	AGENT_POSTS_WITH_MARKDOWN_QUERY,
+	formatLinkList,
+} from '@/lib/agent-directions'
 import { AKTUELLES_BASE, PROJECTS_BASE } from '@/lib/paths'
 import { sanityFetchMetadata } from '@/sanity/lib/live'
 
@@ -86,7 +89,7 @@ async function getBlogIndexMarkdown() {
 
 const BLOG_INDEX_MD_QUERY = groq`{
 	'markdown': *[_type == 'page' && metadata.slug.current == $slug][0].markdown.code,
-	'posts': ${AGENT_POSTS_QUERY}
+	'posts': ${AGENT_POSTS_WITH_MARKDOWN_QUERY}
 }`
 
 const PAGE_MD_QUERY = groq`*[_type == 'page' && metadata.slug.current == $slug][0].markdown.code`

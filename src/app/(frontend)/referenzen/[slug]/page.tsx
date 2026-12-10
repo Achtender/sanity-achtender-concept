@@ -115,15 +115,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	])
 	const meta = project?.metadata ?? {}
 	const title = meta.title || project?.title
-	const description = meta.description || project?.excerpt
+	const description = meta.description || project?.excerpt || site?.description || undefined
 
 	return {
 		title,
-		description,
+		...(description && { description }),
 		openGraph: {
 			type: 'article',
 			title,
-			description,
+			...(description && { description }),
 			url: projectPath(slug),
 			images: [
 				resolveOgImage({

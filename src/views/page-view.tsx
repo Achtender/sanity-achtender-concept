@@ -79,7 +79,9 @@ export async function CachedPage({
 }
 
 /** "Home / Parent / Page", from the pages along the slug. */
-function pageBreadcrumbs(page: NonNullable<PAGE_QUERY_RESULT>): BreadcrumbItem[] {
+function pageBreadcrumbs(
+	page: NonNullable<PAGE_QUERY_RESULT>,
+): BreadcrumbItem[] {
 	const slug = page.metadata?.slug?.current
 	if (!slug || slug === 'index') return []
 
@@ -89,14 +91,19 @@ function pageBreadcrumbs(page: NonNullable<PAGE_QUERY_RESULT>): BreadcrumbItem[]
 
 	return [
 		{ label: 'Home', href: '/' },
-		...ancestors.map((item) => ({ label: item.title ?? '', href: pagePath(item.slug) })),
+		...ancestors.map((item) => ({
+			label: item.title ?? '',
+			href: pagePath(item.slug),
+		})),
 		{ label: page.title ?? '', href: pagePath(slug) },
 	]
 }
 
 /** Slugs of the parent paths, e.g. `a/b/c` → `['a', 'a/b']`. */
 const ancestorSlugs = (slug?: string[]) =>
-	(slug ?? []).slice(0, -1).map((_, index, all) => all.slice(0, index + 1).join('/'))
+	(slug ?? [])
+		.slice(0, -1)
+		.map((_, index, all) => all.slice(0, index + 1).join('/'))
 
 const studioUrl = (path: string) =>
 	`${process.env.NODE_ENV === 'development' ? `http://localhost:${process.env.PORT || 3000}` : ''}/${ROUTES.studio}/${path}`
@@ -104,22 +111,26 @@ const studioUrl = (path: string) =>
 export async function pageMetadata({
 	slug,
 	perspective,
-}: { slug?: string[] } & Pick<DynamicFetchOptions, 'perspective'>): Promise<Metadata> {
+}: { slug?: string[] } & Pick<
+	DynamicFetchOptions,
+	'perspective'
+>): Promise<Metadata> {
 	const [page, site] = await Promise.all([
 		getPageMetadata({ slug, perspective }),
 		getSite({ perspective, stega: false }),
 	])
 	const { title, description, image, noIndex } = page?.metadata ?? {}
+	const resolvedDescription = description || site?.description || undefined
 	const path = pagePath(slug?.join('/'))
 	const isHome = !slug?.length
 
 	return {
 		title: isHome ? { absolute: title ?? 'Achtender' } : title,
-		description,
+		...(resolvedDescription && { description: resolvedDescription }),
 		openGraph: {
 			type: 'website',
 			title,
-			description,
+			...(resolvedDescription && { description: resolvedDescription }),
 			url: path,
 			images: [
 				resolveOgImage({
@@ -142,7 +153,6 @@ export async function pageMetadata({
 				}),
 			},
 		},
-		generator: `SanityPress v${pkg.version}`,
 	}
 }
 
