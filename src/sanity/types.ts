@@ -38,11 +38,29 @@ export type Icon = {
 	_type: 'image'
 }
 
+export type ItemImage = {
+	asset?: SanityImageAssetReference
+	media?: unknown // Unable to locate the referenced type "item.image.media" in schema
+	hotspot?: SanityImageHotspot
+	crop?: SanityImageCrop
+	alt?: string
+	_type: 'image'
+}
+
 export type Mobile = {
 	asset?: SanityImageAssetReference
 	media?: unknown // Unable to locate the referenced type "mobile.media" in schema
 	hotspot?: SanityImageHotspot
 	crop?: SanityImageCrop
+	_type: 'image'
+}
+
+export type Visual = {
+	asset?: SanityImageAssetReference
+	media?: unknown // Unable to locate the referenced type "visual.media" in schema
+	hotspot?: SanityImageHotspot
+	crop?: SanityImageCrop
+	alt?: string
 	_type: 'image'
 }
 
@@ -60,6 +78,83 @@ export type LinkCardImage = {
 	hotspot?: SanityImageHotspot
 	crop?: SanityImageCrop
 	_type: 'image'
+}
+
+export type TextSection = {
+	_type: 'text-section'
+	attributes?: ModuleAttributes
+	eyebrow?: string
+	intro?: Array<{
+		children?: Array<{
+			marks?: Array<string>
+			text?: string
+			_type: 'span'
+			_key: string
+		}>
+		style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+		listItem?: 'bullet' | 'number'
+		markDefs?: Array<{
+			href?: string
+			_type: 'link'
+			_key: string
+		}>
+		level?: number
+		_type: 'block'
+		_key: string
+	}>
+	columns?: Array<{
+		content?: Array<
+			| {
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+			  }
+			| {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+					_key: string
+			  }
+			| ({
+					_key: string
+			  } & CustomHtml)
+		>
+		_type: 'column'
+		_key: string
+	}>
+	ctas?: Array<
+		{
+			_key: string
+		} & Cta
+	>
+	images?: Array<{
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+		_key: string
+	}>
+	tone?: 'none' | 'cream' | 'mint'
+	layout?: 'stacked' | 'sideHeading'
 }
 
 export type TabbedContent = {
@@ -237,6 +332,52 @@ export type StatList = {
 	columns?: number
 }
 
+export type Statement = {
+	_type: 'statement'
+	attributes?: ModuleAttributes
+	eyebrow?: string
+	content?: Array<{
+		children?: Array<{
+			marks?: Array<string>
+			text?: string
+			_type: 'span'
+			_key: string
+		}>
+		style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+		listItem?: 'bullet' | 'number'
+		markDefs?: Array<{
+			href?: string
+			_type: 'link'
+			_key: string
+		}>
+		level?: number
+		_type: 'block'
+		_key: string
+	}>
+	ctas?: Array<
+		{
+			_key: string
+		} & Cta
+	>
+}
+
+export type ShowcaseCards = {
+	_type: 'showcase-cards'
+	attributes?: ModuleAttributes
+	heading?: string
+	intro?: string
+	items?: Array<{
+		visual?: Visual
+		title?: string
+		text?: string
+		cta?: Cta
+		_type: 'card'
+		_key: string
+	}>
+	panelTone?: 'muted' | 'cream' | 'mint'
+	tone?: 'none' | 'cream' | 'mint' | 'dark'
+}
+
 export type SearchModule = {
 	_type: 'search-module'
 	attributes?: ModuleAttributes
@@ -304,6 +445,152 @@ export type QuoteList = {
 	>
 	layout?: 'grid' | 'carousel'
 	columns?: number
+}
+
+export type ProjectReveal = {
+	_type: 'project-reveal'
+	attributes?: ModuleAttributes
+	label?: string
+	labelCta?: Cta
+	heading?: string
+	contentOne?: Array<
+		| {
+				children?: Array<{
+					marks?: Array<string>
+					text?: string
+					_type: 'span'
+					_key: string
+				}>
+				style?:
+					'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+				listItem?: 'bullet' | 'number'
+				markDefs?: Array<{
+					href?: string
+					_type: 'link'
+					_key: string
+				}>
+				level?: number
+				_type: 'block'
+				_key: string
+		  }
+		| ({
+				_key: string
+		  } & CustomHtml)
+	>
+	contentTwo?: Array<
+		| {
+				children?: Array<{
+					marks?: Array<string>
+					text?: string
+					_type: 'span'
+					_key: string
+				}>
+				style?:
+					'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+				listItem?: 'bullet' | 'number'
+				markDefs?: Array<{
+					href?: string
+					_type: 'link'
+					_key: string
+				}>
+				level?: number
+				_type: 'block'
+				_key: string
+		  }
+		| ({
+				_key: string
+		  } & CustomHtml)
+	>
+	imageOne?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	imageTwo?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	imageThree?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	tone?: 'none' | 'cream' | 'mint'
+}
+
+export type ProjectIntro = {
+	_type: 'project-intro'
+	attributes?: ModuleAttributes
+	label?: string
+	heading?: string
+	content?: Array<
+		| {
+				children?: Array<{
+					marks?: Array<string>
+					text?: string
+					_type: 'span'
+					_key: string
+				}>
+				style?:
+					'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+				listItem?: 'bullet' | 'number'
+				markDefs?: Array<{
+					href?: string
+					_type: 'link'
+					_key: string
+				}>
+				level?: number
+				_type: 'block'
+				_key: string
+		  }
+		| {
+				asset?: SanityImageAssetReference
+				media?: unknown
+				hotspot?: SanityImageHotspot
+				crop?: SanityImageCrop
+				alt?: string
+				_type: 'image'
+				_key: string
+		  }
+		| ({
+				_key: string
+		  } & CustomHtml)
+	>
+	imageOne?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	imageTwo?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	imageThree?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	tone?: 'none' | 'cream' | 'mint'
 }
 
 export type Prose = {
@@ -381,6 +668,64 @@ export type Prose = {
 	sidebar?: Sidebar
 }
 
+export type Pricing = {
+	_type: 'pricing'
+	attributes?: ModuleAttributes
+	eyebrow?: string
+	intro?: Array<{
+		children?: Array<{
+			marks?: Array<string>
+			text?: string
+			_type: 'span'
+			_key: string
+		}>
+		style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+		listItem?: 'bullet' | 'number'
+		markDefs?: Array<{
+			href?: string
+			_type: 'link'
+			_key: string
+		}>
+		level?: number
+		_type: 'block'
+		_key: string
+	}>
+	plans?: Array<{
+		name?: string
+		label?: string
+		description?: string
+		priceMonthly?: string
+		priceYearly?: string
+		features?: Array<string>
+		ctas?: Array<
+			{
+				_key: string
+			} & Cta
+		>
+		highlighted?: boolean
+		_type: 'plan'
+		_key: string
+	}>
+	note?: Array<{
+		children?: Array<{
+			marks?: Array<string>
+			text?: string
+			_type: 'span'
+			_key: string
+		}>
+		style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+		listItem?: 'bullet' | 'number'
+		markDefs?: Array<{
+			href?: string
+			_type: 'link'
+			_key: string
+		}>
+		level?: number
+		_type: 'block'
+		_key: string
+	}>
+}
+
 export type PersonReference = {
 	_ref: string
 	_type: 'reference'
@@ -415,6 +760,51 @@ export type PersonList = {
 		} & PersonReference
 	>
 	columns?: number
+}
+
+export type MediaText = {
+	_type: 'media-text'
+	attributes?: ModuleAttributes
+	eyebrow?: string
+	content?: Array<
+		| {
+				children?: Array<{
+					marks?: Array<string>
+					text?: string
+					_type: 'span'
+					_key: string
+				}>
+				style?:
+					'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+				listItem?: 'bullet' | 'number'
+				markDefs?: Array<{
+					href?: string
+					_type: 'link'
+					_key: string
+				}>
+				level?: number
+				_type: 'block'
+				_key: string
+		  }
+		| ({
+				_key: string
+		  } & CustomHtml)
+	>
+	ctas?: Array<
+		{
+			_key: string
+		} & Cta
+	>
+	tone?: 'none' | 'cream' | 'mint'
+	image?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		onRight?: boolean
+		_type: 'image'
+	}
 }
 
 export type LogoReference = {
@@ -454,6 +844,35 @@ export type LogoList = {
 	logoType?: 'default' | 'dark' | 'light'
 	autoScroll?: boolean
 	duration?: number
+}
+
+export type LinkList = {
+	_type: 'link-list'
+	attributes?: ModuleAttributes
+	eyebrow?: string
+	intro?: Array<{
+		children?: Array<{
+			marks?: Array<string>
+			text?: string
+			_type: 'span'
+			_key: string
+		}>
+		style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+		listItem?: 'bullet' | 'number'
+		markDefs?: Array<{
+			href?: string
+			_type: 'link'
+			_key: string
+		}>
+		level?: number
+		_type: 'block'
+		_key: string
+	}>
+	links?: Array<
+		{
+			_key: string
+		} & Link
+	>
 }
 
 export type ImageGallery = {
@@ -530,6 +949,8 @@ export type HeroSplit = {
 			_key: string
 		} & Cta
 	>
+	variant?: 'default' | 'home'
+	tone?: 'none' | 'cream' | 'mint'
 	image?: {
 		asset?: SanityImageAssetReference
 		media?: unknown
@@ -632,12 +1053,134 @@ export type FormModule = {
 	form?: FormReference
 }
 
+export type FeatureGrid = {
+	_type: 'feature-grid'
+	attributes?: ModuleAttributes
+	heading?: string
+	intro?: string
+	items?: Array<{
+		title?: string
+		badge?: string
+		image?: ItemImage
+		text?: string
+		cta?: Cta
+		_type: 'item'
+		_key: string
+	}>
+	style?: 'plain' | 'cards' | 'imageCards'
+	columns?: '2' | '3'
+	tone?: 'none' | 'cream' | 'mint' | 'dark'
+}
+
+export type EventCard = {
+	_type: 'event-card'
+	attributes?: ModuleAttributes
+	eyebrow?: string
+	intro?: Array<{
+		children?: Array<{
+			marks?: Array<string>
+			text?: string
+			_type: 'span'
+			_key: string
+		}>
+		style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+		listItem?: 'bullet' | 'number'
+		markDefs?: Array<{
+			href?: string
+			_type: 'link'
+			_key: string
+		}>
+		level?: number
+		_type: 'block'
+		_key: string
+	}>
+	title?: string
+	dates?: Array<string>
+	text?: string
+	highlight?: string
+	highlightText?: string
+	ctas?: Array<
+		{
+			_key: string
+		} & Cta
+	>
+	image?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+}
+
 export type CustomHtml = {
 	_type: 'custom-html'
 	attributes?: ModuleAttributes
 	html?: Code
 	css?: Code
 	className?: string
+}
+
+export type ContactList = {
+	_type: 'contact-list'
+	attributes?: ModuleAttributes
+	eyebrow?: string
+	intro?: Array<{
+		children?: Array<{
+			marks?: Array<string>
+			text?: string
+			_type: 'span'
+			_key: string
+		}>
+		style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+		listItem?: 'bullet' | 'number'
+		markDefs?: Array<{
+			href?: string
+			_type: 'link'
+			_key: string
+		}>
+		level?: number
+		_type: 'block'
+		_key: string
+	}>
+	people?: Array<
+		{
+			_key: string
+		} & PersonReference
+	>
+}
+
+export type CollectionFeed = {
+	_type: 'collection-feed'
+	attributes?: ModuleAttributes
+	eyebrow?: string
+	intro?: Array<{
+		children?: Array<{
+			marks?: Array<string>
+			text?: string
+			_type: 'span'
+			_key: string
+		}>
+		style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+		listItem?: 'bullet' | 'number'
+		markDefs?: Array<{
+			href?: string
+			_type: 'link'
+			_key: string
+		}>
+		level?: number
+		_type: 'block'
+		_key: string
+	}>
+	source?: 'blog.post' | 'project' | 'customer'
+	limit?: number
+	layout?: 'grid' | 'carousel'
+	ctas?: Array<
+		{
+			_key: string
+		} & Cta
+	>
 }
 
 export type CardList = {
@@ -720,6 +1263,7 @@ export type Callout = {
 	_type: 'callout'
 	attributes?: ModuleAttributes
 	eyebrow?: string
+	tone?: 'none' | 'cream' | 'mint' | 'dark'
 	intro?: Array<
 		| {
 				children?: Array<{
@@ -977,7 +1521,7 @@ export type Megamenu = {
 	items?: Array<
 		| ({
 				_key: string
-		  } & LinkList)
+		  } & LinkList_2)
 		| {
 				image?: LinkCardImage
 				link?: Link
@@ -1008,7 +1552,7 @@ export type Megamenu = {
 	>
 }
 
-export type LinkList = {
+export type LinkList_2 = {
 	_type: 'link.list'
 	link?: Link
 	links?: Array<
@@ -1025,11 +1569,18 @@ export type PageReference = {
 	[internalGroqTypeReferenceTo]?: 'page'
 }
 
+export type ProjectReference = {
+	_ref: string
+	_type: 'reference'
+	_weak?: boolean
+	[internalGroqTypeReferenceTo]?: 'project'
+}
+
 export type Link = {
 	_type: 'link'
 	label?: string
 	type?: 'internal' | 'external'
-	internal?: PageReference | BlogPostReference
+	internal?: PageReference | BlogPostReference | ProjectReference
 	external?: string
 	params?: string
 }
@@ -1104,6 +1655,22 @@ export type SanityImageHotspot = {
 	width?: number
 }
 
+export type ProjectTag = {
+	_id: string
+	_type: 'project.tag'
+	_createdAt: string
+	_updatedAt: string
+	_rev: string
+	title?: string
+	slug?: Slug
+}
+
+export type Slug = {
+	_type: 'slug'
+	current?: string
+	source?: string
+}
+
 export type Logo = {
 	_id: string
 	_type: 'logo'
@@ -1136,22 +1703,6 @@ export type Logo = {
 	}
 }
 
-export type BlogCategory = {
-	_id: string
-	_type: 'blog.category'
-	_createdAt: string
-	_updatedAt: string
-	_rev: string
-	title?: string
-	slug?: Slug
-}
-
-export type Slug = {
-	_type: 'slug'
-	current?: string
-	source?: string
-}
-
 export type Form = {
 	_id: string
 	_type: 'form'
@@ -1170,6 +1721,172 @@ export type Redirect = {
 	_rev: string
 	source?: string
 	destination?: Link
+}
+
+export type CustomerReference = {
+	_ref: string
+	_type: 'reference'
+	_weak?: boolean
+	[internalGroqTypeReferenceTo]?: 'customer'
+}
+
+export type ProjectTagReference = {
+	_ref: string
+	_type: 'reference'
+	_weak?: boolean
+	[internalGroqTypeReferenceTo]?: 'project.tag'
+}
+
+export type Project = {
+	_id: string
+	_type: 'project'
+	_createdAt: string
+	_updatedAt: string
+	_rev: string
+	title?: string
+	excerpt?: string
+	coverImage?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	modules?: Array<
+		| ({
+				_key: string
+		  } & AccordionList)
+		| ({
+				_key: string
+		  } & BlogIndex)
+		| ({
+				_key: string
+		  } & BlogPostList)
+		| ({
+				_key: string
+		  } & Breadcrumbs)
+		| ({
+				_key: string
+		  } & Callout)
+		| ({
+				_key: string
+		  } & CardList)
+		| ({
+				_key: string
+		  } & CollectionFeed)
+		| ({
+				_key: string
+		  } & ContactList)
+		| ({
+				_key: string
+		  } & CustomHtml)
+		| ({
+				_key: string
+		  } & EventCard)
+		| ({
+				_key: string
+		  } & FeatureGrid)
+		| ({
+				_key: string
+		  } & FormModule)
+		| ({
+				_key: string
+		  } & HeroCover)
+		| ({
+				_key: string
+		  } & HeroSplit)
+		| ({
+				_key: string
+		  } & ImageGallery)
+		| ({
+				_key: string
+		  } & LinkList)
+		| ({
+				_key: string
+		  } & LogoList)
+		| ({
+				_key: string
+		  } & MediaText)
+		| ({
+				_key: string
+		  } & PersonList)
+		| ({
+				_key: string
+		  } & Pricing)
+		| ({
+				_key: string
+		  } & Prose)
+		| ({
+				_key: string
+		  } & ProjectIntro)
+		| ({
+				_key: string
+		  } & ProjectReveal)
+		| ({
+				_key: string
+		  } & QuoteList)
+		| ({
+				_key: string
+		  } & SchemaMarkup)
+		| ({
+				_key: string
+		  } & SearchModule)
+		| ({
+				_key: string
+		  } & ShowcaseCards)
+		| ({
+				_key: string
+		  } & Statement)
+		| ({
+				_key: string
+		  } & StatList)
+		| ({
+				_key: string
+		  } & StepList)
+		| ({
+				_key: string
+		  } & TabbedContent)
+		| ({
+				_key: string
+		  } & TextSection)
+		| {
+				ctas?: Array<
+					{
+						_key: string
+					} & Cta
+				>
+				_type: 'ctas'
+				_key: string
+		  }
+	>
+	customer?: CustomerReference
+	tags?: Array<
+		{
+			_key: string
+		} & ProjectTagReference
+	>
+	publishDate?: string
+	metadata?: Metadata
+}
+
+export type Customer = {
+	_id: string
+	_type: 'customer'
+	_createdAt: string
+	_updatedAt: string
+	_rev: string
+	name?: string
+	logo?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	url?: string
+	featured?: boolean
 }
 
 export type BlogCategoryReference = {
@@ -1262,11 +1979,7 @@ export type BlogPost = {
 		  } & SchemaMarkup)
 	>
 	publishDate?: string
-	categories?: Array<
-		{
-			_key: string
-		} & BlogCategoryReference
-	>
+	category?: BlogCategoryReference
 	author?: PersonReference
 	markdown?: Code
 	metadata?: Metadata
@@ -1288,6 +2001,8 @@ export type Person = {
 	_rev: string
 	name?: string
 	title?: string
+	email?: string
+	phone?: string
 	content?: Array<{
 		children?: Array<{
 			marks?: Array<string>
@@ -1311,9 +2026,20 @@ export type Person = {
 		media?: unknown
 		hotspot?: SanityImageHotspot
 		crop?: SanityImageCrop
+		alt?: string
 		_type: 'image'
 	}
 	enableSchema?: boolean
+}
+
+export type BlogCategory = {
+	_id: string
+	_type: 'blog.category'
+	_createdAt: string
+	_updatedAt: string
+	_rev: string
+	title?: string
+	slug?: Slug
 }
 
 export type GlobalModule = {
@@ -1346,7 +2072,19 @@ export type GlobalModule = {
 		  } & CardList)
 		| ({
 				_key: string
+		  } & CollectionFeed)
+		| ({
+				_key: string
+		  } & ContactList)
+		| ({
+				_key: string
 		  } & CustomHtml)
+		| ({
+				_key: string
+		  } & EventCard)
+		| ({
+				_key: string
+		  } & FeatureGrid)
 		| ({
 				_key: string
 		  } & FormModule)
@@ -1361,13 +2099,28 @@ export type GlobalModule = {
 		  } & ImageGallery)
 		| ({
 				_key: string
+		  } & LinkList)
+		| ({
+				_key: string
 		  } & LogoList)
+		| ({
+				_key: string
+		  } & MediaText)
 		| ({
 				_key: string
 		  } & PersonList)
 		| ({
 				_key: string
+		  } & Pricing)
+		| ({
+				_key: string
 		  } & Prose)
+		| ({
+				_key: string
+		  } & ProjectIntro)
+		| ({
+				_key: string
+		  } & ProjectReveal)
 		| ({
 				_key: string
 		  } & QuoteList)
@@ -1379,6 +2132,12 @@ export type GlobalModule = {
 		  } & SearchModule)
 		| ({
 				_key: string
+		  } & ShowcaseCards)
+		| ({
+				_key: string
+		  } & Statement)
+		| ({
+				_key: string
 		  } & StatList)
 		| ({
 				_key: string
@@ -1386,6 +2145,9 @@ export type GlobalModule = {
 		| ({
 				_key: string
 		  } & TabbedContent)
+		| ({
+				_key: string
+		  } & TextSection)
 		| ({
 				_key: string
 		  } & BlogPostContent)
@@ -1411,7 +2173,19 @@ export type GlobalModule = {
 		  } & CardList)
 		| ({
 				_key: string
+		  } & CollectionFeed)
+		| ({
+				_key: string
+		  } & ContactList)
+		| ({
+				_key: string
 		  } & CustomHtml)
+		| ({
+				_key: string
+		  } & EventCard)
+		| ({
+				_key: string
+		  } & FeatureGrid)
 		| ({
 				_key: string
 		  } & FormModule)
@@ -1426,13 +2200,28 @@ export type GlobalModule = {
 		  } & ImageGallery)
 		| ({
 				_key: string
+		  } & LinkList)
+		| ({
+				_key: string
 		  } & LogoList)
+		| ({
+				_key: string
+		  } & MediaText)
 		| ({
 				_key: string
 		  } & PersonList)
 		| ({
 				_key: string
+		  } & Pricing)
+		| ({
+				_key: string
 		  } & Prose)
+		| ({
+				_key: string
+		  } & ProjectIntro)
+		| ({
+				_key: string
+		  } & ProjectReveal)
 		| ({
 				_key: string
 		  } & QuoteList)
@@ -1444,6 +2233,12 @@ export type GlobalModule = {
 		  } & SearchModule)
 		| ({
 				_key: string
+		  } & ShowcaseCards)
+		| ({
+				_key: string
+		  } & Statement)
+		| ({
+				_key: string
 		  } & StatList)
 		| ({
 				_key: string
@@ -1451,6 +2246,9 @@ export type GlobalModule = {
 		| ({
 				_key: string
 		  } & TabbedContent)
+		| ({
+				_key: string
+		  } & TextSection)
 		| ({
 				_key: string
 		  } & BlogPostContent)
@@ -1485,7 +2283,19 @@ export type Page = {
 		  } & CardList)
 		| ({
 				_key: string
+		  } & CollectionFeed)
+		| ({
+				_key: string
+		  } & ContactList)
+		| ({
+				_key: string
 		  } & CustomHtml)
+		| ({
+				_key: string
+		  } & EventCard)
+		| ({
+				_key: string
+		  } & FeatureGrid)
 		| ({
 				_key: string
 		  } & FormModule)
@@ -1500,13 +2310,28 @@ export type Page = {
 		  } & ImageGallery)
 		| ({
 				_key: string
+		  } & LinkList)
+		| ({
+				_key: string
 		  } & LogoList)
+		| ({
+				_key: string
+		  } & MediaText)
 		| ({
 				_key: string
 		  } & PersonList)
 		| ({
 				_key: string
+		  } & Pricing)
+		| ({
+				_key: string
 		  } & Prose)
+		| ({
+				_key: string
+		  } & ProjectIntro)
+		| ({
+				_key: string
+		  } & ProjectReveal)
 		| ({
 				_key: string
 		  } & QuoteList)
@@ -1518,6 +2343,12 @@ export type Page = {
 		  } & SearchModule)
 		| ({
 				_key: string
+		  } & ShowcaseCards)
+		| ({
+				_key: string
+		  } & Statement)
+		| ({
+				_key: string
 		  } & StatList)
 		| ({
 				_key: string
@@ -1525,6 +2356,9 @@ export type Page = {
 		| ({
 				_key: string
 		  } & TabbedContent)
+		| ({
+				_key: string
+		  } & TextSection)
 	>
 	markdown?: Code
 	metadata?: Metadata
@@ -1587,6 +2421,7 @@ export type Site = {
 	}
 	announcement?: AnnouncementReference
 	header?: NavigationReference
+	menu?: NavigationReference
 	ctas?: Array<
 		{
 			_key: string
@@ -1613,6 +2448,9 @@ export type Site = {
 		_type: 'block'
 		_key: string
 	}>
+	email?: string
+	phone?: string
+	address?: string
 }
 
 export type Navigation = {
@@ -1651,7 +2489,7 @@ export type Navigation = {
 		  } & Link)
 		| ({
 				_key: string
-		  } & LinkList)
+		  } & LinkList_2)
 		| ({
 				_key: string
 		  } & Megamenu)
@@ -1992,27 +2830,41 @@ export type AllSanitySchemaTypes =
 	| SanityImageAssetReference
 	| CardImage
 	| Icon
+	| ItemImage
 	| Mobile
+	| Visual
 	| TabIcon
 	| LinkCardImage
+	| TextSection
 	| TabbedContent
 	| StepList
 	| StatList
+	| Statement
+	| ShowcaseCards
 	| SearchModule
 	| SchemaMarkup
 	| QuoteReference
 	| QuoteList
+	| ProjectReveal
+	| ProjectIntro
 	| Prose
+	| Pricing
 	| PersonReference
 	| PersonList
+	| MediaText
 	| LogoReference
 	| LogoList
+	| LinkList
 	| ImageGallery
 	| HeroSplit
 	| HeroCover
 	| FormReference
 	| FormModule
+	| FeatureGrid
+	| EventCard
 	| CustomHtml
+	| ContactList
+	| CollectionFeed
 	| CardList
 	| Callout
 	| Breadcrumbs
@@ -2026,23 +2878,29 @@ export type AllSanitySchemaTypes =
 	| ModuleAttributes
 	| Metadata
 	| Megamenu
-	| LinkList
+	| LinkList_2
 	| PageReference
+	| ProjectReference
 	| Link
 	| Cta
 	| CodeGroup
 	| Quote
 	| SanityImageCrop
 	| SanityImageHotspot
-	| Logo
-	| BlogCategory
+	| ProjectTag
 	| Slug
+	| Logo
 	| Form
 	| Redirect
+	| CustomerReference
+	| ProjectTagReference
+	| Project
+	| Customer
 	| BlogCategoryReference
 	| BlogPost
 	| Code
 	| Person
+	| BlogCategory
 	| GlobalModule
 	| Page
 	| AnnouncementReference
@@ -2079,7 +2937,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/app/(frontend)/[[...slug]]/page.tsx
 // Variable: PAGE_QUERY
-// Query: *[_type == 'page' && metadata.slug.current == $slug][0]{		...,		// concatenate first, then resolve every module with a single projection		'modules': (			// global modules (before)			*[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]			// path modules (before)			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]			// page modules			+ modules[]			// path modules (after)			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]			// global modules (after)			+ *[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]		)[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	}, }	}
+// Query: *[_type == 'page' && metadata.slug.current == $slug][0]{		...,		// concatenate first, then resolve every module with a single projection		'modules': (			// global modules (before)			*[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]			// path modules (before)			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]			// page modules			+ modules[]			// path modules (after)			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]			// global modules (after)			+ *[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]		)[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'contact-list' => {		people[]->{			_id,			name,			title,			email,			phone,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'event-card' => {		ctas[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'feature-grid' => {		items[]{			...,			cta{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'link-list' => {		links[]{				...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'pricing' => {		plans[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'project-reveal' => {		labelCta{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'showcase-cards' => {		items[]{			...,			cta{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'text-section' => {		ctas[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	}, }	}
 export type PAGE_QUERY_RESULT = {
 	_id: string
 	_type: 'page'
@@ -2120,7 +2978,7 @@ export type PAGE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -2136,6 +2994,11 @@ export type PAGE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -2221,6 +3084,7 @@ export type PAGE_QUERY_RESULT = {
 								_type: 'callout'
 								attributes?: ModuleAttributes
 								eyebrow?: string
+								tone?: 'cream' | 'dark' | 'mint' | 'none'
 								intro?: Array<
 									| ({
 											_key: string
@@ -2269,7 +3133,8 @@ export type PAGE_QUERY_RESULT = {
 												_type: 'link'
 												label?: string
 												type?: 'external' | 'internal'
-												internal?: BlogPostReference | PageReference
+												internal?:
+													BlogPostReference | PageReference | ProjectReference
 												external?: string
 												params?: string
 										  }
@@ -2285,6 +3150,11 @@ export type PAGE_QUERY_RESULT = {
 													  }
 													| {
 															_type: 'page'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| {
+															_type: 'project'
 															title: string | null
 															slug: string | '/' | null
 													  }
@@ -2345,7 +3215,7 @@ export type PAGE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -2361,6 +3231,11 @@ export type PAGE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -2385,7 +3260,7 @@ export type PAGE_QUERY_RESULT = {
 							_type: 'link'
 							label?: string
 							type?: 'external' | 'internal'
-							internal?: BlogPostReference | PageReference
+							internal?: BlogPostReference | PageReference | ProjectReference
 							external?: string
 							params?: string
 					  }
@@ -2405,6 +3280,11 @@ export type PAGE_QUERY_RESULT = {
 										title: string | null
 										slug: string | '/' | null
 								  }
+								| {
+										_type: 'project'
+										title: string | null
+										slug: string | '/' | null
+								  }
 								| null
 							external?: string
 							params?: string
@@ -2418,6 +3298,7 @@ export type PAGE_QUERY_RESULT = {
 				_type: 'callout'
 				attributes?: ModuleAttributes
 				eyebrow?: string
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
 				intro?: Array<
 					| ({
 							_key: string
@@ -2466,7 +3347,7 @@ export type PAGE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -2482,6 +3363,11 @@ export type PAGE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -2570,7 +3456,8 @@ export type PAGE_QUERY_RESULT = {
 									_type: 'link'
 									label?: string
 									type?: 'external' | 'internal'
-									internal?: BlogPostReference | PageReference
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
 									external?: string
 									params?: string
 							  }
@@ -2586,6 +3473,11 @@ export type PAGE_QUERY_RESULT = {
 										  }
 										| {
 												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
 												title: string | null
 												slug: string | '/' | null
 										  }
@@ -2607,7 +3499,7 @@ export type PAGE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -2626,6 +3518,11 @@ export type PAGE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -2639,11 +3536,279 @@ export type PAGE_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'collection-feed'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				source?: 'blog.post' | 'customer' | 'project'
+				limit?: number
+				layout?: 'carousel' | 'grid'
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'contact-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				people: Array<{
+					_id: string
+					name: string | null
+					title: string | null
+					email: string | null
+					phone: string | null
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata: SanityImageMetadata | null
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'custom-html'
 				attributes?: ModuleAttributes
 				html?: Code
 				css?: Code
 				className?: string
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'event-card'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				title?: string
+				dates?: Array<string>
+				text?: string
+				highlight?: string
+				highlightText?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				image?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'feature-grid'
+				attributes?: ModuleAttributes
+				heading?: string
+				intro?: string
+				items: Array<{
+					title?: string
+					badge?: string
+					image?: ItemImage
+					text?: string
+					cta: {
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					} | null
+					_type: 'item'
+					_key: string
+				}> | null
+				style?: 'cards' | 'imageCards' | 'plain'
+				columns?: '2' | '3'
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
 				ctas: null
 				sidebar: null
 		  }
@@ -2736,7 +3901,7 @@ export type PAGE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -2752,6 +3917,11 @@ export type PAGE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -2821,7 +3991,7 @@ export type PAGE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -2840,6 +4010,11 @@ export type PAGE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -2847,6 +4022,8 @@ export type PAGE_QUERY_RESULT = {
 						| null
 					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
 				}> | null
+				variant?: 'default' | 'home'
+				tone?: 'cream' | 'mint' | 'none'
 				image?: {
 					asset?: SanityImageAssetReference
 					media?: unknown
@@ -2927,6 +4104,69 @@ export type PAGE_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'link-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				links: Array<
+					| {
+							_key: string
+							_type: 'link'
+							label?: string
+							type?: 'external' | 'internal'
+							internal?: BlogPostReference | PageReference | ProjectReference
+							external?: string
+							params?: string
+					  }
+					| {
+							_key: string
+							_type: 'link'
+							label?: string
+							type?: 'external' | 'internal'
+							internal:
+								| {
+										_type: 'blog.post'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| {
+										_type: 'project'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| null
+							external?: string
+							params?: string
+					  }
+				> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'logo-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -2984,6 +4224,93 @@ export type PAGE_QUERY_RESULT = {
 				autoScroll?: boolean
 				duration?: number
 				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'media-text'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				content?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				tone?: 'cream' | 'mint' | 'none'
+				image?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					onRight?: boolean
+					_type: 'image'
+				}
 				sidebar: null
 		  }
 		| {
@@ -3058,10 +4385,316 @@ export type PAGE_QUERY_RESULT = {
 						media?: unknown
 						hotspot?: SanityImageHotspot
 						crop?: SanityImageCrop
+						alt?: string
 						_type: 'image'
 					} | null
 				}> | null
 				columns?: number
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'pricing'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				plans: Array<{
+					name?: string
+					label?: string
+					description?: string
+					priceMonthly?: string
+					priceYearly?: string
+					features?: Array<string>
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					highlighted?: boolean
+					_type: 'plan'
+					_key: string
+				}> | null
+				note?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'project-intro'
+				attributes?: ModuleAttributes
+				label?: string
+				heading?: string
+				content?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+					| {
+							asset?: SanityImageAssetReference
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							alt?: string
+							_type: 'image'
+							_key: string
+					  }
+				>
+				imageOne?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageTwo?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageThree?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				tone?: 'cream' | 'mint' | 'none'
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'project-reveal'
+				attributes?: ModuleAttributes
+				label?: string
+				labelCta: {
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				} | null
+				heading?: string
+				contentOne?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				contentTwo?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				imageOne?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageTwo?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageThree?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				tone?: 'cream' | 'mint' | 'none'
 				ctas: null
 				sidebar: null
 		  }
@@ -3124,7 +4757,8 @@ export type PAGE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -3140,6 +4774,11 @@ export type PAGE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -3258,6 +4897,7 @@ export type PAGE_QUERY_RESULT = {
 								_type: 'callout'
 								attributes?: ModuleAttributes
 								eyebrow?: string
+								tone?: 'cream' | 'dark' | 'mint' | 'none'
 								intro?: Array<
 									| ({
 											_key: string
@@ -3306,7 +4946,8 @@ export type PAGE_QUERY_RESULT = {
 												_type: 'link'
 												label?: string
 												type?: 'external' | 'internal'
-												internal?: BlogPostReference | PageReference
+												internal?:
+													BlogPostReference | PageReference | ProjectReference
 												external?: string
 												params?: string
 										  }
@@ -3322,6 +4963,11 @@ export type PAGE_QUERY_RESULT = {
 													  }
 													| {
 															_type: 'page'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| {
+															_type: 'project'
 															title: string | null
 															slug: string | '/' | null
 													  }
@@ -3468,6 +5114,63 @@ export type PAGE_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'showcase-cards'
+				attributes?: ModuleAttributes
+				heading?: string
+				intro?: string
+				items: Array<{
+					visual?: Visual
+					title?: string
+					text?: string
+					cta: {
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					} | null
+					_type: 'card'
+					_key: string
+				}> | null
+				panelTone?: 'cream' | 'mint' | 'muted'
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'stat-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -3522,6 +5225,71 @@ export type PAGE_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'statement'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				content?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'step-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -3552,7 +5320,7 @@ export type PAGE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -3568,6 +5336,11 @@ export type PAGE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -3710,7 +5483,8 @@ export type PAGE_QUERY_RESULT = {
 									_type: 'link'
 									label?: string
 									type?: 'external' | 'internal'
-									internal?: BlogPostReference | PageReference
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
 									external?: string
 									params?: string
 							  }
@@ -3729,6 +5503,11 @@ export type PAGE_QUERY_RESULT = {
 												title: string | null
 												slug: string | '/' | null
 										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
 										| null
 									external?: string
 									params?: string
@@ -3740,6 +5519,126 @@ export type PAGE_QUERY_RESULT = {
 					_key: string
 				}> | null
 				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'text-section'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				columns?: Array<{
+					content?: Array<
+						| ({
+								_key: string
+						  } & CustomHtml)
+						| {
+								children?: Array<{
+									marks?: Array<string>
+									text?: string
+									_type: 'span'
+									_key: string
+								}>
+								style?:
+									| 'blockquote'
+									| 'h1'
+									| 'h2'
+									| 'h3'
+									| 'h4'
+									| 'h5'
+									| 'h6'
+									| 'normal'
+								listItem?: 'bullet' | 'number'
+								markDefs?: Array<{
+									href?: string
+									_type: 'link'
+									_key: string
+								}>
+								level?: number
+								_type: 'block'
+								_key: string
+						  }
+						| {
+								asset?: SanityImageAssetReference
+								media?: unknown
+								hotspot?: SanityImageHotspot
+								crop?: SanityImageCrop
+								alt?: string
+								_type: 'image'
+								_key: string
+						  }
+					>
+					_type: 'column'
+					_key: string
+				}>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				images?: Array<{
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+					_key: string
+				}>
+				tone?: 'cream' | 'mint' | 'none'
+				layout?: 'sideHeading' | 'stacked'
 				sidebar: null
 		  }
 		| null
@@ -3756,46 +5655,9 @@ export type PAGE_METADATA_QUERY_RESULT = {
 	hasMarkdown: false | true
 } | null
 
-// Source: src/app/(frontend)/api/md/[...slug]/route.ts
-// Variable: BLOG_INDEX_MD_QUERY
-// Query: {	'markdown': *[_type == 'page' && metadata.slug.current == $slug][0].markdown.code,	'posts': 	*[_type == 'blog.post'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& length(markdown.code) > 0	] | order(publishDate desc) {		'title': coalesce(title, metadata.title),		'slug': $blogDir + '/' + metadata.slug.current,		'description': metadata.description,	}}
-export type BLOG_INDEX_MD_QUERY_RESULT = {
-	markdown: string | null
-	posts: Array<{
-		title: string | null
-		slug: unknown
-		description: string | null
-	}>
-}
-
-// Source: src/app/(frontend)/api/md/[...slug]/route.ts
-// Variable: PAGE_MD_QUERY
-// Query: *[_type == 'page' && metadata.slug.current == $slug][0].markdown.code
-export type PAGE_MD_QUERY_RESULT = string | null
-
-// Source: src/app/(frontend)/api/md/[...slug]/route.ts
-// Variable: BLOG_POST_MD_QUERY
-// Query: *[_type == 'blog.post' && metadata.slug.current == $slug][0].markdown.code
-export type BLOG_POST_MD_QUERY_RESULT = string | null
-
-// Source: src/app/(frontend)/api/og/route.tsx
-// Variable: OG_QUERY
-// Query: *[_type == $type && metadata.slug.current == $slug][0]{	'title': coalesce(metadata.title, title),}
-export type OG_QUERY_RESULT =
-	| {
-			title: null
-	  }
-	| {
-			title: string | null
-	  }
-	| {
-			title: string | null
-	  }
-	| null
-
-// Source: src/app/(frontend)/blog/[slug]/page.tsx
+// Source: src/app/(frontend)/aktuelles/[category]/[slug]/page.tsx
 // Variable: BLOG_POST_QUERY
-// Query: *[_type == 'blog.post' && metadata.slug.current == $slug][0]{	...,	content[]{		...,		_type == 'image' => {			...,			asset->		},		_type == 'ctas' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},	'contentPlainText': pt::text(content),	'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{		style,		'text': pt::text(@)	},		'readTime': length(string::split(pt::text(content), ' ')) / 200,	categories[]->{		title,		slug	},	author->{		name,		title,		enableSchema,		'description': pt::text(content),		image{			...,			asset->		}	},	// concatenate first, then resolve every module with a single projection	'modules': (		// global modules (before)		*[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]		// path modules (before)		+ *[_type == 'global-module' && path == $blogDir].before[]		// path modules (after)		+ *[_type == 'global-module' && path == $blogDir].after[]		// global modules (after)		+ *[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]	)[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	}, }}
+// Query: *[	_type == 'blog.post'	&& metadata.slug.current == $slug	&& category->slug.current == $category][0]{	...,	content[]{		...,		_type == 'image' => {			...,			asset->		},		_type == 'ctas' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},	'contentPlainText': pt::text(content),	'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{		style,		'text': pt::text(@)	},		'readTime': length(string::split(pt::text(content), ' ')) / 200,	category->{		title,		slug	},	author->{		name,		title,		enableSchema,		'description': pt::text(content),		image{			...,			asset->		}	},	'modules': (		*[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]		+ *[_type == 'global-module' && path == $blogDir].before[]		+ *[_type == 'global-module' && path == $blogDir].after[]		+ *[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]	)[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'contact-list' => {		people[]->{			_id,			name,			title,			email,			phone,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'event-card' => {		ctas[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'feature-grid' => {		items[]{			...,			cta{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'link-list' => {		links[]{				...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'pricing' => {		plans[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'project-reveal' => {		labelCta{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'showcase-cards' => {		items[]{			...,			cta{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'text-section' => {		ctas[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	}, }}
 export type BLOG_POST_QUERY_RESULT = {
 	_id: string
 	_type: 'blog.post'
@@ -3909,7 +5771,7 @@ export type BLOG_POST_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -3925,6 +5787,11 @@ export type BLOG_POST_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -4041,10 +5908,10 @@ export type BLOG_POST_QUERY_RESULT = {
 		  }
 	> | null
 	publishDate?: string
-	categories: Array<{
+	category: {
 		title: string | null
 		slug: Slug | null
-	}> | null
+	} | null
 	author: {
 		name: string | null
 		title: string | null
@@ -4076,6 +5943,7 @@ export type BLOG_POST_QUERY_RESULT = {
 			media?: unknown
 			hotspot?: SanityImageHotspot
 			crop?: SanityImageCrop
+			alt?: string
 			_type: 'image'
 		} | null
 	} | null
@@ -4121,7 +5989,7 @@ export type BLOG_POST_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -4137,6 +6005,11 @@ export type BLOG_POST_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -4222,6 +6095,7 @@ export type BLOG_POST_QUERY_RESULT = {
 								_type: 'callout'
 								attributes?: ModuleAttributes
 								eyebrow?: string
+								tone?: 'cream' | 'dark' | 'mint' | 'none'
 								intro?: Array<
 									| ({
 											_key: string
@@ -4270,7 +6144,8 @@ export type BLOG_POST_QUERY_RESULT = {
 												_type: 'link'
 												label?: string
 												type?: 'external' | 'internal'
-												internal?: BlogPostReference | PageReference
+												internal?:
+													BlogPostReference | PageReference | ProjectReference
 												external?: string
 												params?: string
 										  }
@@ -4286,6 +6161,11 @@ export type BLOG_POST_QUERY_RESULT = {
 													  }
 													| {
 															_type: 'page'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| {
+															_type: 'project'
 															title: string | null
 															slug: string | '/' | null
 													  }
@@ -4346,7 +6226,7 @@ export type BLOG_POST_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -4362,6 +6242,11 @@ export type BLOG_POST_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -4386,7 +6271,7 @@ export type BLOG_POST_QUERY_RESULT = {
 							_type: 'link'
 							label?: string
 							type?: 'external' | 'internal'
-							internal?: BlogPostReference | PageReference
+							internal?: BlogPostReference | PageReference | ProjectReference
 							external?: string
 							params?: string
 					  }
@@ -4406,6 +6291,11 @@ export type BLOG_POST_QUERY_RESULT = {
 										title: string | null
 										slug: string | '/' | null
 								  }
+								| {
+										_type: 'project'
+										title: string | null
+										slug: string | '/' | null
+								  }
 								| null
 							external?: string
 							params?: string
@@ -4419,6 +6309,7 @@ export type BLOG_POST_QUERY_RESULT = {
 				_type: 'callout'
 				attributes?: ModuleAttributes
 				eyebrow?: string
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
 				intro?: Array<
 					| ({
 							_key: string
@@ -4467,7 +6358,7 @@ export type BLOG_POST_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -4483,6 +6374,11 @@ export type BLOG_POST_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -4571,7 +6467,8 @@ export type BLOG_POST_QUERY_RESULT = {
 									_type: 'link'
 									label?: string
 									type?: 'external' | 'internal'
-									internal?: BlogPostReference | PageReference
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
 									external?: string
 									params?: string
 							  }
@@ -4587,6 +6484,11 @@ export type BLOG_POST_QUERY_RESULT = {
 										  }
 										| {
 												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
 												title: string | null
 												slug: string | '/' | null
 										  }
@@ -4608,7 +6510,7 @@ export type BLOG_POST_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -4627,6 +6529,11 @@ export type BLOG_POST_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -4640,11 +6547,279 @@ export type BLOG_POST_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'collection-feed'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				source?: 'blog.post' | 'customer' | 'project'
+				limit?: number
+				layout?: 'carousel' | 'grid'
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'contact-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				people: Array<{
+					_id: string
+					name: string | null
+					title: string | null
+					email: string | null
+					phone: string | null
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata: SanityImageMetadata | null
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'custom-html'
 				attributes?: ModuleAttributes
 				html?: Code
 				css?: Code
 				className?: string
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'event-card'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				title?: string
+				dates?: Array<string>
+				text?: string
+				highlight?: string
+				highlightText?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				image?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'feature-grid'
+				attributes?: ModuleAttributes
+				heading?: string
+				intro?: string
+				items: Array<{
+					title?: string
+					badge?: string
+					image?: ItemImage
+					text?: string
+					cta: {
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					} | null
+					_type: 'item'
+					_key: string
+				}> | null
+				style?: 'cards' | 'imageCards' | 'plain'
+				columns?: '2' | '3'
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
 				ctas: null
 				sidebar: null
 		  }
@@ -4737,7 +6912,7 @@ export type BLOG_POST_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -4753,6 +6928,11 @@ export type BLOG_POST_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -4822,7 +7002,7 @@ export type BLOG_POST_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -4841,6 +7021,11 @@ export type BLOG_POST_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -4848,6 +7033,8 @@ export type BLOG_POST_QUERY_RESULT = {
 						| null
 					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
 				}> | null
+				variant?: 'default' | 'home'
+				tone?: 'cream' | 'mint' | 'none'
 				image?: {
 					asset?: SanityImageAssetReference
 					media?: unknown
@@ -4928,6 +7115,69 @@ export type BLOG_POST_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'link-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				links: Array<
+					| {
+							_key: string
+							_type: 'link'
+							label?: string
+							type?: 'external' | 'internal'
+							internal?: BlogPostReference | PageReference | ProjectReference
+							external?: string
+							params?: string
+					  }
+					| {
+							_key: string
+							_type: 'link'
+							label?: string
+							type?: 'external' | 'internal'
+							internal:
+								| {
+										_type: 'blog.post'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| {
+										_type: 'project'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| null
+							external?: string
+							params?: string
+					  }
+				> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'logo-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -4985,6 +7235,93 @@ export type BLOG_POST_QUERY_RESULT = {
 				autoScroll?: boolean
 				duration?: number
 				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'media-text'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				content?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				tone?: 'cream' | 'mint' | 'none'
+				image?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					onRight?: boolean
+					_type: 'image'
+				}
 				sidebar: null
 		  }
 		| {
@@ -5059,10 +7396,316 @@ export type BLOG_POST_QUERY_RESULT = {
 						media?: unknown
 						hotspot?: SanityImageHotspot
 						crop?: SanityImageCrop
+						alt?: string
 						_type: 'image'
 					} | null
 				}> | null
 				columns?: number
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'pricing'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				plans: Array<{
+					name?: string
+					label?: string
+					description?: string
+					priceMonthly?: string
+					priceYearly?: string
+					features?: Array<string>
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					highlighted?: boolean
+					_type: 'plan'
+					_key: string
+				}> | null
+				note?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'project-intro'
+				attributes?: ModuleAttributes
+				label?: string
+				heading?: string
+				content?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+					| {
+							asset?: SanityImageAssetReference
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							alt?: string
+							_type: 'image'
+							_key: string
+					  }
+				>
+				imageOne?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageTwo?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageThree?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				tone?: 'cream' | 'mint' | 'none'
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'project-reveal'
+				attributes?: ModuleAttributes
+				label?: string
+				labelCta: {
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				} | null
+				heading?: string
+				contentOne?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				contentTwo?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				imageOne?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageTwo?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageThree?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				tone?: 'cream' | 'mint' | 'none'
 				ctas: null
 				sidebar: null
 		  }
@@ -5125,7 +7768,8 @@ export type BLOG_POST_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -5141,6 +7785,11 @@ export type BLOG_POST_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -5259,6 +7908,7 @@ export type BLOG_POST_QUERY_RESULT = {
 								_type: 'callout'
 								attributes?: ModuleAttributes
 								eyebrow?: string
+								tone?: 'cream' | 'dark' | 'mint' | 'none'
 								intro?: Array<
 									| ({
 											_key: string
@@ -5307,7 +7957,8 @@ export type BLOG_POST_QUERY_RESULT = {
 												_type: 'link'
 												label?: string
 												type?: 'external' | 'internal'
-												internal?: BlogPostReference | PageReference
+												internal?:
+													BlogPostReference | PageReference | ProjectReference
 												external?: string
 												params?: string
 										  }
@@ -5323,6 +7974,11 @@ export type BLOG_POST_QUERY_RESULT = {
 													  }
 													| {
 															_type: 'page'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| {
+															_type: 'project'
 															title: string | null
 															slug: string | '/' | null
 													  }
@@ -5469,6 +8125,63 @@ export type BLOG_POST_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'showcase-cards'
+				attributes?: ModuleAttributes
+				heading?: string
+				intro?: string
+				items: Array<{
+					visual?: Visual
+					title?: string
+					text?: string
+					cta: {
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					} | null
+					_type: 'card'
+					_key: string
+				}> | null
+				panelTone?: 'cream' | 'mint' | 'muted'
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'stat-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -5523,6 +8236,71 @@ export type BLOG_POST_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'statement'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				content?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'step-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -5553,7 +8331,7 @@ export type BLOG_POST_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -5569,6 +8347,11 @@ export type BLOG_POST_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -5711,7 +8494,8 @@ export type BLOG_POST_QUERY_RESULT = {
 									_type: 'link'
 									label?: string
 									type?: 'external' | 'internal'
-									internal?: BlogPostReference | PageReference
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
 									external?: string
 									params?: string
 							  }
@@ -5730,6 +8514,11 @@ export type BLOG_POST_QUERY_RESULT = {
 												title: string | null
 												slug: string | '/' | null
 										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
 										| null
 									external?: string
 									params?: string
@@ -5743,28 +8532,289 @@ export type BLOG_POST_QUERY_RESULT = {
 				ctas: null
 				sidebar: null
 		  }
+		| {
+				_key: string
+				_type: 'text-section'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				columns?: Array<{
+					content?: Array<
+						| ({
+								_key: string
+						  } & CustomHtml)
+						| {
+								children?: Array<{
+									marks?: Array<string>
+									text?: string
+									_type: 'span'
+									_key: string
+								}>
+								style?:
+									| 'blockquote'
+									| 'h1'
+									| 'h2'
+									| 'h3'
+									| 'h4'
+									| 'h5'
+									| 'h6'
+									| 'normal'
+								listItem?: 'bullet' | 'number'
+								markDefs?: Array<{
+									href?: string
+									_type: 'link'
+									_key: string
+								}>
+								level?: number
+								_type: 'block'
+								_key: string
+						  }
+						| {
+								asset?: SanityImageAssetReference
+								media?: unknown
+								hotspot?: SanityImageHotspot
+								crop?: SanityImageCrop
+								alt?: string
+								_type: 'image'
+								_key: string
+						  }
+					>
+					_type: 'column'
+					_key: string
+				}>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				images?: Array<{
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+					_key: string
+				}>
+				tone?: 'cream' | 'mint' | 'none'
+				layout?: 'sideHeading' | 'stacked'
+				sidebar: null
+		  }
 		| null
 	>
 } | null
 
-// Source: src/app/(frontend)/blog/[slug]/page.tsx
+// Source: src/app/(frontend)/aktuelles/[category]/[slug]/page.tsx
 // Variable: BLOG_POST_METADATA_QUERY
-// Query: *[_type == 'blog.post' && metadata.slug.current == $slug][0]{	metadata,	publishDate,	author->{ name },	categories[]->{ title },	'hasMarkdown': defined(markdown.code)}
+// Query: *[	_type == 'blog.post'	&& metadata.slug.current == $slug	&& category->slug.current == $category][0]{	metadata,	publishDate,	author->{ name },	category->{ title, slug },	'hasMarkdown': defined(markdown.code)}
 export type BLOG_POST_METADATA_QUERY_RESULT = {
 	metadata: Metadata | null
 	publishDate: string | null
 	author: {
 		name: string | null
 	} | null
-	categories: Array<{
+	category: {
 		title: string | null
-	}> | null
+		slug: Slug | null
+	} | null
 	hasMarkdown: false | true
 } | null
 
-// Source: src/app/(frontend)/blog/rss.xml/route.ts
+// Source: src/app/(frontend)/aktuelles/[category]/page.tsx
+// Variable: CATEGORY_PAGE_QUERY
+// Query: {	'category': *[_type == 'blog.category' && slug.current == $category][0]{ title, archiveTitle, description, slug },	'total': count(*[_type == 'blog.post' && category->slug.current == $category]),	'posts': *[_type == 'blog.post' && category->slug.current == $category]|order(publishDate desc)[$start...$end]{			_id,	_type,	title,	publishDate,	'slug': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,	metadata{		slug,		description,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	},	category->{		title,		slug	},	author->{		name,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	}	}}
+export type CATEGORY_PAGE_QUERY_RESULT = {
+	category: {
+		title: string | null
+		archiveTitle: null
+		description: null
+		slug: Slug | null
+	} | null
+	total: number
+	posts: Array<{
+		_id: string
+		_type: 'blog.post'
+		title: string | null
+		publishDate: string | null
+		slug: string | null
+		metadata: {
+			slug: Slug | null
+			description: string | null
+			image: {
+				asset: {
+					_id: string
+					url: string | null
+					metadata: {
+						lqip: string | null
+					} | null
+				} | null
+				media?: unknown
+				hotspot?: SanityImageHotspot
+				crop?: SanityImageCrop
+				_type: 'image'
+			} | null
+		} | null
+		category: {
+			title: string | null
+			slug: Slug | null
+		} | null
+		author: {
+			name: string | null
+			image: {
+				asset: {
+					_id: string
+					url: string | null
+					metadata: {
+						lqip: string | null
+					} | null
+				} | null
+				media?: unknown
+				hotspot?: SanityImageHotspot
+				crop?: SanityImageCrop
+				alt?: string
+				_type: 'image'
+			} | null
+		} | null
+	}>
+}
+
+// Source: src/app/(frontend)/aktuelles/[category]/page/[page]/page.tsx
+// Variable: CATEGORY_PAGE_NUMBER_QUERY
+// Query: {	'category': *[_type == 'blog.category' && slug.current == $category][0]{ title, archiveTitle, description, slug },	'total': count(*[_type == 'blog.post' && category->slug.current == $category]),	'posts': *[_type == 'blog.post' && category->slug.current == $category]|order(publishDate desc)[$start...$end]{			_id,	_type,	title,	publishDate,	'slug': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,	metadata{		slug,		description,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	},	category->{		title,		slug	},	author->{		name,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	}	}}
+export type CATEGORY_PAGE_NUMBER_QUERY_RESULT = {
+	category: {
+		title: string | null
+		archiveTitle: null
+		description: null
+		slug: Slug | null
+	} | null
+	total: number
+	posts: Array<{
+		_id: string
+		_type: 'blog.post'
+		title: string | null
+		publishDate: string | null
+		slug: string | null
+		metadata: {
+			slug: Slug | null
+			description: string | null
+			image: {
+				asset: {
+					_id: string
+					url: string | null
+					metadata: {
+						lqip: string | null
+					} | null
+				} | null
+				media?: unknown
+				hotspot?: SanityImageHotspot
+				crop?: SanityImageCrop
+				_type: 'image'
+			} | null
+		} | null
+		category: {
+			title: string | null
+			slug: Slug | null
+		} | null
+		author: {
+			name: string | null
+			image: {
+				asset: {
+					_id: string
+					url: string | null
+					metadata: {
+						lqip: string | null
+					} | null
+				} | null
+				media?: unknown
+				hotspot?: SanityImageHotspot
+				crop?: SanityImageCrop
+				alt?: string
+				_type: 'image'
+			} | null
+		} | null
+	}>
+}
+
+// Source: src/app/(frontend)/aktuelles/page.tsx
+// Variable: BRIDGE_CATEGORIES_QUERY
+// Query: *[	_type == 'blog.category'	&& defined(slug.current)	&& slug.current != 'aktuelles']|order(title asc){	title,	'slug': slug.current,	'count': count(*[_type == 'blog.post' && references(^._id)]),	'image': *[		_type == 'blog.post'		&& references(^._id)		&& defined(metadata.image.asset)	]|order(publishDate desc)[0]{		title,		'image': metadata.image{			...,			asset->{_id, metadata{dimensions}}		}	}}
+export type BRIDGE_CATEGORIES_QUERY_RESULT = Array<{
+	title: string | null
+	slug: string
+	count: number
+	image: {
+		title: string | null
+		image: {
+			asset: {
+				_id: string
+				metadata: {
+					dimensions: SanityImageDimensions | null
+				} | null
+			}
+			media?: unknown
+			hotspot?: SanityImageHotspot
+			crop?: SanityImageCrop
+			_type: 'image'
+		}
+	} | null
+}>
+
+// Source: src/app/(frontend)/aktuelles/rss.xml/route.ts
 // Variable: BLOG_RSS_QUERY
-// Query: {	'site': *[_type == 'site'][0]{ title },	'blog': *[_type == 'page' && metadata.slug.current == $blogDir][0]{		metadata	},	'posts': *[_type == 'blog.post' && metadata.noIndex != true]|order(publishDate desc){		title,		content[]{			...,			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				}			}		},		publishDate,		categories[]->{ title },		author->{ name },		metadata	}}
+// Query: {	'site': *[_type == 'site'][0]{ title },	'blog': *[_type == 'page' && metadata.slug.current == $blogDir][0]{ metadata },	'posts': *[_type == 'blog.post' && metadata.noIndex != true]|order(publishDate desc){		title,		content[]{			...,			_type == 'ctas' => { ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } } }		},		publishDate,		category->{ title, slug },		author->{ name },		metadata	}}
 export type BLOG_RSS_QUERY_RESULT = {
 	site: {
 		title: string | null
@@ -5887,7 +8937,8 @@ export type BLOG_RSS_QUERY_RESULT = {
 									_type: 'link'
 									label?: string
 									type?: 'external' | 'internal'
-									internal?: BlogPostReference | PageReference
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
 									external?: string
 									params?: string
 							  }
@@ -5903,6 +8954,11 @@ export type BLOG_RSS_QUERY_RESULT = {
 										  }
 										| {
 												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
 												title: string | null
 												slug: string | '/' | null
 										  }
@@ -5998,9 +9054,10 @@ export type BLOG_RSS_QUERY_RESULT = {
 			  }
 		> | null
 		publishDate: string | null
-		categories: Array<{
+		category: {
 			title: string | null
-		}> | null
+			slug: Slug | null
+		} | null
 		author: {
 			name: string | null
 		} | null
@@ -6008,9 +9065,46 @@ export type BLOG_RSS_QUERY_RESULT = {
 	}>
 }
 
+// Source: src/app/(frontend)/api/md/[...slug]/route.ts
+// Variable: BLOG_INDEX_MD_QUERY
+// Query: {	'markdown': *[_type == 'page' && metadata.slug.current == $slug][0].markdown.code,	'posts': 	*[_type == 'blog.post'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& length(markdown.code) > 0	] | order(publishDate desc) {		'title': coalesce(title, metadata.title),		'slug': 'aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,		'description': metadata.description,	}}
+export type BLOG_INDEX_MD_QUERY_RESULT = {
+	markdown: string | null
+	posts: Array<{
+		title: string | null
+		slug: string
+		description: string | null
+	}>
+}
+
+// Source: src/app/(frontend)/api/md/[...slug]/route.ts
+// Variable: PAGE_MD_QUERY
+// Query: *[_type == 'page' && metadata.slug.current == $slug][0].markdown.code
+export type PAGE_MD_QUERY_RESULT = string | null
+
+// Source: src/app/(frontend)/api/md/[...slug]/route.ts
+// Variable: BLOG_POST_MD_QUERY
+// Query: *[_type == 'blog.post' && metadata.slug.current == $slug && category->slug.current == $category][0].markdown.code
+export type BLOG_POST_MD_QUERY_RESULT = string | null
+
+// Source: src/app/(frontend)/api/og/route.tsx
+// Variable: OG_QUERY
+// Query: *[_type == $type && metadata.slug.current == $slug][0]{	'title': coalesce(metadata.title, title),}
+export type OG_QUERY_RESULT =
+	| {
+			title: null
+	  }
+	| {
+			title: string | null
+	  }
+	| {
+			title: string | null
+	  }
+	| null
+
 // Source: src/app/(frontend)/not-found.tsx
 // Variable: NOT_FOUND_QUERY
-// Query: *[_type == 'page' && metadata.slug.current == $slug][0]{		...,		// mirrors PAGE_QUERY in [[...slug]]/page.tsx		'modules': (			*[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]			+ modules[]			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]			+ *[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]		)[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	}, }	}
+// Query: *[_type == 'page' && metadata.slug.current == $slug][0]{		...,		// mirrors PAGE_QUERY in [[...slug]]/page.tsx		'modules': (			*[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]			+ modules[]			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]			+ *[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]		)[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'contact-list' => {		people[]->{			_id,			name,			title,			email,			phone,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'event-card' => {		ctas[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'feature-grid' => {		items[]{			...,			cta{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'link-list' => {		links[]{				...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'pricing' => {		plans[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'project-reveal' => {		labelCta{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'showcase-cards' => {		items[]{			...,			cta{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'text-section' => {		ctas[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	}, }	}
 export type NOT_FOUND_QUERY_RESULT = {
 	_id: string
 	_type: 'page'
@@ -6051,7 +9145,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -6067,6 +9161,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -6152,6 +9251,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 								_type: 'callout'
 								attributes?: ModuleAttributes
 								eyebrow?: string
+								tone?: 'cream' | 'dark' | 'mint' | 'none'
 								intro?: Array<
 									| ({
 											_key: string
@@ -6200,7 +9300,8 @@ export type NOT_FOUND_QUERY_RESULT = {
 												_type: 'link'
 												label?: string
 												type?: 'external' | 'internal'
-												internal?: BlogPostReference | PageReference
+												internal?:
+													BlogPostReference | PageReference | ProjectReference
 												external?: string
 												params?: string
 										  }
@@ -6216,6 +9317,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 													  }
 													| {
 															_type: 'page'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| {
+															_type: 'project'
 															title: string | null
 															slug: string | '/' | null
 													  }
@@ -6276,7 +9382,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -6292,6 +9398,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -6316,7 +9427,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 							_type: 'link'
 							label?: string
 							type?: 'external' | 'internal'
-							internal?: BlogPostReference | PageReference
+							internal?: BlogPostReference | PageReference | ProjectReference
 							external?: string
 							params?: string
 					  }
@@ -6336,6 +9447,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 										title: string | null
 										slug: string | '/' | null
 								  }
+								| {
+										_type: 'project'
+										title: string | null
+										slug: string | '/' | null
+								  }
 								| null
 							external?: string
 							params?: string
@@ -6349,6 +9465,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 				_type: 'callout'
 				attributes?: ModuleAttributes
 				eyebrow?: string
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
 				intro?: Array<
 					| ({
 							_key: string
@@ -6397,7 +9514,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -6413,6 +9530,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -6501,7 +9623,8 @@ export type NOT_FOUND_QUERY_RESULT = {
 									_type: 'link'
 									label?: string
 									type?: 'external' | 'internal'
-									internal?: BlogPostReference | PageReference
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
 									external?: string
 									params?: string
 							  }
@@ -6517,6 +9640,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 										  }
 										| {
 												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
 												title: string | null
 												slug: string | '/' | null
 										  }
@@ -6538,7 +9666,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -6557,6 +9685,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -6570,11 +9703,279 @@ export type NOT_FOUND_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'collection-feed'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				source?: 'blog.post' | 'customer' | 'project'
+				limit?: number
+				layout?: 'carousel' | 'grid'
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'contact-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				people: Array<{
+					_id: string
+					name: string | null
+					title: string | null
+					email: string | null
+					phone: string | null
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata: SanityImageMetadata | null
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'custom-html'
 				attributes?: ModuleAttributes
 				html?: Code
 				css?: Code
 				className?: string
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'event-card'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				title?: string
+				dates?: Array<string>
+				text?: string
+				highlight?: string
+				highlightText?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				image?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'feature-grid'
+				attributes?: ModuleAttributes
+				heading?: string
+				intro?: string
+				items: Array<{
+					title?: string
+					badge?: string
+					image?: ItemImage
+					text?: string
+					cta: {
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					} | null
+					_type: 'item'
+					_key: string
+				}> | null
+				style?: 'cards' | 'imageCards' | 'plain'
+				columns?: '2' | '3'
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
 				ctas: null
 				sidebar: null
 		  }
@@ -6667,7 +10068,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -6683,6 +10084,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -6752,7 +10158,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -6771,6 +10177,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -6778,6 +10189,8 @@ export type NOT_FOUND_QUERY_RESULT = {
 						| null
 					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
 				}> | null
+				variant?: 'default' | 'home'
+				tone?: 'cream' | 'mint' | 'none'
 				image?: {
 					asset?: SanityImageAssetReference
 					media?: unknown
@@ -6858,6 +10271,69 @@ export type NOT_FOUND_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'link-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				links: Array<
+					| {
+							_key: string
+							_type: 'link'
+							label?: string
+							type?: 'external' | 'internal'
+							internal?: BlogPostReference | PageReference | ProjectReference
+							external?: string
+							params?: string
+					  }
+					| {
+							_key: string
+							_type: 'link'
+							label?: string
+							type?: 'external' | 'internal'
+							internal:
+								| {
+										_type: 'blog.post'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| {
+										_type: 'project'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| null
+							external?: string
+							params?: string
+					  }
+				> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'logo-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -6915,6 +10391,93 @@ export type NOT_FOUND_QUERY_RESULT = {
 				autoScroll?: boolean
 				duration?: number
 				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'media-text'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				content?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				tone?: 'cream' | 'mint' | 'none'
+				image?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					onRight?: boolean
+					_type: 'image'
+				}
 				sidebar: null
 		  }
 		| {
@@ -6989,10 +10552,316 @@ export type NOT_FOUND_QUERY_RESULT = {
 						media?: unknown
 						hotspot?: SanityImageHotspot
 						crop?: SanityImageCrop
+						alt?: string
 						_type: 'image'
 					} | null
 				}> | null
 				columns?: number
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'pricing'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				plans: Array<{
+					name?: string
+					label?: string
+					description?: string
+					priceMonthly?: string
+					priceYearly?: string
+					features?: Array<string>
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					highlighted?: boolean
+					_type: 'plan'
+					_key: string
+				}> | null
+				note?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'project-intro'
+				attributes?: ModuleAttributes
+				label?: string
+				heading?: string
+				content?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+					| {
+							asset?: SanityImageAssetReference
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							alt?: string
+							_type: 'image'
+							_key: string
+					  }
+				>
+				imageOne?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageTwo?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageThree?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				tone?: 'cream' | 'mint' | 'none'
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'project-reveal'
+				attributes?: ModuleAttributes
+				label?: string
+				labelCta: {
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				} | null
+				heading?: string
+				contentOne?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				contentTwo?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				imageOne?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageTwo?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageThree?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				tone?: 'cream' | 'mint' | 'none'
 				ctas: null
 				sidebar: null
 		  }
@@ -7055,7 +10924,8 @@ export type NOT_FOUND_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -7071,6 +10941,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -7189,6 +11064,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 								_type: 'callout'
 								attributes?: ModuleAttributes
 								eyebrow?: string
+								tone?: 'cream' | 'dark' | 'mint' | 'none'
 								intro?: Array<
 									| ({
 											_key: string
@@ -7237,7 +11113,8 @@ export type NOT_FOUND_QUERY_RESULT = {
 												_type: 'link'
 												label?: string
 												type?: 'external' | 'internal'
-												internal?: BlogPostReference | PageReference
+												internal?:
+													BlogPostReference | PageReference | ProjectReference
 												external?: string
 												params?: string
 										  }
@@ -7253,6 +11130,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 													  }
 													| {
 															_type: 'page'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| {
+															_type: 'project'
 															title: string | null
 															slug: string | '/' | null
 													  }
@@ -7399,6 +11281,63 @@ export type NOT_FOUND_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'showcase-cards'
+				attributes?: ModuleAttributes
+				heading?: string
+				intro?: string
+				items: Array<{
+					visual?: Visual
+					title?: string
+					text?: string
+					cta: {
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					} | null
+					_type: 'card'
+					_key: string
+				}> | null
+				panelTone?: 'cream' | 'mint' | 'muted'
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'stat-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -7453,6 +11392,71 @@ export type NOT_FOUND_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'statement'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				content?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'step-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -7483,7 +11487,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -7499,6 +11503,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -7641,7 +11650,8 @@ export type NOT_FOUND_QUERY_RESULT = {
 									_type: 'link'
 									label?: string
 									type?: 'external' | 'internal'
-									internal?: BlogPostReference | PageReference
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
 									external?: string
 									params?: string
 							  }
@@ -7660,6 +11670,11 @@ export type NOT_FOUND_QUERY_RESULT = {
 												title: string | null
 												slug: string | '/' | null
 										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
 										| null
 									external?: string
 									params?: string
@@ -7671,6 +11686,126 @@ export type NOT_FOUND_QUERY_RESULT = {
 					_key: string
 				}> | null
 				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'text-section'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				columns?: Array<{
+					content?: Array<
+						| ({
+								_key: string
+						  } & CustomHtml)
+						| {
+								children?: Array<{
+									marks?: Array<string>
+									text?: string
+									_type: 'span'
+									_key: string
+								}>
+								style?:
+									| 'blockquote'
+									| 'h1'
+									| 'h2'
+									| 'h3'
+									| 'h4'
+									| 'h5'
+									| 'h6'
+									| 'normal'
+								listItem?: 'bullet' | 'number'
+								markDefs?: Array<{
+									href?: string
+									_type: 'link'
+									_key: string
+								}>
+								level?: number
+								_type: 'block'
+								_key: string
+						  }
+						| {
+								asset?: SanityImageAssetReference
+								media?: unknown
+								hotspot?: SanityImageHotspot
+								crop?: SanityImageCrop
+								alt?: string
+								_type: 'image'
+								_key: string
+						  }
+					>
+					_type: 'column'
+					_key: string
+				}>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				images?: Array<{
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+					_key: string
+				}>
+				tone?: 'cream' | 'mint' | 'none'
+				layout?: 'sideHeading' | 'stacked'
 				sidebar: null
 		  }
 		| null
@@ -7703,9 +11838,2796 @@ export type NOT_FOUND_METADATA_QUERY_RESULT = {
 	}
 } | null
 
+// Source: src/app/(frontend)/referenzen/[slug]/page.tsx
+// Variable: PROJECT_QUERY
+// Query: *[_type == 'project' && metadata.slug.current == $slug][0]{		...,		tags[]->{ title, 'slug': slug.current },		'modules': (			*[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]			+ *[_type == 'global-module' && path != '*' && string::startsWith($path, path) && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]			+ modules[]			+ *[_type == 'global-module' && path != '*' && string::startsWith($path, path) && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]			+ *[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]		)[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'contact-list' => {		people[]->{			_id,			name,			title,			email,			phone,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'event-card' => {		ctas[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'feature-grid' => {		items[]{			...,			cta{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'link-list' => {		links[]{				...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'pricing' => {		plans[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'project-reveal' => {		labelCta{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'showcase-cards' => {		items[]{			...,			cta{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'text-section' => {		ctas[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	}, }	}
+export type PROJECT_QUERY_RESULT = {
+	_id: string
+	_type: 'project'
+	_createdAt: string
+	_updatedAt: string
+	_rev: string
+	title?: string
+	excerpt?: string
+	coverImage?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	modules: Array<
+		| {
+				_key: string
+				_type: 'accordion-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				accordions?: Array<{
+					summary?: string
+					content?: Array<{
+						children?: Array<{
+							marks?: Array<string>
+							text?: string
+							_type: 'span'
+							_key: string
+						}>
+						style?:
+							'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+						listItem?: 'bullet' | 'number'
+						markDefs?: Array<{
+							href?: string
+							_type: 'link'
+							_key: string
+						}>
+						level?: number
+						_type: 'block'
+						_key: string
+					}>
+					open?: boolean
+					_type: 'accordion'
+					_key: string
+				}>
+				exclusive?: boolean
+				enableSchema?: boolean
+				layout?: 'horizontal' | 'vertical'
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'blog-index'
+				attributes?: ModuleAttributes
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				featured?: Array<
+					{
+						_key: string
+					} & BlogPostReference
+				>
+				postsPerPage?: number
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'blog-post-content'
+				attributes?: ModuleAttributes
+				sidebar: {
+					_type: 'sidebar'
+					position?: 'left' | 'right'
+					modules: Array<
+						| {
+								_key: string
+								_type: 'callout'
+								attributes?: ModuleAttributes
+								eyebrow?: string
+								tone?: 'cream' | 'dark' | 'mint' | 'none'
+								intro?: Array<
+									| ({
+											_key: string
+									  } & CustomHtml)
+									| {
+											children?: Array<{
+												marks?: Array<string>
+												text?: string
+												_type: 'span'
+												_key: string
+											}>
+											style?:
+												| 'blockquote'
+												| 'h1'
+												| 'h2'
+												| 'h3'
+												| 'h4'
+												| 'h5'
+												| 'h6'
+												| 'normal'
+											listItem?: 'bullet' | 'number'
+											markDefs?: Array<{
+												href?: string
+												_type: 'link'
+												_key: string
+											}>
+											level?: number
+											_type: 'block'
+											_key: string
+									  }
+									| {
+											asset?: SanityImageAssetReference
+											media?: unknown
+											hotspot?: SanityImageHotspot
+											crop?: SanityImageCrop
+											alt?: string
+											_type: 'image'
+											_key: string
+									  }
+								>
+								ctas: Array<{
+									_key: string
+									_type: 'cta'
+									link:
+										| {
+												_type: 'link'
+												label?: string
+												type?: 'external' | 'internal'
+												internal?:
+													BlogPostReference | PageReference | ProjectReference
+												external?: string
+												params?: string
+										  }
+										| {
+												_type: 'link'
+												label?: string
+												type?: 'external' | 'internal'
+												internal:
+													| {
+															_type: 'blog.post'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| {
+															_type: 'page'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| {
+															_type: 'project'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| null
+												external?: string
+												params?: string
+										  }
+										| null
+									theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+								}> | null
+						  }
+						| {
+								_key: string
+								_type: 'custom-html'
+								attributes?: ModuleAttributes
+								html?: Code
+								css?: Code
+								className?: string
+						  }
+						| {
+								summary?: string
+								maxHeadingDepth?: number
+								_type: 'tableOfContents'
+								_key: string
+						  }
+					> | null
+				} | null
+				ctas: null
+		  }
+		| {
+				_key: string
+				_type: 'blog-post-list'
+				attributes?: ModuleAttributes
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				limit?: number
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'breadcrumbs'
+				attributes?: ModuleAttributes
+				structuredDataOnly?: boolean
+				crumbs: Array<
+					| {
+							_key: string
+							_type: 'link'
+							label?: string
+							type?: 'external' | 'internal'
+							internal?: BlogPostReference | PageReference | ProjectReference
+							external?: string
+							params?: string
+					  }
+					| {
+							_key: string
+							_type: 'link'
+							label?: string
+							type?: 'external' | 'internal'
+							internal:
+								| {
+										_type: 'blog.post'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| {
+										_type: 'project'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| null
+							external?: string
+							params?: string
+					  }
+				> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'callout'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
+				intro?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+					| {
+							asset?: SanityImageAssetReference
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							alt?: string
+							_type: 'image'
+							_key: string
+					  }
+				>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'card-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				cards: Array<{
+					image?: CardImage
+					icon?: Icon
+					eyebrow?: string
+					content?: Array<
+						| ({
+								_key: string
+						  } & CustomHtml)
+						| {
+								children?: Array<{
+									marks?: Array<string>
+									text?: string
+									_type: 'span'
+									_key: string
+								}>
+								style?:
+									| 'blockquote'
+									| 'h1'
+									| 'h2'
+									| 'h3'
+									| 'h4'
+									| 'h5'
+									| 'h6'
+									| 'normal'
+								listItem?: 'bullet' | 'number'
+								markDefs?: Array<{
+									href?: string
+									_type: 'link'
+									_key: string
+								}>
+								level?: number
+								_type: 'block'
+								_key: string
+						  }
+						| {
+								asset?: SanityImageAssetReference
+								media?: unknown
+								hotspot?: SanityImageHotspot
+								crop?: SanityImageCrop
+								alt?: string
+								_type: 'image'
+								_key: string
+						  }
+					>
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					_type: 'card'
+					_key: string
+				}> | null
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				layout?: 'carousel' | 'grid'
+				columns?: number
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'collection-feed'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				source?: 'blog.post' | 'customer' | 'project'
+				limit?: number
+				layout?: 'carousel' | 'grid'
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'contact-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				people: Array<{
+					_id: string
+					name: string | null
+					title: string | null
+					email: string | null
+					phone: string | null
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata: SanityImageMetadata | null
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'custom-html'
+				attributes?: ModuleAttributes
+				html?: Code
+				css?: Code
+				className?: string
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'event-card'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				title?: string
+				dates?: Array<string>
+				text?: string
+				highlight?: string
+				highlightText?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				image?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'feature-grid'
+				attributes?: ModuleAttributes
+				heading?: string
+				intro?: string
+				items: Array<{
+					title?: string
+					badge?: string
+					image?: ItemImage
+					text?: string
+					cta: {
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					} | null
+					_type: 'item'
+					_key: string
+				}> | null
+				style?: 'cards' | 'imageCards' | 'plain'
+				columns?: '2' | '3'
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'form-module'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				form: {
+					_id: string
+					_type: 'form'
+					_createdAt: string
+					_updatedAt: string
+					_rev: string
+					identifier?: string
+					endpoint?: string
+				} | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'hero.cover'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				content?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+					| {
+							asset?: SanityImageAssetReference
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							alt?: string
+							_type: 'image'
+							_key: string
+					  }
+				>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				image?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					mobile?: Mobile
+					opacity?: number
+					alt?: string
+					loading?: 'eager' | 'lazy'
+					_type: 'image'
+				}
+				verticalAlign?: 'bottom' | 'center' | 'top'
+				textAlign?: 'center' | 'left' | 'right'
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'hero.split'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				content?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				variant?: 'default' | 'home'
+				tone?: 'cream' | 'mint' | 'none'
+				image?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					loading?: 'eager' | 'lazy'
+					onRight?: boolean
+					afterContent?: boolean
+					_type: 'image'
+				}
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'image-gallery'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				rows: Array<{
+					images: Array<{
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata: SanityImageMetadata | null
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						caption?: string
+						_type: 'image'
+						_key: string
+					}> | null
+					_type: 'row'
+					_key: string
+				}> | null
+				autoScroll?: boolean
+				duration?: number
+				alternateScrollDirection?: boolean
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'link-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				links: Array<
+					| {
+							_key: string
+							_type: 'link'
+							label?: string
+							type?: 'external' | 'internal'
+							internal?: BlogPostReference | PageReference | ProjectReference
+							external?: string
+							params?: string
+					  }
+					| {
+							_key: string
+							_type: 'link'
+							label?: string
+							type?: 'external' | 'internal'
+							internal:
+								| {
+										_type: 'blog.post'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| {
+										_type: 'project'
+										title: string | null
+										slug: string | '/' | null
+								  }
+								| null
+							external?: string
+							params?: string
+					  }
+				> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'logo-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				logos: Array<{
+					_id: string
+					_type: 'logo'
+					_createdAt: string
+					_updatedAt: string
+					_rev: string
+					title?: string
+					image?: {
+						default?: {
+							asset?: SanityImageAssetReference
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							_type: 'image'
+						}
+						light?: {
+							asset?: SanityImageAssetReference
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							_type: 'image'
+						}
+						dark?: {
+							asset?: SanityImageAssetReference
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							_type: 'image'
+						}
+					}
+				}> | null
+				logoType?: 'dark' | 'default' | 'light'
+				autoScroll?: boolean
+				duration?: number
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'media-text'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				content?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				tone?: 'cream' | 'mint' | 'none'
+				image?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					onRight?: boolean
+					_type: 'image'
+				}
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'person-list'
+				attributes?: ModuleAttributes
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				people: Array<{
+					name: string | null
+					title: string | null
+					content: Array<{
+						children?: Array<{
+							marks?: Array<string>
+							text?: string
+							_type: 'span'
+							_key: string
+						}>
+						style?:
+							'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+						listItem?: 'bullet' | 'number'
+						markDefs?: Array<{
+							href?: string
+							_type: 'link'
+							_key: string
+						}>
+						level?: number
+						_type: 'block'
+						_key: string
+					}> | null
+					enableSchema: boolean | null
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata: SanityImageMetadata | null
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+				}> | null
+				columns?: number
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'pricing'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				plans: Array<{
+					name?: string
+					label?: string
+					description?: string
+					priceMonthly?: string
+					priceYearly?: string
+					features?: Array<string>
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					highlighted?: boolean
+					_type: 'plan'
+					_key: string
+				}> | null
+				note?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'project-intro'
+				attributes?: ModuleAttributes
+				label?: string
+				heading?: string
+				content?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+					| {
+							asset?: SanityImageAssetReference
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							alt?: string
+							_type: 'image'
+							_key: string
+					  }
+				>
+				imageOne?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageTwo?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageThree?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				tone?: 'cream' | 'mint' | 'none'
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'project-reveal'
+				attributes?: ModuleAttributes
+				label?: string
+				labelCta: {
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				} | null
+				heading?: string
+				contentOne?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				contentTwo?: Array<
+					| ({
+							_key: string
+					  } & CustomHtml)
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+				>
+				imageOne?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageTwo?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				imageThree?: {
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				}
+				tone?: 'cream' | 'mint' | 'none'
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'prose'
+				attributes?: ModuleAttributes
+				content: Array<
+					| {
+							children?: Array<{
+								marks?: Array<string>
+								text?: string
+								_type: 'span'
+								_key: string
+							}>
+							style?:
+								| 'blockquote'
+								| 'h1'
+								| 'h2'
+								| 'h3'
+								| 'h4'
+								| 'h5'
+								| 'h6'
+								| 'normal'
+							listItem?: 'bullet' | 'number'
+							markDefs?: Array<{
+								href?: string
+								_type: 'link'
+								_key: string
+							}>
+							level?: number
+							_type: 'block'
+							_key: string
+					  }
+					| {
+							_key: string
+							_type: 'code-group'
+							tabs?: Array<{
+								label?: string
+								code?: Code
+								_type: 'code-tab'
+								_key: string
+							}>
+							syncKey?: string
+					  }
+					| {
+							_key: string
+							_type: 'code'
+							language?: string
+							filename?: string
+							code?: string
+							highlightedLines?: Array<number>
+					  }
+					| {
+							ctas: Array<{
+								_key: string
+								_type: 'cta'
+								link:
+									| {
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
+											external?: string
+											params?: string
+									  }
+									| {
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal:
+												| {
+														_type: 'blog.post'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| null
+											external?: string
+											params?: string
+									  }
+									| null
+								theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+							}> | null
+							_type: 'ctas'
+							_key: string
+					  }
+					| {
+							_key: string
+							_type: 'custom-html'
+							attributes?: ModuleAttributes
+							html?: Code
+							css?: Code
+							className?: string
+					  }
+					| {
+							asset: {
+								_id: string
+								_type: 'sanity.imageAsset'
+								_createdAt: string
+								_updatedAt: string
+								_rev: string
+								originalFilename?: string
+								label?: string
+								title?: string
+								description?: string
+								altText?: string
+								sha1hash?: string
+								extension?: string
+								mimeType?: string
+								size?: number
+								assetId?: string
+								uploadId?: string
+								path?: string
+								url?: string
+								metadata: SanityImageMetadata | null
+								source?: SanityAssetSourceData
+							} | null
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							alt?: string
+							figcaption?: Array<{
+								children?: Array<{
+									marks?: Array<string>
+									text?: string
+									_type: 'span'
+									_key: string
+								}>
+								style?: 'normal'
+								listItem?: 'bullet' | 'number'
+								markDefs?: Array<{
+									href?: string
+									_type: 'link'
+									_key: string
+								}>
+								level?: number
+								_type: 'block'
+								_key: string
+							}>
+							_type: 'image'
+							_key: string
+					  }
+					| {
+							_key: string
+							_type: 'table'
+							headerRows?: number
+							rows?: Array<{
+								cells?: Array<{
+									value?: Array<{
+										children?: Array<{
+											marks?: Array<string>
+											text?: string
+											_type: 'span'
+											_key: string
+										}>
+										style?:
+											| 'blockquote'
+											| 'h1'
+											| 'h2'
+											| 'h3'
+											| 'h4'
+											| 'h5'
+											| 'h6'
+											| 'normal'
+										listItem?: 'bullet' | 'number'
+										markDefs?: Array<{
+											href?: string
+											_type: 'link'
+											_key: string
+										}>
+										level?: number
+										_type: 'block'
+										_key: string
+									}>
+									_type: 'cell'
+									_key: string
+								}>
+								_type: 'row'
+								_key: string
+							}>
+					  }
+				> | null
+				sidebar: {
+					_type: 'sidebar'
+					position?: 'left' | 'right'
+					modules: Array<
+						| {
+								_key: string
+								_type: 'callout'
+								attributes?: ModuleAttributes
+								eyebrow?: string
+								tone?: 'cream' | 'dark' | 'mint' | 'none'
+								intro?: Array<
+									| ({
+											_key: string
+									  } & CustomHtml)
+									| {
+											children?: Array<{
+												marks?: Array<string>
+												text?: string
+												_type: 'span'
+												_key: string
+											}>
+											style?:
+												| 'blockquote'
+												| 'h1'
+												| 'h2'
+												| 'h3'
+												| 'h4'
+												| 'h5'
+												| 'h6'
+												| 'normal'
+											listItem?: 'bullet' | 'number'
+											markDefs?: Array<{
+												href?: string
+												_type: 'link'
+												_key: string
+											}>
+											level?: number
+											_type: 'block'
+											_key: string
+									  }
+									| {
+											asset?: SanityImageAssetReference
+											media?: unknown
+											hotspot?: SanityImageHotspot
+											crop?: SanityImageCrop
+											alt?: string
+											_type: 'image'
+											_key: string
+									  }
+								>
+								ctas: Array<{
+									_key: string
+									_type: 'cta'
+									link:
+										| {
+												_type: 'link'
+												label?: string
+												type?: 'external' | 'internal'
+												internal?:
+													BlogPostReference | PageReference | ProjectReference
+												external?: string
+												params?: string
+										  }
+										| {
+												_type: 'link'
+												label?: string
+												type?: 'external' | 'internal'
+												internal:
+													| {
+															_type: 'blog.post'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| {
+															_type: 'page'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| {
+															_type: 'project'
+															title: string | null
+															slug: string | '/' | null
+													  }
+													| null
+												external?: string
+												params?: string
+										  }
+										| null
+									theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+								}> | null
+						  }
+						| {
+								_key: string
+								_type: 'custom-html'
+								attributes?: ModuleAttributes
+								html?: Code
+								css?: Code
+								className?: string
+						  }
+						| {
+								summary?: string
+								maxHeadingDepth?: number
+								_type: 'tableOfContents'
+								_key: string
+						  }
+					> | null
+				} | null
+				ctas: null
+				headings: Array<{
+					style:
+						| 'blockquote'
+						| 'h1'
+						| 'h2'
+						| 'h3'
+						| 'h4'
+						| 'h5'
+						| 'h6'
+						| 'normal'
+						| null
+					text: string
+				}> | null
+		  }
+		| {
+				_key: string
+				_type: 'quote-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				quotes: Array<{
+					_id: string
+					_type: 'quote'
+					_createdAt: string
+					_updatedAt: string
+					_rev: string
+					quote?: Array<{
+						children?: Array<{
+							marks?: Array<string>
+							text?: string
+							_type: 'span'
+							_key: string
+						}>
+						style?:
+							'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+						listItem?: 'bullet' | 'number'
+						markDefs?: Array<{
+							href?: string
+							_type: 'link'
+							_key: string
+						}>
+						level?: number
+						_type: 'block'
+						_key: string
+					}>
+					author?: {
+						name?: string
+						title?: string
+						image?: {
+							asset?: SanityImageAssetReference
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							_type: 'image'
+						}
+					}
+				}> | null
+				layout?: 'carousel' | 'grid'
+				columns?: number
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'schema-markup'
+				attributes?: ModuleAttributes
+				code?: Code
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'search-module'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				scope?: 'all' | 'blog posts' | 'pages'
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'showcase-cards'
+				attributes?: ModuleAttributes
+				heading?: string
+				intro?: string
+				items: Array<{
+					visual?: Visual
+					title?: string
+					text?: string
+					cta: {
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					} | null
+					_type: 'card'
+					_key: string
+				}> | null
+				panelTone?: 'cream' | 'mint' | 'muted'
+				tone?: 'cream' | 'dark' | 'mint' | 'none'
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'stat-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				stats?: Array<{
+					value?: string
+					suffix?: string
+					content?: Array<{
+						children?: Array<{
+							marks?: Array<string>
+							text?: string
+							_type: 'span'
+							_key: string
+						}>
+						style?:
+							'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+						listItem?: 'bullet' | 'number'
+						markDefs?: Array<{
+							href?: string
+							_type: 'link'
+							_key: string
+						}>
+						level?: number
+						_type: 'block'
+						_key: string
+					}>
+					_type: 'stat'
+					_key: string
+				}>
+				layout?: 'carousel' | 'grid'
+				columns?: number
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'statement'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				content?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'step-list'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				steps?: Array<{
+					content?: Array<{
+						children?: Array<{
+							marks?: Array<string>
+							text?: string
+							_type: 'span'
+							_key: string
+						}>
+						style?:
+							'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+						listItem?: 'bullet' | 'number'
+						markDefs?: Array<{
+							href?: string
+							_type: 'link'
+							_key: string
+						}>
+						level?: number
+						_type: 'block'
+						_key: string
+					}>
+					ctas?: Array<
+						{
+							_key: string
+						} & Cta
+					>
+					_type: 'step'
+					_key: string
+				}>
+				enableSchema?: boolean
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'tabbed-content'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				tabs: Array<{
+					label?: string
+					icon?: TabIcon
+					content: Array<
+						| {
+								children?: Array<{
+									marks?: Array<string>
+									text?: string
+									_type: 'span'
+									_key: string
+								}>
+								style?:
+									| 'blockquote'
+									| 'h1'
+									| 'h2'
+									| 'h3'
+									| 'h4'
+									| 'h5'
+									| 'h6'
+									| 'normal'
+								listItem?: 'bullet' | 'number'
+								markDefs?: Array<{
+									href?: string
+									_type: 'link'
+									_key: string
+								}>
+								level?: number
+								_type: 'block'
+								_key: string
+						  }
+						| {
+								_key: string
+								_type: 'custom-html'
+								attributes?: ModuleAttributes
+								html?: Code
+								css?: Code
+								className?: string
+						  }
+						| {
+								asset: {
+									_id: string
+									_type: 'sanity.imageAsset'
+									_createdAt: string
+									_updatedAt: string
+									_rev: string
+									originalFilename?: string
+									label?: string
+									title?: string
+									description?: string
+									altText?: string
+									sha1hash?: string
+									extension?: string
+									mimeType?: string
+									size?: number
+									assetId?: string
+									uploadId?: string
+									path?: string
+									url?: string
+									metadata: SanityImageMetadata | null
+									source?: SanityAssetSourceData
+								} | null
+								media?: unknown
+								hotspot?: SanityImageHotspot
+								crop?: SanityImageCrop
+								alt?: string
+								_type: 'image'
+								_key: string
+						  }
+					> | null
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?:
+										BlogPostReference | PageReference | ProjectReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal:
+										| {
+												_type: 'blog.post'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'page'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| {
+												_type: 'project'
+												title: string | null
+												slug: string | '/' | null
+										  }
+										| null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					_type: 'tab'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'text-section'
+				attributes?: ModuleAttributes
+				eyebrow?: string
+				intro?: Array<{
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?:
+						'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+					listItem?: 'bullet' | 'number'
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+				}>
+				columns?: Array<{
+					content?: Array<
+						| ({
+								_key: string
+						  } & CustomHtml)
+						| {
+								children?: Array<{
+									marks?: Array<string>
+									text?: string
+									_type: 'span'
+									_key: string
+								}>
+								style?:
+									| 'blockquote'
+									| 'h1'
+									| 'h2'
+									| 'h3'
+									| 'h4'
+									| 'h5'
+									| 'h6'
+									| 'normal'
+								listItem?: 'bullet' | 'number'
+								markDefs?: Array<{
+									href?: string
+									_type: 'link'
+									_key: string
+								}>
+								level?: number
+								_type: 'block'
+								_key: string
+						  }
+						| {
+								asset?: SanityImageAssetReference
+								media?: unknown
+								hotspot?: SanityImageHotspot
+								crop?: SanityImageCrop
+								alt?: string
+								_type: 'image'
+								_key: string
+						  }
+					>
+					_type: 'column'
+					_key: string
+				}>
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				images?: Array<{
+					asset?: SanityImageAssetReference
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+					_key: string
+				}>
+				tone?: 'cream' | 'mint' | 'none'
+				layout?: 'sideHeading' | 'stacked'
+				sidebar: null
+		  }
+		| null
+		| {
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				_type: 'ctas'
+				_key: string
+				sidebar: null
+		  }
+	> | null
+	customer?: CustomerReference
+	tags: Array<{
+		title: string | null
+		slug: string | null
+	}> | null
+	publishDate?: string
+	metadata?: Metadata
+} | null
+
+// Source: src/app/(frontend)/referenzen/[slug]/page.tsx
+// Variable: PROJECT_METADATA_QUERY
+// Query: *[_type == 'project' && metadata.slug.current == $slug][0]{		title,		excerpt,		coverImage,		metadata	}
+export type PROJECT_METADATA_QUERY_RESULT = {
+	title: string | null
+	excerpt: string | null
+	coverImage: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	} | null
+	metadata: Metadata | null
+} | null
+
 // Source: src/lib/agent-directions.ts
 // Variable: AGENT_DIRECTIONS_QUERY
-// Query: {	'site': *[_type == 'site'][0]{		title	},	'home': *[_type == 'page' && metadata.slug.current == 'index'][0]{		'description': metadata.description	},	'pages': *[_type == 'page'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& metadata.slug.current != '404'		&& length(markdown.code) > 0	] | order(metadata.slug.current != 'index', metadata.slug.current asc) {		'title': select(			metadata.slug.current == 'index' => coalesce(metadata.title, 'Home'),			coalesce(metadata.title, metadata.slug.current)		),		'slug': metadata.slug.current,		'description': metadata.description,	},	'posts': 	*[_type == 'blog.post'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& length(markdown.code) > 0	] | order(publishDate desc) {		'title': coalesce(title, metadata.title),		'slug': $blogDir + '/' + metadata.slug.current,		'description': metadata.description,	}}
+// Query: {	'site': *[_type == 'site'][0]{		title	},	'home': *[_type == 'page' && metadata.slug.current == 'index'][0]{		'description': metadata.description	},	'pages': *[_type == 'page'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& metadata.slug.current != '404'		&& length(markdown.code) > 0	] | order(metadata.slug.current != 'index', metadata.slug.current asc) {		'title': select(			metadata.slug.current == 'index' => coalesce(metadata.title, 'Home'),			coalesce(metadata.title, metadata.slug.current)		),		'slug': metadata.slug.current,		'description': metadata.description,	},	'posts': 	*[_type == 'blog.post'		&& defined(metadata.slug.current)		&& metadata.noIndex != true		&& length(markdown.code) > 0	] | order(publishDate desc) {		'title': coalesce(title, metadata.title),		'slug': 'aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,		'description': metadata.description,	}}
 export type AGENT_DIRECTIONS_QUERY_RESULT = {
 	site: {
 		title: string | null
@@ -7720,20 +14642,20 @@ export type AGENT_DIRECTIONS_QUERY_RESULT = {
 	}>
 	posts: Array<{
 		title: string | null
-		slug: unknown
+		slug: string
 		description: string | null
 	}>
 }
 
 // Source: src/modules/blog-index/index.tsx
 // Variable: BLOG_INDEX_QUERY
-// Query: *[_type == 'blog.post' && !(_id in $featuredIds)]|order(publishDate desc){			_id,	_type,	title,	publishDate,	'slug': $blogDir + metadata.slug.current,	metadata{		slug,		description,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	},	categories[]->{		title,		slug	},	author->{		name,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	}	}
+// Query: *[_type == 'blog.post' && !(_id in $featuredIds)]|order(publishDate desc){			_id,	_type,	title,	publishDate,	'slug': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,	metadata{		slug,		description,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	},	category->{		title,		slug	},	author->{		name,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	}	}
 export type BLOG_INDEX_QUERY_RESULT = Array<{
 	_id: string
 	_type: 'blog.post'
 	title: string | null
 	publishDate: string | null
-	slug: unknown
+	slug: string | null
 	metadata: {
 		slug: Slug | null
 		description: string | null
@@ -7751,10 +14673,10 @@ export type BLOG_INDEX_QUERY_RESULT = Array<{
 			_type: 'image'
 		} | null
 	} | null
-	categories: Array<{
+	category: {
 		title: string | null
 		slug: Slug | null
-	}> | null
+	} | null
 	author: {
 		name: string | null
 		image: {
@@ -7768,6 +14690,7 @@ export type BLOG_INDEX_QUERY_RESULT = Array<{
 			media?: unknown
 			hotspot?: SanityImageHotspot
 			crop?: SanityImageCrop
+			alt?: string
 			_type: 'image'
 		} | null
 	} | null
@@ -7775,13 +14698,13 @@ export type BLOG_INDEX_QUERY_RESULT = Array<{
 
 // Source: src/modules/blog-index/index.tsx
 // Variable: BLOG_FEATURED_QUERY
-// Query: *[_type == 'blog.post' && _id in $featuredIds]{			_id,	_type,	title,	publishDate,	'slug': $blogDir + metadata.slug.current,	metadata{		slug,		description,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	},	categories[]->{		title,		slug	},	author->{		name,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	}	}
+// Query: *[_type == 'blog.post' && _id in $featuredIds]{			_id,	_type,	title,	publishDate,	'slug': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,	metadata{		slug,		description,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	},	category->{		title,		slug	},	author->{		name,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	}	}
 export type BLOG_FEATURED_QUERY_RESULT = Array<{
 	_id: string
 	_type: 'blog.post'
 	title: string | null
 	publishDate: string | null
-	slug: unknown
+	slug: string | null
 	metadata: {
 		slug: Slug | null
 		description: string | null
@@ -7799,10 +14722,10 @@ export type BLOG_FEATURED_QUERY_RESULT = Array<{
 			_type: 'image'
 		} | null
 	} | null
-	categories: Array<{
+	category: {
 		title: string | null
 		slug: Slug | null
-	}> | null
+	} | null
 	author: {
 		name: string | null
 		image: {
@@ -7816,6 +14739,7 @@ export type BLOG_FEATURED_QUERY_RESULT = Array<{
 			media?: unknown
 			hotspot?: SanityImageHotspot
 			crop?: SanityImageCrop
+			alt?: string
 			_type: 'image'
 		} | null
 	} | null
@@ -7823,13 +14747,13 @@ export type BLOG_FEATURED_QUERY_RESULT = Array<{
 
 // Source: src/modules/blog-post-list/index.tsx
 // Variable: BLOG_POST_LIST_QUERY
-// Query: *[_type == 'blog.post']|order(publishDate desc)[0...$limit]{			_id,	_type,	title,	publishDate,	'slug': $blogDir + metadata.slug.current,	metadata{		slug,		description,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	},	categories[]->{		title,		slug	},	author->{		name,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	}	}
+// Query: *[_type == 'blog.post']|order(publishDate desc)[0...$limit]{			_id,	_type,	title,	publishDate,	'slug': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,	metadata{		slug,		description,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	},	category->{		title,		slug	},	author->{		name,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	}	}
 export type BLOG_POST_LIST_QUERY_RESULT = Array<{
 	_id: string
 	_type: 'blog.post'
 	title: string | null
 	publishDate: string | null
-	slug: unknown
+	slug: string | null
 	metadata: {
 		slug: Slug | null
 		description: string | null
@@ -7847,12 +14771,41 @@ export type BLOG_POST_LIST_QUERY_RESULT = Array<{
 			_type: 'image'
 		} | null
 	} | null
-	categories: Array<{
+	category: {
 		title: string | null
 		slug: Slug | null
-	}> | null
+	} | null
 	author: {
 		name: string | null
+		image: {
+			asset: {
+				_id: string
+				url: string | null
+				metadata: {
+					lqip: string | null
+				} | null
+			} | null
+			media?: unknown
+			hotspot?: SanityImageHotspot
+			crop?: SanityImageCrop
+			alt?: string
+			_type: 'image'
+		} | null
+	} | null
+}>
+
+// Source: src/modules/collection-feed/index.tsx
+// Variable: BLOG_FEED_QUERY
+// Query: *[_type == 'blog.post']|order(publishDate desc)[0...$limit]{			_id,	_type,	title,	publishDate,	'slug': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,	metadata{		slug,		description,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	},	category->{		title,		slug	},	author->{		name,		image{			...,			asset->{ _id, url, metadata{ lqip } }		}	}	}
+export type BLOG_FEED_QUERY_RESULT = Array<{
+	_id: string
+	_type: 'blog.post'
+	title: string | null
+	publishDate: string | null
+	slug: string | null
+	metadata: {
+		slug: Slug | null
+		description: string | null
 		image: {
 			asset: {
 				_id: string
@@ -7867,29 +14820,162 @@ export type BLOG_POST_LIST_QUERY_RESULT = Array<{
 			_type: 'image'
 		} | null
 	} | null
+	category: {
+		title: string | null
+		slug: Slug | null
+	} | null
+	author: {
+		name: string | null
+		image: {
+			asset: {
+				_id: string
+				url: string | null
+				metadata: {
+					lqip: string | null
+				} | null
+			} | null
+			media?: unknown
+			hotspot?: SanityImageHotspot
+			crop?: SanityImageCrop
+			alt?: string
+			_type: 'image'
+		} | null
+	} | null
+}>
+
+// Source: src/modules/collection-feed/index.tsx
+// Variable: PROJECT_FEED_QUERY
+// Query: *[_type == 'project']|order(publishDate desc, _createdAt desc)[0...$limit]{		_id,		title,		excerpt,		'href': $projectDir + metadata.slug.current,		coverImage{			...,			asset->		},		customer->{ name }	}
+export type PROJECT_FEED_QUERY_RESULT = Array<{
+	_id: string
+	title: string | null
+	excerpt: string | null
+	href: unknown
+	coverImage: {
+		asset: {
+			_id: string
+			_type: 'sanity.imageAsset'
+			_createdAt: string
+			_updatedAt: string
+			_rev: string
+			originalFilename?: string
+			label?: string
+			title?: string
+			description?: string
+			altText?: string
+			sha1hash?: string
+			extension?: string
+			mimeType?: string
+			size?: number
+			assetId?: string
+			uploadId?: string
+			path?: string
+			url?: string
+			metadata?: SanityImageMetadata
+			source?: SanityAssetSourceData
+		} | null
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	} | null
+	customer: {
+		name: string | null
+	} | null
+}>
+
+// Source: src/modules/collection-feed/index.tsx
+// Variable: CUSTOMER_FEED_QUERY
+// Query: *[_type == 'customer']|order(featured desc, name asc)[0...$limit]{		_id,		name,		url,		logo{			...,			asset->		}	}
+export type CUSTOMER_FEED_QUERY_RESULT = Array<{
+	_id: string
+	name: string | null
+	url: string | null
+	logo: {
+		asset: {
+			_id: string
+			_type: 'sanity.imageAsset'
+			_createdAt: string
+			_updatedAt: string
+			_rev: string
+			originalFilename?: string
+			label?: string
+			title?: string
+			description?: string
+			altText?: string
+			sha1hash?: string
+			extension?: string
+			mimeType?: string
+			size?: number
+			assetId?: string
+			uploadId?: string
+			path?: string
+			url?: string
+			metadata?: SanityImageMetadata
+			source?: SanityAssetSourceData
+		} | null
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	} | null
 }>
 
 // Source: src/modules/search-module/actions.ts
 // Variable: SEARCH_QUERY
-// Query: *[	_type in $scope	&& defined(metadata.slug.current)	&& metadata.noIndex != true	&& !(metadata.slug.current in ['404'])	&& @ match text::query($queryMatch)]{	_id,	_type,	title,	'slug': select(		_type == 'blog.post' => $blogDir + metadata.slug.current,		metadata.slug.current == 'index' => '/',		'/' + metadata.slug.current	)}
+// Query: *[	_type in $scope	&& defined(metadata.slug.current)	&& metadata.noIndex != true	&& !(metadata.slug.current in ['404'])	&& @ match text::query($queryMatch)]{	_id,	_type,	title,	metadata { slug },	category->{ slug },	'slug': select(		_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,		metadata.slug.current == 'index' => '/',		'/' + metadata.slug.current	)}
 export type SEARCH_QUERY_RESULT = Array<
 	| {
 			_id: string
 			_type: 'blog.post'
 			title: string | null
-			slug: '/' | unknown
+			metadata: {
+				slug: {
+					_type: 'slug'
+					current: string
+					source?: string
+				}
+			}
+			category: {
+				slug: Slug | null
+			} | null
+			slug: string | '/'
 	  }
 	| {
 			_id: string
 			_type: 'page'
 			title: string | null
+			metadata: {
+				slug: {
+					_type: 'slug'
+					current: string
+					source?: string
+				}
+			}
+			category: null
+			slug: string | '/'
+	  }
+	| {
+			_id: string
+			_type: 'project'
+			title: string | null
+			metadata: {
+				slug: {
+					_type: 'slug'
+					current: string
+					source?: string
+				}
+			}
+			category: null
 			slug: string | '/'
 	  }
 >
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SITE_QUERY
-// Query: *[_type == 'site'][0]{	...,	announcement->{		...,		ctas[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	},	header->{ 	...,	items[]{			...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	},		defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		defined(links[]) => { links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		_type == 'megamenu' => {			defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },			items[]{				...,				_type == 'link' => { 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} },				_type == 'link.list' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				},				_type == 'link.card' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					image{						...,						asset->{							...,							metadata						}					}				}			}		}	} },	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},	footer->{ 	...,	items[]{			...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	},		defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		defined(links[]) => { links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		_type == 'megamenu' => {			defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },			items[]{				...,				_type == 'link' => { 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} },				_type == 'link.list' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				},				_type == 'link.card' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					image{						...,						asset->{							...,							metadata						}					}				}			}		}	} },	bottom->{ 	...,	items[]{			...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	},		defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		defined(links[]) => { links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		_type == 'megamenu' => {			defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },			items[]{				...,				_type == 'link' => { 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} },				_type == 'link.list' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				},				_type == 'link.card' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					image{						...,						asset->{							...,							metadata						}					}				}			}		}	} },	social->{ 	...,	items[]{			...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	},		defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		defined(links[]) => { links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		_type == 'megamenu' => {			defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },			items[]{				...,				_type == 'link' => { 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} },				_type == 'link.list' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				},				_type == 'link.card' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/blog/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					image{						...,						asset->{							...,							metadata						}					}				}			}		}	} },}
+// Query: *[_type == 'site'][0]{	...,	announcement->{		...,		ctas[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }		}	},	header->{ 	...,	items[]{			...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	},		defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		defined(links[]) => { links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		_type == 'megamenu' => {			defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },			items[]{				...,				_type == 'link' => { 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} },				_type == 'link.list' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				},				_type == 'link.card' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					image{						...,						asset->{							...,							metadata						}					}				}			}		}	} },	menu->{ 	...,	items[]{			...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	},		defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		defined(links[]) => { links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		_type == 'megamenu' => {			defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },			items[]{				...,				_type == 'link' => { 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} },				_type == 'link.list' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				},				_type == 'link.card' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					image{						...,						asset->{							...,							metadata						}					}				}			}		}	} },	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }	},	footer->{ 	...,	items[]{			...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	},		defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		defined(links[]) => { links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		_type == 'megamenu' => {			defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },			items[]{				...,				_type == 'link' => { 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} },				_type == 'link.list' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				},				_type == 'link.card' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					image{						...,						asset->{							...,							metadata						}					}				}			}		}	} },	bottom->{ 	...,	items[]{			...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	},		defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		defined(links[]) => { links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		_type == 'megamenu' => {			defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },			items[]{				...,				_type == 'link' => { 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} },				_type == 'link.list' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				},				_type == 'link.card' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					image{						...,						asset->{							...,							metadata						}					}				}			}		}	} },	social->{ 	...,	items[]{			...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	},		defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		defined(links[]) => { links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },		_type == 'megamenu' => {			defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },			items[]{				...,				_type == 'link' => { 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} },				_type == 'link.list' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					links[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} }				},				_type == 'link.card' => {					defined(link) => { link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,				'/' + metadata.slug.current			)		}	} } },					image{						...,						asset->{							...,							metadata						}					}				}			}		}	} },}
 export type SITE_QUERY_RESULT = {
 	_id: string
 	_type: 'site'
@@ -7964,7 +15050,7 @@ export type SITE_QUERY_RESULT = {
 						_type: 'link'
 						label?: string
 						type?: 'external' | 'internal'
-						internal?: BlogPostReference | PageReference
+						internal?: BlogPostReference | PageReference | ProjectReference
 						external?: string
 						params?: string
 				  }
@@ -7980,6 +15066,11 @@ export type SITE_QUERY_RESULT = {
 							  }
 							| {
 									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+							  }
+							| {
+									_type: 'project'
 									title: string | null
 									slug: string | '/' | null
 							  }
@@ -8042,7 +15133,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -8062,6 +15153,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -8076,7 +15172,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -8092,6 +15188,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -8114,7 +15215,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -8130,6 +15231,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -8144,7 +15250,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -8164,6 +15270,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -8175,7 +15286,7 @@ export type SITE_QUERY_RESULT = {
 					_type: 'link'
 					label?: string
 					type?: 'external' | 'internal'
-					internal?: BlogPostReference | PageReference
+					internal?: BlogPostReference | PageReference | ProjectReference
 					external?: string
 					params?: string
 			  }
@@ -8195,6 +15306,11 @@ export type SITE_QUERY_RESULT = {
 								title: string | null
 								slug: string | '/' | null
 						  }
+						| {
+								_type: 'project'
+								title: string | null
+								slug: string | '/' | null
+						  }
 						| null
 					external?: string
 					params?: string
@@ -8206,7 +15322,7 @@ export type SITE_QUERY_RESULT = {
 					items?: Array<
 						| ({
 								_key: string
-						  } & LinkList)
+						  } & LinkList_2)
 						| ({
 								_key: string
 						  } & Link)
@@ -8244,7 +15360,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -8263,6 +15379,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -8271,7 +15392,7 @@ export type SITE_QUERY_RESULT = {
 					items?: Array<
 						| ({
 								_key: string
-						  } & LinkList)
+						  } & LinkList_2)
 						| ({
 								_key: string
 						  } & Link)
@@ -8391,7 +15512,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -8407,6 +15529,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -8446,7 +15573,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -8463,6 +15591,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -8480,7 +15613,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -8496,6 +15630,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -8510,7 +15649,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -8530,6 +15670,11 @@ export type SITE_QUERY_RESULT = {
 														title: string | null
 														slug: string | '/' | null
 												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
 												| null
 											external?: string
 											params?: string
@@ -8541,7 +15686,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -8558,6 +15703,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -8575,7 +15725,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -8591,6 +15741,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -8685,7 +15840,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -8701,6 +15857,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -8740,7 +15901,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -8757,6 +15919,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -8774,7 +15941,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -8790,6 +15958,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -8804,7 +15977,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -8824,6 +15998,11 @@ export type SITE_QUERY_RESULT = {
 														title: string | null
 														slug: string | '/' | null
 												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
 												| null
 											external?: string
 											params?: string
@@ -8835,7 +16014,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -8852,6 +16031,976 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+					> | null
+			  }
+		> | null
+	} | null
+	menu: {
+		_id: string
+		_type: 'navigation'
+		_createdAt: string
+		_updatedAt: string
+		_rev: string
+		title?: string
+		blurb?: Array<
+			| ({
+					_key: string
+			  } & CustomHtml)
+			| {
+					children?: Array<{
+						marks?: Array<string>
+						text?: string
+						_type: 'span'
+						_key: string
+					}>
+					style?: 'normal'
+					listItem?: never
+					markDefs?: Array<{
+						href?: string
+						_type: 'link'
+						_key: string
+					}>
+					level?: number
+					_type: 'block'
+					_key: string
+			  }
+		>
+		items: Array<
+			| {
+					_key: string
+					_type: 'link.list'
+					link?: Link
+					links?: Array<
+						{
+							_key: string
+						} & Link
+					>
+			  }
+			| {
+					_key: string
+					_type: 'link.list'
+					link?: Link
+					links: Array<
+						| {
+								_key: string
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_key: string
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+					> | null
+			  }
+			| {
+					_key: string
+					_type: 'link.list'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					links?: Array<
+						{
+							_key: string
+						} & Link
+					>
+			  }
+			| {
+					_key: string
+					_type: 'link.list'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					links: Array<
+						| {
+								_key: string
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_key: string
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+					> | null
+			  }
+			| {
+					_key: string
+					_type: 'link'
+					label?: string
+					type?: 'external' | 'internal'
+					internal?: BlogPostReference | PageReference | ProjectReference
+					external?: string
+					params?: string
+			  }
+			| {
+					_key: string
+					_type: 'link'
+					label?: string
+					type?: 'external' | 'internal'
+					internal:
+						| {
+								_type: 'blog.post'
+								title: string | null
+								slug: string | '/' | null
+						  }
+						| {
+								_type: 'page'
+								title: string | null
+								slug: string | '/' | null
+						  }
+						| {
+								_type: 'project'
+								title: string | null
+								slug: string | '/' | null
+						  }
+						| null
+					external?: string
+					params?: string
+			  }
+			| {
+					_key: string
+					_type: 'megamenu'
+					link?: Link
+					items?: Array<
+						| ({
+								_key: string
+						  } & LinkList_2)
+						| ({
+								_key: string
+						  } & Link)
+						| {
+								image?: LinkCardImage
+								link?: Link
+								content?: Array<{
+									children?: Array<{
+										marks?: Array<string>
+										text?: string
+										_type: 'span'
+										_key: string
+									}>
+									style?: 'normal'
+									listItem?: 'bullet' | 'number'
+									markDefs?: Array<{
+										href?: string
+										_type: 'link'
+										_key: string
+									}>
+									level?: number
+									_type: 'block'
+									_key: string
+								}>
+								_type: 'link.card'
+								_key: string
+						  }
+					>
+			  }
+			| {
+					_key: string
+					_type: 'megamenu'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					items?: Array<
+						| ({
+								_key: string
+						  } & LinkList_2)
+						| ({
+								_key: string
+						  } & Link)
+						| {
+								image?: LinkCardImage
+								link?: Link
+								content?: Array<{
+									children?: Array<{
+										marks?: Array<string>
+										text?: string
+										_type: 'span'
+										_key: string
+									}>
+									style?: 'normal'
+									listItem?: 'bullet' | 'number'
+									markDefs?: Array<{
+										href?: string
+										_type: 'link'
+										_key: string
+									}>
+									level?: number
+									_type: 'block'
+									_key: string
+								}>
+								_type: 'link.card'
+								_key: string
+						  }
+					>
+			  }
+			| {
+					_key: string
+					_type: 'megamenu'
+					link?: Link
+					items: Array<
+						| {
+								image: {
+									asset: {
+										_id: string
+										_type: 'sanity.imageAsset'
+										_createdAt: string
+										_updatedAt: string
+										_rev: string
+										originalFilename?: string
+										label?: string
+										title?: string
+										description?: string
+										altText?: string
+										sha1hash?: string
+										extension?: string
+										mimeType?: string
+										size?: number
+										assetId?: string
+										uploadId?: string
+										path?: string
+										url?: string
+										metadata: SanityImageMetadata | null
+										source?: SanityAssetSourceData
+									} | null
+									media?: unknown // Unable to locate the referenced type "link.card.image.media" in schema
+									hotspot?: SanityImageHotspot
+									crop?: SanityImageCrop
+									_type: 'image'
+								} | null
+								link?: Link
+								content?: Array<{
+									children?: Array<{
+										marks?: Array<string>
+										text?: string
+										_type: 'span'
+										_key: string
+									}>
+									style?: 'normal'
+									listItem?: 'bullet' | 'number'
+									markDefs?: Array<{
+										href?: string
+										_type: 'link'
+										_key: string
+									}>
+									level?: number
+									_type: 'block'
+									_key: string
+								}>
+								_type: 'link.card'
+								_key: string
+						  }
+						| {
+								image: {
+									asset: {
+										_id: string
+										_type: 'sanity.imageAsset'
+										_createdAt: string
+										_updatedAt: string
+										_rev: string
+										originalFilename?: string
+										label?: string
+										title?: string
+										description?: string
+										altText?: string
+										sha1hash?: string
+										extension?: string
+										mimeType?: string
+										size?: number
+										assetId?: string
+										uploadId?: string
+										path?: string
+										url?: string
+										metadata: SanityImageMetadata | null
+										source?: SanityAssetSourceData
+									} | null
+									media?: unknown // Unable to locate the referenced type "link.card.image.media" in schema
+									hotspot?: SanityImageHotspot
+									crop?: SanityImageCrop
+									_type: 'image'
+								} | null
+								link:
+									| {
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
+											external?: string
+											params?: string
+									  }
+									| {
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal:
+												| {
+														_type: 'blog.post'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| null
+											external?: string
+											params?: string
+									  }
+									| null
+								content?: Array<{
+									children?: Array<{
+										marks?: Array<string>
+										text?: string
+										_type: 'span'
+										_key: string
+									}>
+									style?: 'normal'
+									listItem?: 'bullet' | 'number'
+									markDefs?: Array<{
+										href?: string
+										_type: 'link'
+										_key: string
+									}>
+									level?: number
+									_type: 'block'
+									_key: string
+								}>
+								_type: 'link.card'
+								_key: string
+						  }
+						| {
+								_key: string
+								_type: 'link.list'
+								link?: Link
+								links: Array<
+									| {
+											_key: string
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
+											external?: string
+											params?: string
+									  }
+									| {
+											_key: string
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal:
+												| {
+														_type: 'blog.post'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| null
+											external?: string
+											params?: string
+									  }
+								> | null
+						  }
+						| {
+								_key: string
+								_type: 'link.list'
+								link:
+									| {
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
+											external?: string
+											params?: string
+									  }
+									| {
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal:
+												| {
+														_type: 'blog.post'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| null
+											external?: string
+											params?: string
+									  }
+									| null
+								links: Array<
+									| {
+											_key: string
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
+											external?: string
+											params?: string
+									  }
+									| {
+											_key: string
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal:
+												| {
+														_type: 'blog.post'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| null
+											external?: string
+											params?: string
+									  }
+								> | null
+						  }
+						| {
+								_key: string
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_key: string
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+					> | null
+			  }
+			| {
+					_key: string
+					_type: 'megamenu'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| null
+								external?: string
+								params?: string
+						  }
+						| null
+					items: Array<
+						| {
+								image: {
+									asset: {
+										_id: string
+										_type: 'sanity.imageAsset'
+										_createdAt: string
+										_updatedAt: string
+										_rev: string
+										originalFilename?: string
+										label?: string
+										title?: string
+										description?: string
+										altText?: string
+										sha1hash?: string
+										extension?: string
+										mimeType?: string
+										size?: number
+										assetId?: string
+										uploadId?: string
+										path?: string
+										url?: string
+										metadata: SanityImageMetadata | null
+										source?: SanityAssetSourceData
+									} | null
+									media?: unknown // Unable to locate the referenced type "link.card.image.media" in schema
+									hotspot?: SanityImageHotspot
+									crop?: SanityImageCrop
+									_type: 'image'
+								} | null
+								link?: Link
+								content?: Array<{
+									children?: Array<{
+										marks?: Array<string>
+										text?: string
+										_type: 'span'
+										_key: string
+									}>
+									style?: 'normal'
+									listItem?: 'bullet' | 'number'
+									markDefs?: Array<{
+										href?: string
+										_type: 'link'
+										_key: string
+									}>
+									level?: number
+									_type: 'block'
+									_key: string
+								}>
+								_type: 'link.card'
+								_key: string
+						  }
+						| {
+								image: {
+									asset: {
+										_id: string
+										_type: 'sanity.imageAsset'
+										_createdAt: string
+										_updatedAt: string
+										_rev: string
+										originalFilename?: string
+										label?: string
+										title?: string
+										description?: string
+										altText?: string
+										sha1hash?: string
+										extension?: string
+										mimeType?: string
+										size?: number
+										assetId?: string
+										uploadId?: string
+										path?: string
+										url?: string
+										metadata: SanityImageMetadata | null
+										source?: SanityAssetSourceData
+									} | null
+									media?: unknown // Unable to locate the referenced type "link.card.image.media" in schema
+									hotspot?: SanityImageHotspot
+									crop?: SanityImageCrop
+									_type: 'image'
+								} | null
+								link:
+									| {
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
+											external?: string
+											params?: string
+									  }
+									| {
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal:
+												| {
+														_type: 'blog.post'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| null
+											external?: string
+											params?: string
+									  }
+									| null
+								content?: Array<{
+									children?: Array<{
+										marks?: Array<string>
+										text?: string
+										_type: 'span'
+										_key: string
+									}>
+									style?: 'normal'
+									listItem?: 'bullet' | 'number'
+									markDefs?: Array<{
+										href?: string
+										_type: 'link'
+										_key: string
+									}>
+									level?: number
+									_type: 'block'
+									_key: string
+								}>
+								_type: 'link.card'
+								_key: string
+						  }
+						| {
+								_key: string
+								_type: 'link.list'
+								link?: Link
+								links: Array<
+									| {
+											_key: string
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
+											external?: string
+											params?: string
+									  }
+									| {
+											_key: string
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal:
+												| {
+														_type: 'blog.post'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| null
+											external?: string
+											params?: string
+									  }
+								> | null
+						  }
+						| {
+								_key: string
+								_type: 'link.list'
+								link:
+									| {
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
+											external?: string
+											params?: string
+									  }
+									| {
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal:
+												| {
+														_type: 'blog.post'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| null
+											external?: string
+											params?: string
+									  }
+									| null
+								links: Array<
+									| {
+											_key: string
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
+											external?: string
+											params?: string
+									  }
+									| {
+											_key: string
+											_type: 'link'
+											label?: string
+											type?: 'external' | 'internal'
+											internal:
+												| {
+														_type: 'blog.post'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| null
+											external?: string
+											params?: string
+									  }
+								> | null
+						  }
+						| {
+								_key: string
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: BlogPostReference | PageReference | ProjectReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_key: string
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal:
+									| {
+											_type: 'blog.post'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -8871,7 +17020,7 @@ export type SITE_QUERY_RESULT = {
 					_type: 'link'
 					label?: string
 					type?: 'external' | 'internal'
-					internal?: BlogPostReference | PageReference
+					internal?: BlogPostReference | PageReference | ProjectReference
 					external?: string
 					params?: string
 			  }
@@ -8887,6 +17036,11 @@ export type SITE_QUERY_RESULT = {
 						  }
 						| {
 								_type: 'page'
+								title: string | null
+								slug: string | '/' | null
+						  }
+						| {
+								_type: 'project'
 								title: string | null
 								slug: string | '/' | null
 						  }
@@ -8948,7 +17102,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -8968,6 +17122,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -8982,7 +17141,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -8998,6 +17157,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -9020,7 +17184,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -9036,6 +17200,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -9050,7 +17219,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -9070,6 +17239,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -9081,7 +17255,7 @@ export type SITE_QUERY_RESULT = {
 					_type: 'link'
 					label?: string
 					type?: 'external' | 'internal'
-					internal?: BlogPostReference | PageReference
+					internal?: BlogPostReference | PageReference | ProjectReference
 					external?: string
 					params?: string
 			  }
@@ -9101,6 +17275,11 @@ export type SITE_QUERY_RESULT = {
 								title: string | null
 								slug: string | '/' | null
 						  }
+						| {
+								_type: 'project'
+								title: string | null
+								slug: string | '/' | null
+						  }
 						| null
 					external?: string
 					params?: string
@@ -9112,7 +17291,7 @@ export type SITE_QUERY_RESULT = {
 					items?: Array<
 						| ({
 								_key: string
-						  } & LinkList)
+						  } & LinkList_2)
 						| ({
 								_key: string
 						  } & Link)
@@ -9150,7 +17329,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -9169,6 +17348,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -9177,7 +17361,7 @@ export type SITE_QUERY_RESULT = {
 					items?: Array<
 						| ({
 								_key: string
-						  } & LinkList)
+						  } & LinkList_2)
 						| ({
 								_key: string
 						  } & Link)
@@ -9297,7 +17481,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -9313,6 +17498,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -9352,7 +17542,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -9369,6 +17560,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -9386,7 +17582,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -9402,6 +17599,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -9416,7 +17618,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -9436,6 +17639,11 @@ export type SITE_QUERY_RESULT = {
 														title: string | null
 														slug: string | '/' | null
 												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
 												| null
 											external?: string
 											params?: string
@@ -9447,7 +17655,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -9464,6 +17672,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -9481,7 +17694,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -9497,6 +17710,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -9591,7 +17809,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -9607,6 +17826,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -9646,7 +17870,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -9663,6 +17888,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -9680,7 +17910,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -9696,6 +17927,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -9710,7 +17946,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -9730,6 +17967,11 @@ export type SITE_QUERY_RESULT = {
 														title: string | null
 														slug: string | '/' | null
 												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
 												| null
 											external?: string
 											params?: string
@@ -9741,7 +17983,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -9758,6 +18000,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -9820,7 +18067,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -9840,6 +18087,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -9854,7 +18106,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -9870,6 +18122,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -9892,7 +18149,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -9908,6 +18165,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -9922,7 +18184,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -9942,6 +18204,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -9953,7 +18220,7 @@ export type SITE_QUERY_RESULT = {
 					_type: 'link'
 					label?: string
 					type?: 'external' | 'internal'
-					internal?: BlogPostReference | PageReference
+					internal?: BlogPostReference | PageReference | ProjectReference
 					external?: string
 					params?: string
 			  }
@@ -9973,6 +18240,11 @@ export type SITE_QUERY_RESULT = {
 								title: string | null
 								slug: string | '/' | null
 						  }
+						| {
+								_type: 'project'
+								title: string | null
+								slug: string | '/' | null
+						  }
 						| null
 					external?: string
 					params?: string
@@ -9984,7 +18256,7 @@ export type SITE_QUERY_RESULT = {
 					items?: Array<
 						| ({
 								_key: string
-						  } & LinkList)
+						  } & LinkList_2)
 						| ({
 								_key: string
 						  } & Link)
@@ -10022,7 +18294,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -10041,6 +18313,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -10049,7 +18326,7 @@ export type SITE_QUERY_RESULT = {
 					items?: Array<
 						| ({
 								_key: string
-						  } & LinkList)
+						  } & LinkList_2)
 						| ({
 								_key: string
 						  } & Link)
@@ -10169,7 +18446,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -10185,6 +18463,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -10224,7 +18507,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -10241,6 +18525,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -10258,7 +18547,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -10274,6 +18564,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -10288,7 +18583,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -10308,6 +18604,11 @@ export type SITE_QUERY_RESULT = {
 														title: string | null
 														slug: string | '/' | null
 												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
 												| null
 											external?: string
 											params?: string
@@ -10319,7 +18620,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -10336,6 +18637,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -10353,7 +18659,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -10369,6 +18675,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -10463,7 +18774,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -10479,6 +18791,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -10518,7 +18835,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -10535,6 +18853,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -10552,7 +18875,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -10568,6 +18892,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -10582,7 +18911,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -10602,6 +18932,11 @@ export type SITE_QUERY_RESULT = {
 														title: string | null
 														slug: string | '/' | null
 												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
 												| null
 											external?: string
 											params?: string
@@ -10613,7 +18948,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -10630,6 +18965,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -10692,7 +19032,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -10712,6 +19052,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -10726,7 +19071,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -10742,6 +19087,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -10764,7 +19114,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -10780,6 +19130,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -10794,7 +19149,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -10814,6 +19169,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -10825,7 +19185,7 @@ export type SITE_QUERY_RESULT = {
 					_type: 'link'
 					label?: string
 					type?: 'external' | 'internal'
-					internal?: BlogPostReference | PageReference
+					internal?: BlogPostReference | PageReference | ProjectReference
 					external?: string
 					params?: string
 			  }
@@ -10845,6 +19205,11 @@ export type SITE_QUERY_RESULT = {
 								title: string | null
 								slug: string | '/' | null
 						  }
+						| {
+								_type: 'project'
+								title: string | null
+								slug: string | '/' | null
+						  }
 						| null
 					external?: string
 					params?: string
@@ -10856,7 +19221,7 @@ export type SITE_QUERY_RESULT = {
 					items?: Array<
 						| ({
 								_key: string
-						  } & LinkList)
+						  } & LinkList_2)
 						| ({
 								_key: string
 						  } & Link)
@@ -10894,7 +19259,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -10913,6 +19278,11 @@ export type SITE_QUERY_RESULT = {
 											title: string | null
 											slug: string | '/' | null
 									  }
+									| {
+											_type: 'project'
+											title: string | null
+											slug: string | '/' | null
+									  }
 									| null
 								external?: string
 								params?: string
@@ -10921,7 +19291,7 @@ export type SITE_QUERY_RESULT = {
 					items?: Array<
 						| ({
 								_key: string
-						  } & LinkList)
+						  } & LinkList_2)
 						| ({
 								_key: string
 						  } & Link)
@@ -11041,7 +19411,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -11057,6 +19428,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -11096,7 +19472,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -11113,6 +19490,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -11130,7 +19512,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -11146,6 +19529,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -11160,7 +19548,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -11180,6 +19569,11 @@ export type SITE_QUERY_RESULT = {
 														title: string | null
 														slug: string | '/' | null
 												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
 												| null
 											external?: string
 											params?: string
@@ -11191,7 +19585,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -11208,6 +19602,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -11225,7 +19624,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -11241,6 +19640,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -11335,7 +19739,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -11351,6 +19756,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -11390,7 +19800,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -11407,6 +19818,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -11424,7 +19840,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -11440,6 +19857,11 @@ export type SITE_QUERY_RESULT = {
 												  }
 												| {
 														_type: 'page'
+														title: string | null
+														slug: string | '/' | null
+												  }
+												| {
+														_type: 'project'
 														title: string | null
 														slug: string | '/' | null
 												  }
@@ -11454,7 +19876,8 @@ export type SITE_QUERY_RESULT = {
 											_type: 'link'
 											label?: string
 											type?: 'external' | 'internal'
-											internal?: BlogPostReference | PageReference
+											internal?:
+												BlogPostReference | PageReference | ProjectReference
 											external?: string
 											params?: string
 									  }
@@ -11474,6 +19897,11 @@ export type SITE_QUERY_RESULT = {
 														title: string | null
 														slug: string | '/' | null
 												  }
+												| {
+														_type: 'project'
+														title: string | null
+														slug: string | '/' | null
+												  }
 												| null
 											external?: string
 											params?: string
@@ -11485,7 +19913,7 @@ export type SITE_QUERY_RESULT = {
 								_type: 'link'
 								label?: string
 								type?: 'external' | 'internal'
-								internal?: BlogPostReference | PageReference
+								internal?: BlogPostReference | PageReference | ProjectReference
 								external?: string
 								params?: string
 						  }
@@ -11502,6 +19930,11 @@ export type SITE_QUERY_RESULT = {
 									  }
 									| {
 											_type: 'page'
+											title: string | null
+											slug: string | '/' | null
+									  }
+									| {
+											_type: 'project'
 											title: string | null
 											slug: string | '/' | null
 									  }
@@ -11531,6 +19964,9 @@ export type SITE_QUERY_RESULT = {
 		_type: 'block'
 		_key: string
 	}>
+	email?: string
+	phone?: string
+	address?: string
 } | null
 
 // Source: src/sanity/lib/queries.ts
@@ -11577,23 +20013,31 @@ export type BLOG_POST_GLOBAL_MODULES_QUERY_RESULT = Array<{
 // Query TypeMap
 declare global {
 	interface SanityQueries {
-		"\n\t*[_type == 'page' && metadata.slug.current == $slug][0]{\n\t\t...,\n\t\t// concatenate first, then resolve every module with a single projection\n\t\t'modules': (\n\t\t\t// global modules (before)\n\t\t\t*[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]\n\t\t\t// path modules (before)\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].before[]\n\t\t\t// page modules\n\t\t\t+ modules[]\n\t\t\t// path modules (after)\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].after[]\n\t\t\t// global modules (after)\n\t\t\t+ *[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]\n\t\t)[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n }\n\t}\n": PAGE_QUERY_RESULT
+		"\n\t*[_type == 'page' && metadata.slug.current == $slug][0]{\n\t\t...,\n\t\t// concatenate first, then resolve every module with a single projection\n\t\t'modules': (\n\t\t\t// global modules (before)\n\t\t\t*[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]\n\t\t\t// path modules (before)\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].before[]\n\t\t\t// page modules\n\t\t\t+ modules[]\n\t\t\t// path modules (after)\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].after[]\n\t\t\t// global modules (after)\n\t\t\t+ *[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]\n\t\t)[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'contact-list' => {\n\t\tpeople[]->{\n\t\t\t_id,\n\t\t\tname,\n\t\t\ttitle,\n\t\t\temail,\n\t\t\tphone,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'event-card' => {\n\t\tctas[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'feature-grid' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tcta{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'link-list' => {\n\t\tlinks[]{\n\t\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'pricing' => {\n\t\tplans[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'project-reveal' => {\n\t\tlabelCta{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'showcase-cards' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tcta{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'text-section' => {\n\t\tctas[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t}\n": PAGE_QUERY_RESULT
 		"\n\t*[_type == 'page' && metadata.slug.current == $slug][0]{\n\t\tmetadata,\n\t\t'hasMarkdown': defined(markdown.code)\n\t}\n": PAGE_METADATA_QUERY_RESULT
-		"{\n\t'markdown': *[_type == 'page' && metadata.slug.current == $slug][0].markdown.code,\n\t'posts': \n\t*[_type == 'blog.post'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& length(markdown.code) > 0\n\t] | order(publishDate desc) {\n\t\t'title': coalesce(title, metadata.title),\n\t\t'slug': $blogDir + '/' + metadata.slug.current,\n\t\t'description': metadata.description,\n\t}\n\n}": BLOG_INDEX_MD_QUERY_RESULT
+		"*[\n\t_type == 'blog.post'\n\t&& metadata.slug.current == $slug\n\t&& category->slug.current == $category\n][0]{\n\t...,\n\tcontent[]{\n\t\t...,\n\t\t_type == 'image' => {\n\t\t\t...,\n\t\t\tasset->\n\t\t},\n\t\t_type == 'ctas' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t},\n\t'contentPlainText': pt::text(content),\n\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\tstyle,\n\t\t'text': pt::text(@)\n\t},\n\t\n\t'readTime': length(string::split(pt::text(content), ' ')) / 200,\n\tcategory->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\ttitle,\n\t\tenableSchema,\n\t\t'description': pt::text(content),\n\t\timage{\n\t\t\t...,\n\t\t\tasset->\n\t\t}\n\t}\n,\n\t'modules': (\n\t\t*[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]\n\t\t+ *[_type == 'global-module' && path == $blogDir].before[]\n\t\t+ *[_type == 'global-module' && path == $blogDir].after[]\n\t\t+ *[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]\n\t)[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'contact-list' => {\n\t\tpeople[]->{\n\t\t\t_id,\n\t\t\tname,\n\t\t\ttitle,\n\t\t\temail,\n\t\t\tphone,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'event-card' => {\n\t\tctas[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'feature-grid' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tcta{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'link-list' => {\n\t\tlinks[]{\n\t\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'pricing' => {\n\t\tplans[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'project-reveal' => {\n\t\tlabelCta{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'showcase-cards' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tcta{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'text-section' => {\n\t\tctas[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n}": BLOG_POST_QUERY_RESULT
+		"*[\n\t_type == 'blog.post'\n\t&& metadata.slug.current == $slug\n\t&& category->slug.current == $category\n][0]{\n\tmetadata,\n\tpublishDate,\n\tauthor->{ name },\n\tcategory->{ title, slug },\n\t'hasMarkdown': defined(markdown.code)\n}": BLOG_POST_METADATA_QUERY_RESULT
+		"{\n\t'category': *[_type == 'blog.category' && slug.current == $category][0]{ title, archiveTitle, description, slug },\n\t'total': count(*[_type == 'blog.post' && category->slug.current == $category]),\n\t'posts': *[_type == 'blog.post' && category->slug.current == $category]|order(publishDate desc)[$start...$end]{\n\t\t\n\t_id,\n\t_type,\n\ttitle,\n\tpublishDate,\n\t'slug': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\tmetadata{\n\t\tslug,\n\t\tdescription,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t},\n\tcategory->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t}\n\n\t}\n}":
+			CATEGORY_PAGE_QUERY_RESULT | CATEGORY_PAGE_NUMBER_QUERY_RESULT
+		"*[\n\t_type == 'blog.category'\n\t&& defined(slug.current)\n\t&& slug.current != 'aktuelles'\n]|order(title asc){\n\ttitle,\n\t'slug': slug.current,\n\t'count': count(*[_type == 'blog.post' && references(^._id)]),\n\t'image': *[\n\t\t_type == 'blog.post'\n\t\t&& references(^._id)\n\t\t&& defined(metadata.image.asset)\n\t]|order(publishDate desc)[0]{\n\t\ttitle,\n\t\t'image': metadata.image{\n\t\t\t...,\n\t\t\tasset->{_id, metadata{dimensions}}\n\t\t}\n\t}\n}": BRIDGE_CATEGORIES_QUERY_RESULT
+		"{\n\t'site': *[_type == 'site'][0]{ title },\n\t'blog': *[_type == 'page' && metadata.slug.current == $blogDir][0]{ metadata },\n\t'posts': *[_type == 'blog.post' && metadata.noIndex != true]|order(publishDate desc){\n\t\ttitle,\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'ctas' => { ctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } } }\n\t\t},\n\t\tpublishDate,\n\t\tcategory->{ title, slug },\n\t\tauthor->{ name },\n\t\tmetadata\n\t}\n}": BLOG_RSS_QUERY_RESULT
+		"{\n\t'markdown': *[_type == 'page' && metadata.slug.current == $slug][0].markdown.code,\n\t'posts': \n\t*[_type == 'blog.post'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& length(markdown.code) > 0\n\t] | order(publishDate desc) {\n\t\t'title': coalesce(title, metadata.title),\n\t\t'slug': 'aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t'description': metadata.description,\n\t}\n\n}": BLOG_INDEX_MD_QUERY_RESULT
 		"*[_type == 'page' && metadata.slug.current == $slug][0].markdown.code": PAGE_MD_QUERY_RESULT
-		"*[_type == 'blog.post' && metadata.slug.current == $slug][0].markdown.code": BLOG_POST_MD_QUERY_RESULT
+		"*[_type == 'blog.post' && metadata.slug.current == $slug && category->slug.current == $category][0].markdown.code": BLOG_POST_MD_QUERY_RESULT
 		"*[_type == $type && metadata.slug.current == $slug][0]{\n\t'title': coalesce(metadata.title, title),\n}": OG_QUERY_RESULT
-		"*[_type == 'blog.post' && metadata.slug.current == $slug][0]{\n\t...,\n\tcontent[]{\n\t\t...,\n\t\t_type == 'image' => {\n\t\t\t...,\n\t\t\tasset->\n\t\t},\n\t\t_type == 'ctas' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t},\n\t'contentPlainText': pt::text(content),\n\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\tstyle,\n\t\t'text': pt::text(@)\n\t},\n\t\n\t'readTime': length(string::split(pt::text(content), ' ')) / 200,\n\tcategories[]->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\ttitle,\n\t\tenableSchema,\n\t\t'description': pt::text(content),\n\t\timage{\n\t\t\t...,\n\t\t\tasset->\n\t\t}\n\t}\n,\n\t// concatenate first, then resolve every module with a single projection\n\t'modules': (\n\t\t// global modules (before)\n\t\t*[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]\n\t\t// path modules (before)\n\t\t+ *[_type == 'global-module' && path == $blogDir].before[]\n\t\t// path modules (after)\n\t\t+ *[_type == 'global-module' && path == $blogDir].after[]\n\t\t// global modules (after)\n\t\t+ *[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]\n\t)[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n }\n}": BLOG_POST_QUERY_RESULT
-		"*[_type == 'blog.post' && metadata.slug.current == $slug][0]{\n\tmetadata,\n\tpublishDate,\n\tauthor->{ name },\n\tcategories[]->{ title },\n\t'hasMarkdown': defined(markdown.code)\n}": BLOG_POST_METADATA_QUERY_RESULT
-		"{\n\t'site': *[_type == 'site'][0]{ title },\n\t'blog': *[_type == 'page' && metadata.slug.current == $blogDir][0]{\n\t\tmetadata\n\t},\n\t'posts': *[_type == 'blog.post' && metadata.noIndex != true]|order(publishDate desc){\n\t\ttitle,\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\tpublishDate,\n\t\tcategories[]->{ title },\n\t\tauthor->{ name },\n\t\tmetadata\n\t}\n}": BLOG_RSS_QUERY_RESULT
-		"\n\t*[_type == 'page' && metadata.slug.current == $slug][0]{\n\t\t...,\n\t\t// mirrors PAGE_QUERY in [[...slug]]/page.tsx\n\t\t'modules': (\n\t\t\t*[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].before[]\n\t\t\t+ modules[]\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].after[]\n\t\t\t+ *[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]\n\t\t)[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n }\n\t}\n": NOT_FOUND_QUERY_RESULT
+		"\n\t*[_type == 'page' && metadata.slug.current == $slug][0]{\n\t\t...,\n\t\t// mirrors PAGE_QUERY in [[...slug]]/page.tsx\n\t\t'modules': (\n\t\t\t*[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].before[]\n\t\t\t+ modules[]\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].after[]\n\t\t\t+ *[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]\n\t\t)[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'contact-list' => {\n\t\tpeople[]->{\n\t\t\t_id,\n\t\t\tname,\n\t\t\ttitle,\n\t\t\temail,\n\t\t\tphone,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'event-card' => {\n\t\tctas[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'feature-grid' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tcta{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'link-list' => {\n\t\tlinks[]{\n\t\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'pricing' => {\n\t\tplans[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'project-reveal' => {\n\t\tlabelCta{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'showcase-cards' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tcta{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'text-section' => {\n\t\tctas[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t}\n": NOT_FOUND_QUERY_RESULT
 		"\n\t*[_type == 'page' && metadata.slug.current == '404'][0]{ metadata }\n": NOT_FOUND_METADATA_QUERY_RESULT
-		"{\n\t'site': *[_type == 'site'][0]{\n\t\ttitle\n\t},\n\t'home': *[_type == 'page' && metadata.slug.current == 'index'][0]{\n\t\t'description': metadata.description\n\t},\n\t'pages': *[_type == 'page'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& metadata.slug.current != '404'\n\t\t&& length(markdown.code) > 0\n\t] | order(metadata.slug.current != 'index', metadata.slug.current asc) {\n\t\t'title': select(\n\t\t\tmetadata.slug.current == 'index' => coalesce(metadata.title, 'Home'),\n\t\t\tcoalesce(metadata.title, metadata.slug.current)\n\t\t),\n\t\t'slug': metadata.slug.current,\n\t\t'description': metadata.description,\n\t},\n\t'posts': \n\t*[_type == 'blog.post'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& length(markdown.code) > 0\n\t] | order(publishDate desc) {\n\t\t'title': coalesce(title, metadata.title),\n\t\t'slug': $blogDir + '/' + metadata.slug.current,\n\t\t'description': metadata.description,\n\t}\n\n}": AGENT_DIRECTIONS_QUERY_RESULT
-		"\n\t*[_type == 'blog.post' && !(_id in $featuredIds)]|order(publishDate desc){\n\t\t\n\t_id,\n\t_type,\n\ttitle,\n\tpublishDate,\n\t'slug': $blogDir + metadata.slug.current,\n\tmetadata{\n\t\tslug,\n\t\tdescription,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t},\n\tcategories[]->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t}\n\n\t}\n": BLOG_INDEX_QUERY_RESULT
-		"\n\t*[_type == 'blog.post' && _id in $featuredIds]{\n\t\t\n\t_id,\n\t_type,\n\ttitle,\n\tpublishDate,\n\t'slug': $blogDir + metadata.slug.current,\n\tmetadata{\n\t\tslug,\n\t\tdescription,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t},\n\tcategories[]->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t}\n\n\t}\n": BLOG_FEATURED_QUERY_RESULT
-		"\n\t*[_type == 'blog.post']|order(publishDate desc)[0...$limit]{\n\t\t\n\t_id,\n\t_type,\n\ttitle,\n\tpublishDate,\n\t'slug': $blogDir + metadata.slug.current,\n\tmetadata{\n\t\tslug,\n\t\tdescription,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t},\n\tcategories[]->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t}\n\n\t}\n": BLOG_POST_LIST_QUERY_RESULT
-		"*[\n\t_type in $scope\n\t&& defined(metadata.slug.current)\n\t&& metadata.noIndex != true\n\t&& !(metadata.slug.current in ['404'])\n\t&& @ match text::query($queryMatch)\n]{\n\t_id,\n\t_type,\n\ttitle,\n\t'slug': select(\n\t\t_type == 'blog.post' => $blogDir + metadata.slug.current,\n\t\tmetadata.slug.current == 'index' => '/',\n\t\t'/' + metadata.slug.current\n\t)\n}": SEARCH_QUERY_RESULT
-		"*[_type == 'site'][0]{\n\t...,\n\tannouncement->{\n\t\t...,\n\t\tctas[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t},\n\theader->{ \n\t...,\n\titems[]{\n\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n,\n\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\tdefined(links[]) => { links[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t_type == 'megamenu' => {\n\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\titems[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'link' => { \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n },\n\t\t\t\t_type == 'link.list' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\tlinks[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t},\n\t\t\t\t_type == 'link.card' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\timage{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tasset->{\n\t\t\t\t\t\t\t...,\n\t\t\t\t\t\t\tmetadata\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n },\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tfooter->{ \n\t...,\n\titems[]{\n\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n,\n\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\tdefined(links[]) => { links[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t_type == 'megamenu' => {\n\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\titems[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'link' => { \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n },\n\t\t\t\t_type == 'link.list' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\tlinks[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t},\n\t\t\t\t_type == 'link.card' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\timage{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tasset->{\n\t\t\t\t\t\t\t...,\n\t\t\t\t\t\t\tmetadata\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n },\n\tbottom->{ \n\t...,\n\titems[]{\n\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n,\n\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\tdefined(links[]) => { links[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t_type == 'megamenu' => {\n\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\titems[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'link' => { \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n },\n\t\t\t\t_type == 'link.list' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\tlinks[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t},\n\t\t\t\t_type == 'link.card' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\timage{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tasset->{\n\t\t\t\t\t\t\t...,\n\t\t\t\t\t\t\tmetadata\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n },\n\tsocial->{ \n\t...,\n\titems[]{\n\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n,\n\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\tdefined(links[]) => { links[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t_type == 'megamenu' => {\n\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\titems[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'link' => { \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n },\n\t\t\t\t_type == 'link.list' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\tlinks[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t},\n\t\t\t\t_type == 'link.card' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/blog/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\timage{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tasset->{\n\t\t\t\t\t\t\t...,\n\t\t\t\t\t\t\tmetadata\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n },\n}": SITE_QUERY_RESULT
+		"\n\t*[_type == 'project' && metadata.slug.current == $slug][0]{\n\t\t...,\n\t\ttags[]->{ title, 'slug': slug.current },\n\t\t'modules': (\n\t\t\t*[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]\n\t\t\t+ *[_type == 'global-module' && path != '*' && string::startsWith($path, path) && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]\n\t\t\t+ modules[]\n\t\t\t+ *[_type == 'global-module' && path != '*' && string::startsWith($path, path) && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]\n\t\t\t+ *[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]\n\t\t)[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'contact-list' => {\n\t\tpeople[]->{\n\t\t\t_id,\n\t\t\tname,\n\t\t\ttitle,\n\t\t\temail,\n\t\t\tphone,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'event-card' => {\n\t\tctas[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'feature-grid' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tcta{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'link-list' => {\n\t\tlinks[]{\n\t\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'pricing' => {\n\t\tplans[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'project-reveal' => {\n\t\tlabelCta{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'showcase-cards' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tcta{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'text-section' => {\n\t\tctas[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t}\n": PROJECT_QUERY_RESULT
+		"\n\t*[_type == 'project' && metadata.slug.current == $slug][0]{\n\t\ttitle,\n\t\texcerpt,\n\t\tcoverImage,\n\t\tmetadata\n\t}\n": PROJECT_METADATA_QUERY_RESULT
+		"{\n\t'site': *[_type == 'site'][0]{\n\t\ttitle\n\t},\n\t'home': *[_type == 'page' && metadata.slug.current == 'index'][0]{\n\t\t'description': metadata.description\n\t},\n\t'pages': *[_type == 'page'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& metadata.slug.current != '404'\n\t\t&& length(markdown.code) > 0\n\t] | order(metadata.slug.current != 'index', metadata.slug.current asc) {\n\t\t'title': select(\n\t\t\tmetadata.slug.current == 'index' => coalesce(metadata.title, 'Home'),\n\t\t\tcoalesce(metadata.title, metadata.slug.current)\n\t\t),\n\t\t'slug': metadata.slug.current,\n\t\t'description': metadata.description,\n\t},\n\t'posts': \n\t*[_type == 'blog.post'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& length(markdown.code) > 0\n\t] | order(publishDate desc) {\n\t\t'title': coalesce(title, metadata.title),\n\t\t'slug': 'aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t'description': metadata.description,\n\t}\n\n}": AGENT_DIRECTIONS_QUERY_RESULT
+		"\n\t*[_type == 'blog.post' && !(_id in $featuredIds)]|order(publishDate desc){\n\t\t\n\t_id,\n\t_type,\n\ttitle,\n\tpublishDate,\n\t'slug': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\tmetadata{\n\t\tslug,\n\t\tdescription,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t},\n\tcategory->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t}\n\n\t}\n": BLOG_INDEX_QUERY_RESULT
+		"\n\t*[_type == 'blog.post' && _id in $featuredIds]{\n\t\t\n\t_id,\n\t_type,\n\ttitle,\n\tpublishDate,\n\t'slug': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\tmetadata{\n\t\tslug,\n\t\tdescription,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t},\n\tcategory->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t}\n\n\t}\n": BLOG_FEATURED_QUERY_RESULT
+		"\n\t*[_type == 'blog.post']|order(publishDate desc)[0...$limit]{\n\t\t\n\t_id,\n\t_type,\n\ttitle,\n\tpublishDate,\n\t'slug': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\tmetadata{\n\t\tslug,\n\t\tdescription,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t},\n\tcategory->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\timage{\n\t\t\t...,\n\t\t\tasset->{ _id, url, metadata{ lqip } }\n\t\t}\n\t}\n\n\t}\n":
+			BLOG_POST_LIST_QUERY_RESULT | BLOG_FEED_QUERY_RESULT
+		"\n\t*[_type == 'project']|order(publishDate desc, _createdAt desc)[0...$limit]{\n\t\t_id,\n\t\ttitle,\n\t\texcerpt,\n\t\t'href': $projectDir + metadata.slug.current,\n\t\tcoverImage{\n\t\t\t...,\n\t\t\tasset->\n\t\t},\n\t\tcustomer->{ name }\n\t}\n": PROJECT_FEED_QUERY_RESULT
+		"\n\t*[_type == 'customer']|order(featured desc, name asc)[0...$limit]{\n\t\t_id,\n\t\tname,\n\t\turl,\n\t\tlogo{\n\t\t\t...,\n\t\t\tasset->\n\t\t}\n\t}\n": CUSTOMER_FEED_QUERY_RESULT
+		"*[\n\t_type in $scope\n\t&& defined(metadata.slug.current)\n\t&& metadata.noIndex != true\n\t&& !(metadata.slug.current in ['404'])\n\t&& @ match text::query($queryMatch)\n]{\n\t_id,\n\t_type,\n\ttitle,\n\tmetadata { slug },\n\tcategory->{ slug },\n\t'slug': select(\n\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\tmetadata.slug.current == 'index' => '/',\n\t\t'/' + metadata.slug.current\n\t)\n}": SEARCH_QUERY_RESULT
+		"*[_type == 'site'][0]{\n\t...,\n\tannouncement->{\n\t\t...,\n\t\tctas[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t},\n\theader->{ \n\t...,\n\titems[]{\n\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n,\n\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\tdefined(links[]) => { links[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t_type == 'megamenu' => {\n\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\titems[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'link' => { \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n },\n\t\t\t\t_type == 'link.list' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\tlinks[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t},\n\t\t\t\t_type == 'link.card' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\timage{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tasset->{\n\t\t\t\t\t\t\t...,\n\t\t\t\t\t\t\tmetadata\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n },\n\tmenu->{ \n\t...,\n\titems[]{\n\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n,\n\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\tdefined(links[]) => { links[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t_type == 'megamenu' => {\n\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\titems[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'link' => { \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n },\n\t\t\t\t_type == 'link.list' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\tlinks[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t},\n\t\t\t\t_type == 'link.card' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\timage{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tasset->{\n\t\t\t\t\t\t\t...,\n\t\t\t\t\t\t\tmetadata\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n },\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tfooter->{ \n\t...,\n\titems[]{\n\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n,\n\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\tdefined(links[]) => { links[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t_type == 'megamenu' => {\n\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\titems[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'link' => { \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n },\n\t\t\t\t_type == 'link.list' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\tlinks[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t},\n\t\t\t\t_type == 'link.card' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\timage{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tasset->{\n\t\t\t\t\t\t\t...,\n\t\t\t\t\t\t\tmetadata\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n },\n\tbottom->{ \n\t...,\n\titems[]{\n\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n,\n\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\tdefined(links[]) => { links[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t_type == 'megamenu' => {\n\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\titems[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'link' => { \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n },\n\t\t\t\t_type == 'link.list' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\tlinks[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t},\n\t\t\t\t_type == 'link.card' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\timage{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tasset->{\n\t\t\t\t\t\t\t...,\n\t\t\t\t\t\t\tmetadata\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n },\n\tsocial->{ \n\t...,\n\titems[]{\n\t\t\n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n,\n\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\tdefined(links[]) => { links[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t_type == 'megamenu' => {\n\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\titems[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'link' => { \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n },\n\t\t\t\t_type == 'link.list' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\tlinks[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t},\n\t\t\t\t_type == 'link.card' => {\n\t\t\t\t\tdefined(link) => { link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } },\n\t\t\t\t\timage{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tasset->{\n\t\t\t\t\t\t\t...,\n\t\t\t\t\t\t\tmetadata\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n },\n}": SITE_QUERY_RESULT
 		'\n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n': GLOBAL_MODULE_EXCLUDE_QUERY_RESULT
 		'\n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n': GLOBAL_MODULE_PATH_QUERY_RESULT
 		"\n\t*[\n\t\t_type == 'blog.category'\n\t\t&& count(*[_type == 'blog.post' && references(^._id)]) > 0\n\t]|order(title)\n": CATEGORIES_QUERY_RESULT

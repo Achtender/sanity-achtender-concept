@@ -1,4 +1,4 @@
-import type { Get } from '@sanity/codegen'
+﻿import type { Get } from '@sanity/codegen'
 import { stegaClean } from 'next-sanity'
 import AccordionList from '@/modules/accordion-list'
 import BlogIndex from '@/modules/blog-index'
@@ -7,20 +7,32 @@ import BlogPostList from '@/modules/blog-post-list'
 import Breadcrumbs from '@/modules/breadcrumbs'
 import Callout from '@/modules/callout'
 import CardList from '@/modules/card-list'
+import CollectionFeed from '@/modules/collection-feed'
+import ContactList from '@/modules/contact-list'
 import CustomHTML from '@/modules/custom-html'
+import EventCard from '@/modules/event-card'
+import FeatureGrid from '@/modules/feature-grid'
 import FormModule from '@/modules/form-module'
 import HeroCover from '@/modules/hero.cover'
 import HeroSplit from '@/modules/hero.split'
 import ImageGallery from '@/modules/image-gallery'
+import LinkList from '@/modules/link-list'
 import LogoList from '@/modules/logo-list'
+import MediaText from '@/modules/media-text'
 import PersonList from '@/modules/person-list'
+import Pricing from '@/modules/pricing'
+import ProjectIntro from '@/modules/project-intro'
+import ProjectReveal from '@/modules/project-reveal'
 import Prose from '@/modules/prose'
 import QuoteList from '@/modules/quote-list'
 import SchemaMarkup from '@/modules/schema-markup'
 import SearchModule from '@/modules/search-module'
+import ShowcaseCards from '@/modules/showcase-cards'
+import Statement from '@/modules/statement'
 import StatList from '@/modules/stat-list'
 import StepList from '@/modules/step-list'
 import TabbedContent from '@/modules/tabbed-content'
+import TextSection from '@/modules/text-section'
 import type { DynamicFetchOptions } from '@/sanity/lib/live'
 import type {
 	BLOG_POST_QUERY_RESULT,
@@ -36,20 +48,32 @@ const MODULES_MAP = {
 	breadcrumbs: Breadcrumbs,
 	callout: Callout,
 	'card-list': CardList,
+	'collection-feed': CollectionFeed,
+	'contact-list': ContactList,
 	'custom-html': CustomHTML,
+	'event-card': EventCard,
+	'feature-grid': FeatureGrid,
 	'form-module': FormModule,
 	'hero.cover': HeroCover,
 	'hero.split': HeroSplit,
 	'image-gallery': ImageGallery,
+	'link-list': LinkList,
 	'logo-list': LogoList,
+	'media-text': MediaText,
 	'person-list': PersonList,
+	pricing: Pricing,
+	'project-intro': ProjectIntro,
+	'project-reveal': ProjectReveal,
 	prose: Prose,
 	'quote-list': QuoteList,
 	'schema-markup': SchemaMarkup,
 	'search-module': SearchModule,
+	'showcase-cards': ShowcaseCards,
+	statement: Statement,
 	'stat-list': StatList,
 	'step-list': StepList,
 	'tabbed-content': TabbedContent,
+	'text-section': TextSection,
 } as const
 
 export default function ({
@@ -71,6 +95,7 @@ export default function ({
 				return { currentPage: page || post }
 			case 'blog-index':
 			case 'blog-post-list':
+			case 'collection-feed':
 				return { perspective, stega }
 			default:
 				return {}

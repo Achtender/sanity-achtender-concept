@@ -1,14 +1,15 @@
 @import 'tailwindcss';
 
 @theme {
-	--font-sans: 'Geist', sans-serif;
-	--font-mono: 'Geist Mono', monospace;
+	--font-sans: 'Satoshi-Variable', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'Fira Code VF', 'Fira Code', ui-monospace, monospace;
 
 	--color-background: #fff;
-	--color-foreground: var(--color-neutral-900);
-	--color-stroke: var(--color-neutral-200);
+	--color-foreground: #1a1a1a;
+	--color-stroke: #e5e5e5;
+	--color-accent: #d4ff00;
 
-	--color-primary: LinkText;
+	--color-primary: #1a1a1a;
 
 	--spacing-lh: 1lh;
 	--spacing-ch: 1ch;
@@ -120,7 +121,7 @@
 	}
 
 	a {
-		color: revert;
+		color: inherit;
 	}
 
 	cite {
@@ -220,6 +221,61 @@
 
 @utility section {
 	@apply mx-auto w-full max-w-7xl px-4 py-12 md:px-8;
+}
+
+@utility tone-cream {
+	background-color: #f4f0e6;
+}
+
+@utility tone-mint {
+	background-color: #e6f2e9;
+}
+
+@utility tone-dark {
+	background-color: var(--color-foreground);
+	color: var(--color-background);
+
+	& :where(a) {
+		color: inherit;
+	}
+
+	& .prose a:not([class]) {
+		color: inherit;
+	}
+
+	& .action {
+		background-color: var(--color-background);
+		color: var(--color-foreground);
+	}
+
+	& .action-outline {
+		border-color: currentColor;
+	}
+}
+
+@utility page-pattern-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
+	gap: 1.25rem;
+
+	&:not(:has(> :nth-child(2)))> :first-child {
+		grid-column: span 2;
+	}
+}
+
+@utility page-pattern-grid-reverse {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
+	gap: 1.25rem;
+	direction: rtl;
+
+	&>* {
+		direction: ltr;
+	}
+
+	&:not(:has(> :nth-child(2)))> :first-child {
+		grid-column: span 2;
+	}
 }
 
 @utility prose {
@@ -471,5 +527,36 @@
 
 	:where(details:not(:open))>& {
 		@apply -translate-y-4 opacity-0;
+	}
+}
+
+/* Home hero gradient pattern (approx. of the live Achtender header artwork) */
+.hero-pattern {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: -1;
+	background:
+		radial-gradient(68% 82% at 74% 36%,
+			#ff1f87 0%,
+			#ff3c80 22%,
+			#ff6f61 42%,
+			#ffb488 58%,
+			rgba(255, 220, 200, 0.35) 70%,
+			transparent 82%);
+	filter: blur(28px);
+	opacity: 0.9;
+}
+
+@media (width < 48rem) {
+	.hero-pattern {
+		background:
+			radial-gradient(90% 70% at 90% 28%,
+				#ff1f87 0%,
+				#ff3c80 26%,
+				#ff6f61 46%,
+				#ffb488 62%,
+				transparent 85%);
+		opacity: 0.75;
 	}
 }

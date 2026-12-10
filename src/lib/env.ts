@@ -1,16 +1,13 @@
-export const dev =
-	process.env.NODE_ENV === 'development' ||
-	process.env.VERCEL_ENV === 'preview' ||
-	process.env.CONTEXT === 'deploy-preview' ||
-	process.env.CONTEXT === 'branch-deploy'
+﻿export const dev = process.env.NODE_ENV === 'development'
 
-/** Production origin without a trailing slash, e.g. `https://sanitypress.dev` */
-export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL?.replace(/\/+$/, '')
+export const BASE_URL = dev
+	? process.env.NEXT_PUBLIC_VERCEL_URL
+		? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
+		: 'http://localhost:3000'
+	: process.env.NEXT_PUBLIC_BASE_URL!
 
 export const ROUTES = {
 	studio: 'admin',
-	blog: 'blog',
+	projects: 'referenzen',
 	a11y: 'accessibility-statement',
-	// @example services: 'services',
-	// @example caseStudies: 'case-studies',
 } as const

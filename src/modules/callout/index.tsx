@@ -1,5 +1,5 @@
-import { PortableText } from 'next-sanity'
-import { cn } from '@/lib/utils'
+import { PortableText, stegaClean } from 'next-sanity'
+import { cn, toneClassName } from '@/lib/utils'
 import { Module } from '@/modules'
 import CustomHTML from '@/modules/custom-html'
 import type { Callout } from '@/sanity/types'
@@ -11,11 +11,20 @@ export default function ({
 	eyebrow,
 	intro = [],
 	ctas,
+	tone,
 	className,
 	...props
 }: Callout & React.ComponentProps<'section'>) {
 	return (
-		<Module className={cn('section text-center', className)} {...props}>
+		<Module
+			className={cn(
+				'section text-center',
+				toneClassName(stegaClean(tone)),
+				tone === 'dark' && 'py-20 md:py-28',
+				className,
+			)}
+			{...props}
+		>
 			<header className="prose mx-auto max-w-3xl text-balance">
 				<Eyebrow value={eyebrow} />
 				<PortableText

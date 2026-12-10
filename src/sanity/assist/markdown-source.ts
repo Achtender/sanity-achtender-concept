@@ -1,6 +1,6 @@
 import { getImageAsset, isImageSource } from '@sanity/asset-utils'
 import groq from 'groq'
-import { ROUTES } from '@/lib/env'
+import { AKTUELLES_BASE } from '@/lib/blog'
 import { BREADCRUMBS_QUERY } from '@/modules/breadcrumbs/query'
 import { CARD_LIST_QUERY } from '@/modules/card-list/query'
 import { FORM_MODULE_QUERY } from '@/modules/form-module/query'
@@ -183,7 +183,7 @@ export async function fetchMarkdownSource(
 	const data = await client.fetch(MARKDOWN_SOURCE_QUERY, {
 		id,
 		slug,
-		blogDir: `${ROUTES.blog}/`,
+		blogDir: `/${AKTUELLES_BASE}/`,
 	})
 
 	if (!data) return null

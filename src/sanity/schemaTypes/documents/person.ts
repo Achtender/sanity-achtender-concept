@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity'
+﻿import { defineField, defineType } from 'sanity'
 import { UserIcon } from '@sanity/icons/User'
 
 export default defineType({
@@ -16,6 +16,14 @@ export default defineType({
 			type: 'string',
 		}),
 		defineField({
+			name: 'email',
+			type: 'string',
+		}),
+		defineField({
+			name: 'phone',
+			type: 'string',
+		}),
+		defineField({
 			name: 'content',
 			type: 'array',
 			of: [{ type: 'block' }],
@@ -27,6 +35,12 @@ export default defineType({
 				hotspot: true,
 				metadata: ['lqip'],
 			},
+			fields: [
+				defineField({
+					name: 'alt',
+					type: 'string',
+				}),
+			],
 		}),
 		defineField({
 			name: 'enableSchema',

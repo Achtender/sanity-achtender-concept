@@ -35,6 +35,19 @@ export function count<T = any>(
 	return `${n} ${n === 1 ? singular : plural || singular + 's'}`
 }
 
+export function toneClassName(tone?: string | null) {
+	switch (tone) {
+		case 'cream':
+			return 'tone-cream'
+		case 'mint':
+			return 'tone-mint'
+		case 'dark':
+			return 'tone-dark text-background'
+		default:
+			return ''
+	}
+}
+
 export function debounce<T extends (...args: any[]) => void>(
 	fn: T,
 	delay: number = 1000, // 1 sec

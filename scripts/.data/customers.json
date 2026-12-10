@@ -1,0 +1,4189 @@
+[
+  {
+    "id": 1,
+    "_order": "a0",
+    "name": "OK.go Mobilitäts AG",
+    "location": "Ellwangen",
+    "website": "https://okgo-ag.de/",
+    "logo": {
+      "id": 1,
+      "alt": "Logo OK.go Mobilitäts AG",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:27.052Z",
+      "createdAt": "2026-12-08T12:23:26.675Z",
+      "url": "/api/media/file/ae-logo-customer-00.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-00-300x164.avif/",
+      "filename": "ae-logo-customer-00.avif",
+      "mimeType": "image/avif",
+      "filesize": 2723,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-00-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1493,
+          "filename": "ae-logo-customer-00-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:44.760Z",
+    "createdAt": "2026-12-08T12:23:27.178Z"
+  },
+  {
+    "id": 2,
+    "_order": "a1",
+    "name": "Baumeister & Partner",
+    "location": "Winterbach",
+    "website": "https://www.baumeister-partner.eu",
+    "logo": {
+      "id": 2,
+      "alt": "Logo Baumeister & Partner",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:27.707Z",
+      "createdAt": "2026-12-08T12:23:27.386Z",
+      "url": "/api/media/file/ae-logo-customer-48.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-48-300x164.avif/",
+      "filename": "ae-logo-customer-48.avif",
+      "mimeType": "image/avif",
+      "filesize": 3728,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-48-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2258,
+          "filename": "ae-logo-customer-48-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:45.047Z",
+    "createdAt": "2026-12-08T12:23:27.825Z"
+  },
+  {
+    "id": 3,
+    "_order": "a2",
+    "name": "Schiehlen Hotels",
+    "location": "Aalen",
+    "website": "https://www.hotel-estilo.de/",
+    "logo": {
+      "id": 3,
+      "alt": "Logo Schiehlen Hotels",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:28.343Z",
+      "createdAt": "2026-12-08T12:23:28.030Z",
+      "url": "/api/media/file/ae-logo-customer-46.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-46-300x164.avif/",
+      "filename": "ae-logo-customer-46.avif",
+      "mimeType": "image/avif",
+      "filesize": 1821,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-46-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1129,
+          "filename": "ae-logo-customer-46-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:45.235Z",
+    "createdAt": "2026-12-08T12:23:28.460Z"
+  },
+  {
+    "id": 4,
+    "_order": "a3",
+    "name": "Programmkino Brazil",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://brazilkino.de/",
+    "logo": {
+      "id": 4,
+      "alt": "Logo Programmkino Brazil",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:29.051Z",
+      "createdAt": "2026-12-08T12:23:28.658Z",
+      "url": "/api/media/file/ae-logo-customer-45.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-45-300x164.avif/",
+      "filename": "ae-logo-customer-45.avif",
+      "mimeType": "image/avif",
+      "filesize": 2917,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-45-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1474,
+          "filename": "ae-logo-customer-45-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:45.423Z",
+    "createdAt": "2026-12-08T12:23:29.166Z"
+  },
+  {
+    "id": 5,
+    "_order": "a4",
+    "name": "Onkologie Ostalb",
+    "location": "Aalen",
+    "website": "https://onkologie-ostalb.de/",
+    "logo": {
+      "id": 5,
+      "alt": "Logo Onkologie Ostalb",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:29.951Z",
+      "createdAt": "2026-12-08T12:23:29.426Z",
+      "url": "/api/media/file/ae-logo-customer-44.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-44-300x164.avif/",
+      "filename": "ae-logo-customer-44.avif",
+      "mimeType": "image/avif",
+      "filesize": 4373,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-44-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2037,
+          "filename": "ae-logo-customer-44-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:45.602Z",
+    "createdAt": "2026-12-08T12:23:30.063Z"
+  },
+  {
+    "id": 6,
+    "_order": "a5",
+    "name": "Landesanstalt für Landwirtschaft, Ernährung und Ländlichen Raum",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://lel.landwirtschaft-bw.de/,Lde/Startseite",
+    "logo": {
+      "id": 6,
+      "alt": "Logo Landesanstalt für Landwirtschaft, Ernährung und Ländlichen Raum",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:30.509Z",
+      "createdAt": "2026-12-08T12:23:30.260Z",
+      "url": "/api/media/file/ae-logo-customer-43.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-43-300x164.avif/",
+      "filename": "ae-logo-customer-43.avif",
+      "mimeType": "image/avif",
+      "filesize": 2634,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-43-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1375,
+          "filename": "ae-logo-customer-43-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:45.789Z",
+    "createdAt": "2026-12-08T12:23:30.620Z"
+  },
+  {
+    "id": 7,
+    "_order": "a6",
+    "name": "Bayerisches Staatsministerium für Wissenschaft und Kunst",
+    "location": "München",
+    "website": "https://www.stmwk.bayern.de/",
+    "logo": {
+      "id": 7,
+      "alt": "Logo Bayerisches Staatsministerium für Wissenschaft und Kunst",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:31.209Z",
+      "createdAt": "2026-12-08T12:23:30.848Z",
+      "url": "/api/media/file/ae-logo-customer-42.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-42-300x164.avif/",
+      "filename": "ae-logo-customer-42.avif",
+      "mimeType": "image/avif",
+      "filesize": 9473,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-42-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 3213,
+          "filename": "ae-logo-customer-42-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:45.973Z",
+    "createdAt": "2026-12-08T12:23:31.320Z"
+  },
+  {
+    "id": 8,
+    "_order": "a7",
+    "name": "Deutscher Gewerkschaftsbund",
+    "location": null,
+    "website": "https://www.dgb.de/",
+    "logo": {
+      "id": 8,
+      "alt": "Logo Deutscher Gewerkschaftsbund",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:31.760Z",
+      "createdAt": "2026-12-08T12:23:31.522Z",
+      "url": "/api/media/file/ae-logo-customer-41.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-41-300x164.avif/",
+      "filename": "ae-logo-customer-41.avif",
+      "mimeType": "image/avif",
+      "filesize": 1750,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-41-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1124,
+          "filename": "ae-logo-customer-41-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:46.153Z",
+    "createdAt": "2026-12-08T12:23:31.876Z"
+  },
+  {
+    "id": 9,
+    "_order": "a8",
+    "name": "byteAgenten gmbh",
+    "location": "Nürnberg",
+    "website": "https://www.byteagenten.de/",
+    "logo": {
+      "id": 9,
+      "alt": "Logo byteAgenten gmbh",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:32.327Z",
+      "createdAt": "2026-12-08T12:23:32.075Z",
+      "url": "/api/media/file/ae-logo-customer-40.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-40-300x164.avif/",
+      "filename": "ae-logo-customer-40.avif",
+      "mimeType": "image/avif",
+      "filesize": 4212,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-40-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1975,
+          "filename": "ae-logo-customer-40-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:46.336Z",
+    "createdAt": "2026-12-08T12:23:32.438Z"
+  },
+  {
+    "id": 10,
+    "_order": "a9",
+    "name": "Technische Akademie",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://www.technische-akademie.de/",
+    "logo": {
+      "id": 10,
+      "alt": "Logo Technische Akademie",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:32.912Z",
+      "createdAt": "2026-12-08T12:23:32.637Z",
+      "url": "/api/media/file/ae-logo-customer-39.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-39-300x164.avif/",
+      "filename": "ae-logo-customer-39.avif",
+      "mimeType": "image/avif",
+      "filesize": 2860,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-39-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1344,
+          "filename": "ae-logo-customer-39-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:46.522Z",
+    "createdAt": "2026-12-08T12:23:33.032Z"
+  },
+  {
+    "id": 11,
+    "_order": "aa",
+    "name": "GS Gastronomie GmbH",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://www.gs-gastro.de/",
+    "logo": {
+      "id": 11,
+      "alt": "Logo GS Gastronomie GmbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:33.508Z",
+      "createdAt": "2026-12-08T12:23:33.262Z",
+      "url": "/api/media/file/ae-logo-customer-38.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-38-300x164.avif/",
+      "filename": "ae-logo-customer-38.avif",
+      "mimeType": "image/avif",
+      "filesize": 3436,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-38-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1563,
+          "filename": "ae-logo-customer-38-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:46.702Z",
+    "createdAt": "2026-12-08T12:23:33.622Z"
+  },
+  {
+    "id": 12,
+    "_order": "ab",
+    "name": "BOS Connect GmbH",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://bos-connect.de/",
+    "logo": {
+      "id": 12,
+      "alt": "Logo BOS Connect GmbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:34.075Z",
+      "createdAt": "2026-12-08T12:23:33.811Z",
+      "url": "/api/media/file/ae-logo-customer-37.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-37-300x164.avif/",
+      "filename": "ae-logo-customer-37.avif",
+      "mimeType": "image/avif",
+      "filesize": 2843,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-37-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1616,
+          "filename": "ae-logo-customer-37-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:46.894Z",
+    "createdAt": "2026-12-08T12:23:34.189Z"
+  },
+  {
+    "id": 13,
+    "_order": "ac",
+    "name": "Richter lighting technologies GmbH",
+    "location": "Heubach",
+    "website": "https://www.richter-lt.de/",
+    "logo": {
+      "id": 13,
+      "alt": "Logo Richter lighting technologies GmbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:34.643Z",
+      "createdAt": "2026-12-08T12:23:34.397Z",
+      "url": "/api/media/file/ae-logo-customer-36.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-36-300x164.avif/",
+      "filename": "ae-logo-customer-36.avif",
+      "mimeType": "image/avif",
+      "filesize": 4388,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-36-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2292,
+          "filename": "ae-logo-customer-36-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:47.088Z",
+    "createdAt": "2026-12-08T12:23:34.757Z"
+  },
+  {
+    "id": 14,
+    "_order": "ad",
+    "name": "Carl Zeiss AG",
+    "location": "Oberkochen",
+    "website": "https://www.zeiss.de/corporate/home.html",
+    "logo": {
+      "id": 14,
+      "alt": "Logo Carl Zeiss AG",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:35.186Z",
+      "createdAt": "2026-12-08T12:23:34.954Z",
+      "url": "/api/media/file/ae-logo-customer-35.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-35-300x164.avif/",
+      "filename": "ae-logo-customer-35.avif",
+      "mimeType": "image/avif",
+      "filesize": 1788,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-35-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1079,
+          "filename": "ae-logo-customer-35-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:47.273Z",
+    "createdAt": "2026-12-08T12:23:35.297Z"
+  },
+  {
+    "id": 15,
+    "_order": "ae",
+    "name": "Kliniken Ostalb",
+    "location": "Aalen",
+    "website": "https://www.kliniken-ostalb.de/",
+    "logo": {
+      "id": 15,
+      "alt": "Logo Kliniken Ostalb",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:35.747Z",
+      "createdAt": "2026-12-08T12:23:35.500Z",
+      "url": "/api/media/file/ae-logo-customer-34.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-34-300x164.avif/",
+      "filename": "ae-logo-customer-34.avif",
+      "mimeType": "image/avif",
+      "filesize": 4761,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-34-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2216,
+          "filename": "ae-logo-customer-34-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:47.451Z",
+    "createdAt": "2026-12-08T12:23:35.861Z"
+  },
+  {
+    "id": 16,
+    "_order": "af",
+    "name": "Rems-Murr-Kreis",
+    "location": "Waiblingen",
+    "website": "https://www.rems-murr-kreis.de/startseite",
+    "logo": {
+      "id": 16,
+      "alt": "Logo Rems-Murr-Kreis",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:36.305Z",
+      "createdAt": "2026-12-08T12:23:36.069Z",
+      "url": "/api/media/file/ae-logo-customer-33.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-33-300x164.avif/",
+      "filename": "ae-logo-customer-33.avif",
+      "mimeType": "image/avif",
+      "filesize": 3748,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-33-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1922,
+          "filename": "ae-logo-customer-33-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:47.632Z",
+    "createdAt": "2026-12-08T12:23:36.419Z"
+  },
+  {
+    "id": 17,
+    "_order": "ag",
+    "name": "Regionalverband Ostwürttemberg",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://www.ostwuerttemberg.org/",
+    "logo": {
+      "id": 17,
+      "alt": "Logo Regionalverband Ostwürttemberg",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:36.866Z",
+      "createdAt": "2026-12-08T12:23:36.607Z",
+      "url": "/api/media/file/ae-logo-customer-32.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-32-300x164.avif/",
+      "filename": "ae-logo-customer-32.avif",
+      "mimeType": "image/avif",
+      "filesize": 5188,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-32-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2164,
+          "filename": "ae-logo-customer-32-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:47.812Z",
+    "createdAt": "2026-12-08T12:23:36.981Z"
+  },
+  {
+    "id": 18,
+    "_order": "ah",
+    "name": "Pädagogische Hochschule",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://www.ph-gmuend.de/",
+    "logo": {
+      "id": 18,
+      "alt": "Logo Pädagogische Hochschule",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:37.406Z",
+      "createdAt": "2026-12-08T12:23:37.176Z",
+      "url": "/api/media/file/ae-logo-customer-31.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-31-300x164.avif/",
+      "filename": "ae-logo-customer-31.avif",
+      "mimeType": "image/avif",
+      "filesize": 6085,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-31-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2699,
+          "filename": "ae-logo-customer-31-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:47.990Z",
+    "createdAt": "2026-12-08T12:23:37.514Z"
+  },
+  {
+    "id": 19,
+    "_order": "ai",
+    "name": "Gmünder Wissenswerkstatt EULE",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://eule.gd/",
+    "logo": {
+      "id": 19,
+      "alt": "Logo Gmünder Wissenswerkstatt EULE",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:37.980Z",
+      "createdAt": "2026-12-08T12:23:37.717Z",
+      "url": "/api/media/file/ae-logo-customer-30.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-30-300x164.avif/",
+      "filename": "ae-logo-customer-30.avif",
+      "mimeType": "image/avif",
+      "filesize": 3316,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-30-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1531,
+          "filename": "ae-logo-customer-30-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:48.171Z",
+    "createdAt": "2026-12-08T12:23:38.092Z"
+  },
+  {
+    "id": 20,
+    "_order": "aj",
+    "name": "Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend",
+    "location": "Berlin",
+    "website": "https://www.bmbfsfj.bund.de/",
+    "logo": {
+      "id": 20,
+      "alt": "Logo Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:38.574Z",
+      "createdAt": "2026-12-08T12:23:38.311Z",
+      "url": "/api/media/file/ae-logo-customer-29.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-29-300x164.avif/",
+      "filename": "ae-logo-customer-29.avif",
+      "mimeType": "image/avif",
+      "filesize": 5787,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-29-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2512,
+          "filename": "ae-logo-customer-29-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:48.352Z",
+    "createdAt": "2026-12-08T12:23:38.682Z"
+  },
+  {
+    "id": 21,
+    "_order": "ak",
+    "name": "Weleda AG",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://www.weleda.de/",
+    "logo": {
+      "id": 21,
+      "alt": "Logo Weleda AG",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:39.125Z",
+      "createdAt": "2026-12-08T12:23:38.868Z",
+      "url": "/api/media/file/ae-logo-customer-28.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-28-300x164.avif/",
+      "filename": "ae-logo-customer-28.avif",
+      "mimeType": "image/avif",
+      "filesize": 2256,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-28-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1314,
+          "filename": "ae-logo-customer-28-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:48.533Z",
+    "createdAt": "2026-12-08T12:23:39.242Z"
+  },
+  {
+    "id": 22,
+    "_order": "al",
+    "name": "Walter Solar GmbH",
+    "location": "Ellwangen",
+    "website": "https://www.walter-solar.de/",
+    "logo": {
+      "id": 22,
+      "alt": "Logo Walter Solar GmbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:39.668Z",
+      "createdAt": "2026-12-08T12:23:39.439Z",
+      "url": "/api/media/file/ae-logo-customer-27.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-27-300x164.avif/",
+      "filename": "ae-logo-customer-27.avif",
+      "mimeType": "image/avif",
+      "filesize": 4143,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-27-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1956,
+          "filename": "ae-logo-customer-27-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:48.719Z",
+    "createdAt": "2026-12-08T12:23:39.786Z"
+  },
+  {
+    "id": 23,
+    "_order": "am",
+    "name": "Medien- und Filmgesellschaft Baden-Württemberg",
+    "location": "Stuttgart",
+    "website": "https://www.mfg.de/",
+    "logo": {
+      "id": 23,
+      "alt": "Logo Medien- und Filmgesellschaft Baden-Württemberg",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:40.358Z",
+      "createdAt": "2026-12-08T12:23:39.981Z",
+      "url": "/api/media/file/ae-logo-customer-26.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-26-300x164.avif/",
+      "filename": "ae-logo-customer-26.avif",
+      "mimeType": "image/avif",
+      "filesize": 3770,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-26-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1769,
+          "filename": "ae-logo-customer-26-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:48.899Z",
+    "createdAt": "2026-12-08T12:23:40.472Z"
+  },
+  {
+    "id": 24,
+    "_order": "an",
+    "name": "Schmid & Scholz Steuerberatungsgesellschaft mbH",
+    "location": "Lorch",
+    "website": "https://schmid-scholz.de/",
+    "logo": {
+      "id": 24,
+      "alt": "Logo Schmid & Scholz Steuerberatungsgesellschaft mbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:40.905Z",
+      "createdAt": "2026-12-08T12:23:40.665Z",
+      "url": "/api/media/file/ae-logo-customer-25.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-25-300x164.avif/",
+      "filename": "ae-logo-customer-25.avif",
+      "mimeType": "image/avif",
+      "filesize": 4483,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-25-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2012,
+          "filename": "ae-logo-customer-25-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:49.085Z",
+    "createdAt": "2026-12-08T12:23:41.018Z"
+  },
+  {
+    "id": 25,
+    "_order": "ao",
+    "name": "Rosenstein Immobilien GmbH",
+    "location": "Heubach",
+    "website": "https://www.rosenstein.immobilien/",
+    "logo": {
+      "id": 25,
+      "alt": "Logo Rosenstein Immobilien GmbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:41.481Z",
+      "createdAt": "2026-12-08T12:23:41.224Z",
+      "url": "/api/media/file/ae-logo-customer-24.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-24-300x164.avif/",
+      "filename": "ae-logo-customer-24.avif",
+      "mimeType": "image/avif",
+      "filesize": 4799,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-24-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2200,
+          "filename": "ae-logo-customer-24-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:49.268Z",
+    "createdAt": "2026-12-08T12:23:41.588Z"
+  },
+  {
+    "id": 26,
+    "_order": "ap",
+    "name": "Porta Equity ELTIF",
+    "location": "Schwäbisch Hall",
+    "website": "https://www.portaequity.de/",
+    "logo": {
+      "id": 26,
+      "alt": "Logo Porta Equity ELTIF",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:42.051Z",
+      "createdAt": "2026-12-08T12:23:41.785Z",
+      "url": "/api/media/file/ae-logo-customer-23.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-23-300x164.avif/",
+      "filename": "ae-logo-customer-23.avif",
+      "mimeType": "image/avif",
+      "filesize": 2850,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-23-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1669,
+          "filename": "ae-logo-customer-23-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:49.461Z",
+    "createdAt": "2026-12-08T12:23:42.163Z"
+  },
+  {
+    "id": 27,
+    "_order": "aq",
+    "name": "DH Gartenbau GmbH",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://www.dh-gartenbau.de/",
+    "logo": {
+      "id": 27,
+      "alt": "Logo DH Gartenbau GmbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:42.599Z",
+      "createdAt": "2026-12-08T12:23:42.359Z",
+      "url": "/api/media/file/ae-logo-customer-07.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-07-300x164.avif/",
+      "filename": "ae-logo-customer-07.avif",
+      "mimeType": "image/avif",
+      "filesize": 3261,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-07-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1700,
+          "filename": "ae-logo-customer-07-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:49.642Z",
+    "createdAt": "2026-12-08T12:23:42.720Z"
+  },
+  {
+    "id": 28,
+    "_order": "ar",
+    "name": "Renz Ingenieurgesellschaft mbH & Co. KG",
+    "location": "Schorndorf",
+    "website": "https://www.ig-renz.de/",
+    "logo": {
+      "id": 28,
+      "alt": "Logo Renz Ingenieurgesellschaft mbH & Co. KG",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:43.191Z",
+      "createdAt": "2026-12-08T12:23:42.920Z",
+      "url": "/api/media/file/ae-logo-customer-52.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-52-300x164.avif/",
+      "filename": "ae-logo-customer-52.avif",
+      "mimeType": "image/avif",
+      "filesize": 3633,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-52-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1809,
+          "filename": "ae-logo-customer-52-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:49.823Z",
+    "createdAt": "2026-12-08T12:23:43.302Z"
+  },
+  {
+    "id": 29,
+    "_order": "as",
+    "name": "Tierhilfe Ostalb e.V.",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://tierhilfe-ostalb.de/",
+    "logo": {
+      "id": 29,
+      "alt": "Logo Tierhilfe Ostalb e.V.",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:43.763Z",
+      "createdAt": "2026-12-08T12:23:43.504Z",
+      "url": "/api/media/file/ae-logo-customer-12.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-12-300x164.avif/",
+      "filename": "ae-logo-customer-12.avif",
+      "mimeType": "image/avif",
+      "filesize": 6025,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-12-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2608,
+          "filename": "ae-logo-customer-12-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:50.005Z",
+    "createdAt": "2026-12-08T12:23:43.876Z"
+  },
+  {
+    "id": 30,
+    "_order": "at",
+    "name": "Gewerbliche Schule Backnang",
+    "location": "Backnang",
+    "website": "https://gs-bk.de/",
+    "logo": {
+      "id": 30,
+      "alt": "Logo Gewerbliche Schule Backnang",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:44.325Z",
+      "createdAt": "2026-12-08T12:23:44.065Z",
+      "url": "/api/media/file/ae-logo-customer-03.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-03-300x164.avif/",
+      "filename": "ae-logo-customer-03.avif",
+      "mimeType": "image/avif",
+      "filesize": 4915,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-03-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2382,
+          "filename": "ae-logo-customer-03-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:50.184Z",
+    "createdAt": "2026-12-08T12:23:44.444Z"
+  },
+  {
+    "id": 31,
+    "_order": "au",
+    "name": "Gemeinde Fichtenau",
+    "location": "Fichtenau",
+    "website": "https://www.fichtenau.de/startseite",
+    "logo": {
+      "id": 31,
+      "alt": "Logo Gemeinde Fichtenau",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:44.876Z",
+      "createdAt": "2026-12-08T12:23:44.639Z",
+      "url": "/api/media/file/ae-logo-customer-16.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-16-300x164.avif/",
+      "filename": "ae-logo-customer-16.avif",
+      "mimeType": "image/avif",
+      "filesize": 3403,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-16-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1637,
+          "filename": "ae-logo-customer-16-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:50.364Z",
+    "createdAt": "2026-12-08T12:23:44.986Z"
+  },
+  {
+    "id": 32,
+    "_order": "av",
+    "name": "Stadt Schwäbisch Gmünd",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://www.schwaebisch-gmuend.de/startseite.html",
+    "logo": {
+      "id": 32,
+      "alt": "Logo Stadt Schwäbisch Gmünd",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:45.421Z",
+      "createdAt": "2026-12-08T12:23:45.176Z",
+      "url": "/api/media/file/ae-logo-customer-22.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-22-300x164.avif/",
+      "filename": "ae-logo-customer-22.avif",
+      "mimeType": "image/avif",
+      "filesize": 5466,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-22-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2350,
+          "filename": "ae-logo-customer-22-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:50.551Z",
+    "createdAt": "2026-12-08T12:23:45.533Z"
+  },
+  {
+    "id": 33,
+    "_order": "aw",
+    "name": "Internationales Kinderkinofestival",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://kikife.de/",
+    "logo": {
+      "id": 33,
+      "alt": "Logo Internationales Kinderkinofestival",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:46.119Z",
+      "createdAt": "2026-12-08T12:23:45.729Z",
+      "url": "/api/media/file/ae-logo-customer-21.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-21-300x164.avif/",
+      "filename": "ae-logo-customer-21.avif",
+      "mimeType": "image/avif",
+      "filesize": 2166,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-21-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1311,
+          "filename": "ae-logo-customer-21-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:50.733Z",
+    "createdAt": "2026-12-08T12:23:46.230Z"
+  },
+  {
+    "id": 34,
+    "_order": "ax",
+    "name": "Bundesministerium für Bildung und Forschung (BMBF)",
+    "location": "Bonn",
+    "website": "https://www.bmftr.bund.de/DE/Home/home_node.html",
+    "logo": {
+      "id": 34,
+      "alt": "Logo Bundesministerium für Bildung und Forschung (BMBF)",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:46.651Z",
+      "createdAt": "2026-12-08T12:23:46.429Z",
+      "url": "/api/media/file/ae-logo-customer-20.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-20-300x164.avif/",
+      "filename": "ae-logo-customer-20.avif",
+      "mimeType": "image/avif",
+      "filesize": 5267,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-20-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2176,
+          "filename": "ae-logo-customer-20-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:50.913Z",
+    "createdAt": "2026-12-08T12:23:46.763Z"
+  },
+  {
+    "id": 35,
+    "_order": "ay",
+    "name": "Bundeszentrale für Kinder- und Jugendmedienschutz (BzKJ)",
+    "location": "Bonn",
+    "website": "https://www.bzkj.de/",
+    "logo": {
+      "id": 35,
+      "alt": "Logo Bundeszentrale für Kinder- und Jugendmedienschutz (BzKJ)",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:47.239Z",
+      "createdAt": "2026-12-08T12:23:46.953Z",
+      "url": "/api/media/file/ae-logo-customer-19.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-19-300x164.avif/",
+      "filename": "ae-logo-customer-19.avif",
+      "mimeType": "image/avif",
+      "filesize": 5705,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-19-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2479,
+          "filename": "ae-logo-customer-19-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:51.088Z",
+    "createdAt": "2026-12-08T12:23:47.353Z"
+  },
+  {
+    "id": 36,
+    "_order": "az",
+    "name": "JFF – Institut für Medienpädagogik in Forschung und Praxis",
+    "location": "München",
+    "website": "https://www.jff.de/",
+    "logo": {
+      "id": 36,
+      "alt": "Logo JFF – Institut für Medienpädagogik in Forschung und Praxis",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:47.770Z",
+      "createdAt": "2026-12-08T12:23:47.539Z",
+      "url": "/api/media/file/ae-logo-customer-18.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-18-300x164.avif/",
+      "filename": "ae-logo-customer-18.avif",
+      "mimeType": "image/avif",
+      "filesize": 1835,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-18-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1140,
+          "filename": "ae-logo-customer-18-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:51.269Z",
+    "createdAt": "2026-12-08T12:23:47.884Z"
+  },
+  {
+    "id": 37,
+    "_order": "b00",
+    "name": "HDG mbH",
+    "location": "Stuttgart",
+    "website": "https://www.hdg-stuttgart.com",
+    "logo": {
+      "id": 37,
+      "alt": "Logo HDG mbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:48.308Z",
+      "createdAt": "2026-12-08T12:23:48.078Z",
+      "url": "/api/media/file/ae-logo-customer-17.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-17-300x164.avif/",
+      "filename": "ae-logo-customer-17.avif",
+      "mimeType": "image/avif",
+      "filesize": 5646,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-17-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2535,
+          "filename": "ae-logo-customer-17-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:51.454Z",
+    "createdAt": "2026-12-08T12:23:48.424Z"
+  },
+  {
+    "id": 38,
+    "_order": "b01",
+    "name": "GHV Gewerbe- und Handelsverein Lorch",
+    "location": "Lorch",
+    "website": "https://ghv-lorch.de",
+    "logo": {
+      "id": 38,
+      "alt": "Logo GHV Gewerbe- und Handelsverein Lorch",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:48.855Z",
+      "createdAt": "2026-12-08T12:23:48.608Z",
+      "url": "/api/media/file/ae-logo-customer-15.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-15-300x164.avif/",
+      "filename": "ae-logo-customer-15.avif",
+      "mimeType": "image/avif",
+      "filesize": 2515,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-15-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1588,
+          "filename": "ae-logo-customer-15-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:51.635Z",
+    "createdAt": "2026-12-08T12:23:48.965Z"
+  },
+  {
+    "id": 39,
+    "_order": "b02",
+    "name": "WWG Autowelt GmbH & Co. KG",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://www.wwg-autowelt.de",
+    "logo": {
+      "id": 39,
+      "alt": "Logo WWG Autowelt GmbH & Co. KG",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:49.479Z",
+      "createdAt": "2026-12-08T12:23:49.161Z",
+      "url": "/api/media/file/ae-logo-customer-14.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-14-300x164.avif/",
+      "filename": "ae-logo-customer-14.avif",
+      "mimeType": "image/avif",
+      "filesize": 3721,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-14-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1888,
+          "filename": "ae-logo-customer-14-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:51.816Z",
+    "createdAt": "2026-12-08T12:23:49.590Z"
+  },
+  {
+    "id": 40,
+    "_order": "b03",
+    "name": "Weinhaus Rieg",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://weinhaus-rieg.de",
+    "logo": {
+      "id": 40,
+      "alt": "Logo Weinhaus Rieg",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:50.041Z",
+      "createdAt": "2026-12-08T12:23:49.775Z",
+      "url": "/api/media/file/ae-logo-customer-13.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-13-300x164.avif/",
+      "filename": "ae-logo-customer-13.avif",
+      "mimeType": "image/avif",
+      "filesize": 4061,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-13-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1975,
+          "filename": "ae-logo-customer-13-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:51.993Z",
+    "createdAt": "2026-12-08T12:23:50.151Z"
+  },
+  {
+    "id": 41,
+    "_order": "b04",
+    "name": "Stickel Bihlmaier Steuerberatungsgesellschaft PartG mbB",
+    "location": "Lorch",
+    "website": "https://www.stickel-bihlmaier.de",
+    "logo": {
+      "id": 41,
+      "alt": "Logo Stickel Bihlmaier Steuerberatungsgesellschaft PartG mbB",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:50.562Z",
+      "createdAt": "2026-12-08T12:23:50.339Z",
+      "url": "/api/media/file/ae-logo-customer-11.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-11-300x164.avif/",
+      "filename": "ae-logo-customer-11.avif",
+      "mimeType": "image/avif",
+      "filesize": 6248,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-11-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2532,
+          "filename": "ae-logo-customer-11-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:52.171Z",
+    "createdAt": "2026-12-08T12:23:50.675Z"
+  },
+  {
+    "id": 42,
+    "_order": "b05",
+    "name": "Ingenieurgesellschaft TGA Palmert & Grässle mbH",
+    "location": "Baltmannsweiler",
+    "website": "https://ig-pg.de",
+    "logo": {
+      "id": 42,
+      "alt": "Logo Ingenieurgesellschaft TGA Palmert & Grässle mbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:51.087Z",
+      "createdAt": "2026-12-08T12:23:50.870Z",
+      "url": "/api/media/file/ae-logo-customer-10.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-10-300x164.avif/",
+      "filename": "ae-logo-customer-10.avif",
+      "mimeType": "image/avif",
+      "filesize": 5571,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-10-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2661,
+          "filename": "ae-logo-customer-10-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:52.353Z",
+    "createdAt": "2026-12-08T12:23:51.197Z"
+  },
+  {
+    "id": 43,
+    "_order": "b06",
+    "name": "PWT – Prüf- und Werkstofftechnik GmbH",
+    "location": "Heidenheim",
+    "website": "https://pwt-gmbh.de",
+    "logo": {
+      "id": 43,
+      "alt": "Logo PWT – Prüf- und Werkstofftechnik GmbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:51.718Z",
+      "createdAt": "2026-12-08T12:23:51.390Z",
+      "url": "/api/media/file/ae-logo-customer-47.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-47-300x164.avif/",
+      "filename": "ae-logo-customer-47.avif",
+      "mimeType": "image/avif",
+      "filesize": 1635,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-47-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1181,
+          "filename": "ae-logo-customer-47-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:52.531Z",
+    "createdAt": "2026-12-08T12:23:51.828Z"
+  },
+  {
+    "id": 44,
+    "_order": "b07",
+    "name": "Landkreis Ostalbkreis",
+    "location": "Aalen",
+    "website": "https://www.ostalbkreis.de",
+    "logo": {
+      "id": 44,
+      "alt": "Logo Landkreis Ostalbkreis",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:52.240Z",
+      "createdAt": "2026-12-08T12:23:52.017Z",
+      "url": "/api/media/file/ae-logo-customer-09.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-09-300x164.avif/",
+      "filename": "ae-logo-customer-09.avif",
+      "mimeType": "image/avif",
+      "filesize": 4486,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-09-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1982,
+          "filename": "ae-logo-customer-09-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:52.717Z",
+    "createdAt": "2026-12-08T12:23:52.349Z"
+  },
+  {
+    "id": 45,
+    "_order": "b08",
+    "name": "Ortlieb Präzisionssysteme",
+    "location": "Zell unter Aichelberg",
+    "website": "https://www.ortlieb.net",
+    "logo": {
+      "id": 45,
+      "alt": "Logo Ortlieb Präzisionssysteme",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:52.790Z",
+      "createdAt": "2026-12-08T12:23:52.543Z",
+      "url": "/api/media/file/ae-logo-customer-51.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-51-300x164.avif/",
+      "filename": "ae-logo-customer-51.avif",
+      "mimeType": "image/avif",
+      "filesize": 2435,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-51-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1433,
+          "filename": "ae-logo-customer-51-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:52.895Z",
+    "createdAt": "2026-12-08T12:23:52.901Z"
+  },
+  {
+    "id": 46,
+    "_order": "b09",
+    "name": "Gmünder Kunstverein e.V.",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://www.gmuender-kunstverein.de",
+    "logo": {
+      "id": 46,
+      "alt": "Logo Gmünder Kunstverein e.V.",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:53.312Z",
+      "createdAt": "2026-12-08T12:23:53.086Z",
+      "url": "/api/media/file/ae-logo-customer-05.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-05-300x164.avif/",
+      "filename": "ae-logo-customer-05.avif",
+      "mimeType": "image/avif",
+      "filesize": 4251,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-05-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1898,
+          "filename": "ae-logo-customer-05-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:53.075Z",
+    "createdAt": "2026-12-08T12:23:53.423Z"
+  },
+  {
+    "id": 47,
+    "_order": "b0a",
+    "name": "Praxisklinik Keweloh",
+    "location": "Schwäbisch Gmünd",
+    "website": "https://praxisklinik-keweloh.de",
+    "logo": {
+      "id": 47,
+      "alt": "Logo Praxisklinik Keweloh",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:53.889Z",
+      "createdAt": "2026-12-08T12:23:53.610Z",
+      "url": "/api/media/file/ae-logo-customer-08.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-08-300x164.avif/",
+      "filename": "ae-logo-customer-08.avif",
+      "mimeType": "image/avif",
+      "filesize": 4010,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-08-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2029,
+          "filename": "ae-logo-customer-08-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:53.257Z",
+    "createdAt": "2026-12-08T12:23:54.001Z"
+  },
+  {
+    "id": 48,
+    "_order": "b0b",
+    "name": "YouLead – Sustainable Leadership Academy",
+    "location": "Bad Oeynhausen",
+    "website": "https://youlead.academy",
+    "logo": {
+      "id": 48,
+      "alt": "Logo YouLead – Sustainable Leadership Academy",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:54.424Z",
+      "createdAt": "2026-12-08T12:23:54.203Z",
+      "url": "/api/media/file/ae-logo-customer-06.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-06-300x164.avif/",
+      "filename": "ae-logo-customer-06.avif",
+      "mimeType": "image/avif",
+      "filesize": 5096,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-06-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2376,
+          "filename": "ae-logo-customer-06-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:53.436Z",
+    "createdAt": "2026-12-08T12:23:54.537Z"
+  },
+  {
+    "id": 49,
+    "_order": "b0c",
+    "name": "HyLab – Hydrogen Learning Center",
+    "location": "Backnang",
+    "website": "https://hylab.gsbk.de",
+    "logo": {
+      "id": 49,
+      "alt": "Logo HyLab – Hydrogen Learning Center",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:54.985Z",
+      "createdAt": "2026-12-08T12:23:54.739Z",
+      "url": "/api/media/file/ae-logo-customer-04.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-04-300x164.avif/",
+      "filename": "ae-logo-customer-04.avif",
+      "mimeType": "image/avif",
+      "filesize": 4934,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-04-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 2361,
+          "filename": "ae-logo-customer-04-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:53.613Z",
+    "createdAt": "2026-12-08T12:23:55.097Z"
+  },
+  {
+    "id": 50,
+    "_order": "b0d",
+    "name": "DEE GmbH",
+    "location": "Böhmenkirch",
+    "website": "https://www.dee.de/home/",
+    "logo": {
+      "id": 50,
+      "alt": "Logo DEE GmbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:55.507Z",
+      "createdAt": "2026-12-08T12:23:55.283Z",
+      "url": "/api/media/file/ae-logo-customer-02.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-02-300x164.avif/",
+      "filename": "ae-logo-customer-02.avif",
+      "mimeType": "image/avif",
+      "filesize": 2712,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-02-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1394,
+          "filename": "ae-logo-customer-02-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:53.796Z",
+    "createdAt": "2026-12-08T12:23:55.620Z"
+  },
+  {
+    "id": 51,
+    "_order": "b0e",
+    "name": "Spider GmbH",
+    "location": "Schorndorf",
+    "website": "https://spider-gmbh.de",
+    "logo": {
+      "id": 51,
+      "alt": "Logo Spider GmbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:56.055Z",
+      "createdAt": "2026-12-08T12:23:55.812Z",
+      "url": "/api/media/file/ae-logo-customer-01.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-01-300x164.avif/",
+      "filename": "ae-logo-customer-01.avif",
+      "mimeType": "image/avif",
+      "filesize": 3007,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-01-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1871,
+          "filename": "ae-logo-customer-01-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:53.982Z",
+    "createdAt": "2026-12-08T12:23:56.169Z"
+  },
+  {
+    "id": 52,
+    "_order": "b0f",
+    "name": "cloud4you AG",
+    "location": "Ellwangen",
+    "website": "https://cloudforyou.biz",
+    "logo": {
+      "id": 52,
+      "alt": "Logo cloud4you AG",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:56.594Z",
+      "createdAt": "2026-12-08T12:23:56.356Z",
+      "url": "/api/media/file/ae-logo-customer-50.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-50-300x164.avif/",
+      "filename": "ae-logo-customer-50.avif",
+      "mimeType": "image/avif",
+      "filesize": 1422,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-50-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1218,
+          "filename": "ae-logo-customer-50-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:54.160Z",
+    "createdAt": "2026-12-08T12:23:56.706Z"
+  },
+  {
+    "id": 53,
+    "_order": "b0g",
+    "name": "Bundschu GmbH",
+    "location": "Heubach",
+    "website": null,
+    "logo": {
+      "id": 53,
+      "alt": "Logo Bundschu GmbH",
+      "caption": null,
+      "prefix": "",
+      "_objectKey": null,
+      "folder": null,
+      "updatedAt": "2026-12-08T12:23:57.137Z",
+      "createdAt": "2026-12-08T12:23:56.903Z",
+      "url": "/api/media/file/ae-logo-customer-49.avif/",
+      "thumbnailURL": "/api/media/file/ae-logo-customer-49-300x164.avif/",
+      "filename": "ae-logo-customer-49.avif",
+      "mimeType": "image/avif",
+      "filesize": 2315,
+      "width": 538,
+      "height": 294,
+      "focalX": 50,
+      "focalY": 50,
+      "sizes": {
+        "thumbnail": {
+          "url": "/api/media/file/ae-logo-customer-49-300x164.avif/",
+          "width": 300,
+          "height": 164,
+          "mimeType": "image/avif",
+          "filesize": 1520,
+          "filename": "ae-logo-customer-49-300x164.avif"
+        },
+        "small": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "medium": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "large": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "xlarge": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        },
+        "og": {
+          "url": null,
+          "width": null,
+          "height": null,
+          "mimeType": null,
+          "filesize": null,
+          "filename": null
+        }
+      }
+    },
+    "featured": false,
+    "updatedAt": "2026-12-08T12:28:54.346Z",
+    "createdAt": "2026-12-08T12:23:57.250Z"
+  }
+]

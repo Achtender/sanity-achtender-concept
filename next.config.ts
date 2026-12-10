@@ -1,7 +1,7 @@
-import type { NextConfig } from 'next'
+﻿import type { NextConfig } from 'next'
 import { groq } from 'next-sanity'
 import { sanity } from 'next-sanity/live/cache-life'
-import { BASE_URL, ROUTES } from './src/lib/env'
+import { BASE_URL } from './src/lib/env'
 import { client } from './src/sanity/lib/client'
 
 // Only the production domain may be indexed (not *.vercel.app or preview deployments)
@@ -57,7 +57,7 @@ const nextConfig: NextConfig = {
 				'destination': select(
 					destination.type == 'internal' =>
 						select(
-							destination.internal->._type == 'blog.post' => $blogDir,
+							destination.internal->._type == 'blog.post' => '/aktuelles/' + coalesce(destination.internal->.categories[0]->slug.current, 'blog') + '/',
 							''
 						) + select(
 							destination.internal->.metadata.slug.current == 'index' => '/',
@@ -67,7 +67,6 @@ const nextConfig: NextConfig = {
 				),
 				'permanent': true
 			}`,
-			{ blogDir: `/${ROUTES.blog}/` },
 		)
 
 		return [

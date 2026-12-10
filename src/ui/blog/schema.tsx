@@ -1,5 +1,5 @@
-import { ROUTES } from '@/lib/env'
 import { urlFor } from '@/sanity/lib/image'
+import { resolveBlogPostPath } from '@/lib/blog'
 import type { BLOG_POST_QUERY_RESULT } from '@/sanity/types'
 
 export default function BlogPostSchema({
@@ -9,7 +9,9 @@ export default function BlogPostSchema({
 }) {
 	if (!post?.metadata) return null
 
-	const { slug, image } = post.metadata
+	const { image } = post.metadata
+	const path = (post as any).slug ?? resolveBlogPostPath(post as any)
+	const url = `${process.env.NEXT_PUBLIC_BASE_URL}${path}`
 
 	const schema = {
 		'@context': 'https://schema.org',
@@ -17,13 +19,11 @@ export default function BlogPostSchema({
 		headline: post.title || post.metadata.title || '',
 		description: post.metadata.description || '',
 		datePublished: post.publishDate || undefined,
-		url: `${process.env.NEXT_PUBLIC_BASE_URL}/${ROUTES.blog}/${slug?.current}`,
+		url,
 		image: image
 			? urlFor(image).width(1200).url()
-			: `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?slug=${ROUTES.blog}/${slug?.current}`,
-		keywords:
-			post.categories?.map((category) => category.title).join(', ') ||
-			undefined,
+			: `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?slug=${path.replace(/^\//, '')}`,
+		keywords: post.category?.title || undefined,
 		articleBody: post.contentPlainText ?? undefined,
 		...(post.author && {
 			author: {

@@ -1,7 +1,8 @@
 import { groq } from 'next-sanity'
 import { cacheLife } from 'next/cache'
 import { ImageResponse } from 'next/og'
-import { BASE_URL, ROUTES } from '@/lib/env'
+import { AKTUELLES_BASE } from '@/lib/blog'
+import { BASE_URL } from '@/lib/env'
 import { cn } from '@/lib/utils'
 import {
 	getDynamicFetchOptions,
@@ -12,7 +13,7 @@ import { getSite } from '@/sanity/lib/queries'
 import type { OG_QUERY_RESULT } from '@/sanity/types'
 
 const { hostname } = URL.canParse(BASE_URL ?? '') ? new URL(BASE_URL!) : { hostname: '' }
-const blogDir = `${ROUTES.blog}/`
+const blogDir = `${AKTUELLES_BASE}/`
 
 const OG_QUERY = groq`*[_type == $type && metadata.slug.current == $slug][0]{
 	'title': coalesce(metadata.title, title),
@@ -32,7 +33,10 @@ export async function GET(request: Request) {
 	const [page, site] = await Promise.all([
 		getPage({
 			type,
-			slug: type === 'blog.post' ? slug.replace(blogDir, '') : slug,
+			slug:
+				type === 'blog.post'
+					? slug.split('/').filter(Boolean).slice(-1)[0]
+					: slug,
 			perspective,
 		}),
 		getSite({ perspective, stega: false }),

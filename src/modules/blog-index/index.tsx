@@ -1,7 +1,6 @@
 import type { Get } from '@sanity/codegen'
 import { groq, PortableText } from 'next-sanity'
 import { Suspense, ViewTransition } from 'react'
-import { ROUTES } from '@/lib/env'
 import { cn } from '@/lib/utils'
 import { Module, type ModuleProps } from '@/modules'
 import { sanityFetch, type DynamicFetchOptions } from '@/sanity/lib/live'
@@ -30,13 +29,12 @@ export default async function ({
 	stega,
 	...props
 }: BlogIndexModule & ModuleProps & DynamicFetchOptions) {
-	const blogDir = `/${ROUTES.blog}/`
 	const featuredIds = featured?.map((ref) => ref._ref).filter(Boolean) ?? []
 
 	const [posts, featuredPosts] = await Promise.all([
-		getPosts({ blogDir, featuredIds, perspective, stega }),
+		getPosts({ featuredIds, perspective, stega }),
 		featuredIds.length
-			? getFeaturedPosts({ blogDir, featuredIds, perspective, stega })
+			? getFeaturedPosts({ featuredIds, perspective, stega })
 			: Promise.resolve([] as BLOG_FEATURED_QUERY_RESULT),
 	])
 
@@ -84,18 +82,16 @@ export default async function ({
 }
 
 async function getPosts({
-	blogDir,
 	featuredIds,
 	perspective,
 	stega,
 }: {
-	blogDir: string
 	featuredIds: string[]
 } & DynamicFetchOptions) {
 	'use cache'
 	const { data } = await sanityFetch({
 		query: BLOG_INDEX_QUERY,
-		params: { blogDir, featuredIds },
+		params: { featuredIds },
 		perspective,
 		stega,
 	})
@@ -103,18 +99,16 @@ async function getPosts({
 }
 
 async function getFeaturedPosts({
-	blogDir,
 	featuredIds,
 	perspective,
 	stega,
 }: {
-	blogDir: string
 	featuredIds: string[]
 } & DynamicFetchOptions) {
 	'use cache'
 	const { data } = await sanityFetch({
 		query: BLOG_FEATURED_QUERY,
-		params: { blogDir, featuredIds },
+		params: { featuredIds },
 		perspective,
 		stega,
 	})

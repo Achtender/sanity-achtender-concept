@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { ROUTES } from '@/lib/env'
 import { cn } from '@/lib/utils'
 import type { BlogCategory, BlogPost, Person } from '@/sanity/types'
 import Eyebrow from '@/ui/eyebrow'
@@ -36,7 +35,7 @@ export default function ({
 					/>
 				) : (
 					<Image
-						src={`/api/og?slug=${ROUTES.blog}/${post.metadata?.slug?.current}&invert=1`}
+						src={`/api/og?slug=${String((post as any)?.slug ?? `aktuelles/blog/${post.metadata?.slug?.current ?? ''}`).replace(/^\//, '')}&invert=1`}
 						className="aspect-video w-full object-cover"
 						alt={post.title ?? ''}
 						width={400}
@@ -64,7 +63,9 @@ export default function ({
 				<div className="flex flex-wrap items-center justify-between gap-x-4">
 					<Date date={post.publishDate} />
 					<Categories
-						categories={post.categories as unknown as BlogCategory[]}
+						categories={
+							post.category ? [post.category as unknown as BlogCategory] : []
+						}
 					/>
 				</div>
 

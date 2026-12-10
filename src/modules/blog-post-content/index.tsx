@@ -1,4 +1,5 @@
 import { PortableText } from 'next-sanity'
+import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { Module } from '@/modules'
 import AccordionList from '@/modules/accordion-list'
@@ -9,20 +10,10 @@ import CodeGroup from '@/modules/prose/code/group'
 import Image from '@/modules/prose/image'
 import Table from '@/modules/prose/table'
 import SchemaMarkup from '@/modules/schema-markup'
-import type {
-	BLOG_POST_QUERY_RESULT,
-	BlogCategory,
-	BlogPostContent,
-	Cta,
-	Person,
-} from '@/sanity/types'
-import Byline from '@/ui/blog/byline'
-import Categories from '@/ui/blog/categories'
-import Date from '@/ui/blog/date'
-import Schema from '@/ui/blog/schema'
+import type { BLOG_POST_QUERY_RESULT, BlogPostContent, Cta } from '@/sanity/types'
 import CTAList from '@/ui/cta-list'
-import Img from '@/ui/img'
 import Sidebar from '@/ui/sidebar'
+import Schema from '@/ui/blog/schema'
 import css from './blog-post-content.module.css'
 
 export default function ({
@@ -32,35 +23,40 @@ export default function ({
 }: { post: BLOG_POST_QUERY_RESULT } & BlogPostContent) {
 	if (!post) return null
 
+	const category = post.category
+	const categoryHref = category?.slug?.current
+		? `/aktuelles/${category.slug.current}`
+		: '/aktuelles'
+
 	return (
 		<>
 			<Module as="article" {...props}>
-				<header className="section relative text-center">
-					<Img
-						image={post.metadata?.image}
-						imageOptions={{ blur: 30 }}
-						width={1000}
-						className="absolute inset-0 size-full object-cover opacity-10 delay-1000 duration-2000 starting:opacity-0"
-						alt={post.metadata?.title ?? ''}
-						draggable={false}
-						loading="eager"
-					/>
+				<header className="section pt-8 pb-10 md:pt-12 md:pb-14">
+					<nav aria-label="Breadcrumb" className="mb-8 text-xs uppercase">
+						<ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+							<li>
+								<Link href="/" className="hover:underline">
+									Home
+								</Link>
+							</li>
+							<li aria-hidden>/</li>
+							<li>
+								<Link href="/aktuelles" className="hover:underline">
+									Aktuelles
+								</Link>
+							</li>
+							<li aria-hidden>/</li>
+							<li>
+								<Link href={categoryHref} className="hover:underline">
+									{category?.title}
+								</Link>
+							</li>
+						</ol>
+					</nav>
 
-					<div className="relative mx-auto max-w-5xl space-y-4">
-						<h1 className="h1 text-balance">
-							{post.title || post.metadata?.title}
-						</h1>
-
-						<div className="gap-x-lh gap-y-ch flex flex-wrap items-center justify-center">
-							<Byline author={post.author as unknown as Person} />
-							<Categories
-								categories={post.categories as BlogCategory[]}
-								linked
-							/>
-							<Date date={post.publishDate} />
-							<span>{Math.ceil(post.readTime)} min read</span>
-						</div>
-					</div>
+					<h1 className="max-w-4xl text-balance text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight font-bold">
+						{post.title || post.metadata?.title}
+					</h1>
 				</header>
 
 				<section className="post-content section gap-lh flex max-md:flex-col md:items-start">

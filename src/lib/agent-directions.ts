@@ -7,9 +7,7 @@ export async function getAgentDirections() {
 	const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL ?? '').replace(/\/$/, '')
 
 	const { site, home, pages, posts } =
-		await client.fetch<AGENT_DIRECTIONS_QUERY_RESULT>(AGENT_DIRECTIONS_QUERY, {
-			blogDir: ROUTES.blog,
-		})
+		await client.fetch<AGENT_DIRECTIONS_QUERY_RESULT>(AGENT_DIRECTIONS_QUERY)
 
 	const title = site?.title || (baseUrl && new URL(baseUrl).hostname) || 'Site'
 
@@ -19,9 +17,7 @@ export async function getAgentDirections() {
 		'',
 		'Markdown versions of the pages below are available by appending `.md` to their URL, or via content negotiation with an `Accept: text/markdown` header.',
 		...(pages.length ? ['', '## Pages', '', ...formatLinkList(pages)] : []),
-		...(posts.length
-			? ['', '## Blog Posts', '', ...formatLinkList(posts)]
-			: []),
+		...(posts.length ? ['', '## Blog Posts', '', ...formatLinkList(posts)] : []),
 		'',
 	]
 
@@ -55,7 +51,7 @@ export const AGENT_POSTS_QUERY = groq`
 		&& length(markdown.code) > 0
 	] | order(publishDate desc) {
 		'title': coalesce(title, metadata.title),
-		'slug': $blogDir + '/' + metadata.slug.current,
+		'slug': 'aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,
 		'description': metadata.description,
 	}
 `

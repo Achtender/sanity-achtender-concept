@@ -17,6 +17,20 @@ export default defineModule({
 			group: 'content',
 		}),
 		defineField({
+			name: 'tone',
+			type: 'string',
+			options: {
+				layout: 'radio',
+				list: [
+					{ title: 'White', value: 'none' },
+					{ title: 'Cream', value: 'cream' },
+					{ title: 'Mint', value: 'mint' },
+					{ title: 'Dark', value: 'dark' },
+				],
+			},
+			initialValue: 'none',
+		}),
+		defineField({
 			name: 'intro',
 			type: 'array',
 			of: [

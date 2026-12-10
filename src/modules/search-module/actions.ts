@@ -1,7 +1,7 @@
 'use server'
 
 import { groq } from 'next-sanity'
-import { ROUTES } from '@/lib/env'
+import { AKTUELLES_BASE, getBlogCategorySlug } from '@/lib/blog'
 import {
 	getDynamicFetchOptions,
 	sanityFetch,
@@ -41,13 +41,16 @@ async function cachedSearch({
 		params: {
 			queryMatch: query,
 			scope: scope === 'all' ? Object.values(SCOPE_MAP) : [scopeValue],
-			blogDir: `/${ROUTES.blog}/`,
 		},
 		perspective,
 		stega,
 	})
 
-	return data as SEARCH_QUERY_RESULT
+	return (data as any[]).map((item) => {
+		if (item?._type !== 'blog.post') return item
+		const category = getBlogCategorySlug((item as any).category)
+		return { ...item, slug: `/${AKTUELLES_BASE}/${category}/${item?.metadata?.slug?.current ?? ''}` }
+	}) as SEARCH_QUERY_RESULT
 }
 
 const SEARCH_QUERY = groq`*[
@@ -60,8 +63,10 @@ const SEARCH_QUERY = groq`*[
 	_id,
 	_type,
 	title,
+	metadata { slug },
+	category->{ slug },
 	'slug': select(
-		_type == 'blog.post' => $blogDir + metadata.slug.current,
+		_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,
 		metadata.slug.current == 'index' => '/',
 		'/' + metadata.slug.current
 	)

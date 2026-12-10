@@ -7,7 +7,6 @@ import type {
 } from 'sanity/presentation'
 import { groq } from 'next-sanity'
 import { map } from 'rxjs'
-import { ROUTES } from '@/lib/env'
 
 export function locationResolvers<
 	T extends Record<
@@ -33,7 +32,8 @@ export function referenceLocations(type: string): DocumentLocationResolver {
 				},
 				'posts': *[_type == 'blog.post' && references($id)] | order(metadata.title asc) {
 					'title': metadata.title,
-					'slug': metadata.slug.current
+					'slug': metadata.slug.current,
+					'category': category->slug.current
 				}
 			}`,
 			listen: `*[_id in [$id, $draftId] || references($id)]`,
@@ -49,7 +49,11 @@ export function referenceLocations(type: string): DocumentLocationResolver {
 					(
 						result: {
 							pages?: { title?: string; slug?: string }[]
-							posts?: { title?: string; slug?: string }[]
+							posts?: {
+								title?: string
+								slug?: string
+								category?: string
+							}[]
 						} | null,
 					) => {
 						const pages = result?.pages ?? []
@@ -61,7 +65,10 @@ export function referenceLocations(type: string): DocumentLocationResolver {
 							})),
 							...posts.map((p) => ({
 								title: p.title || 'Untitled',
-								href: p.slug ? `/${ROUTES.blog}/${p.slug}` : `/${ROUTES.blog}`,
+								href:
+									p.slug && p.category
+										? `/aktuelles/${p.category}/${p.slug}`
+										: '/aktuelles',
 							})),
 						]
 

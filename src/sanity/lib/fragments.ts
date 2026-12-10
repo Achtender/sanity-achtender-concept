@@ -13,7 +13,7 @@ export const LINK_QUERY = groq`
 			title,
 			'slug': select(
 				metadata.slug.current == 'index' => '/',
-				_type == 'blog.post' => '/${ROUTES.blog}/' + metadata.slug.current,
+				_type == 'blog.post' => '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,
 				'/' + metadata.slug.current
 			)
 		}

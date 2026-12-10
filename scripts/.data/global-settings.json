@@ -1,0 +1,77 @@
+{
+  "id": 1,
+  "companyName": "Achtender GmbH",
+  "street": "Taubentalstraße 4/1",
+  "postalCode": "73525",
+  "city": "Schwäbisch Gmünd",
+  "phone": "07171 876 22 99",
+  "email": "hallo@achtender.com",
+  "projectCta": {
+    "heading": "Bereit für den nächsten Schritt?",
+    "text": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Lassen Sie uns gemeinsam Ihr Unternehmen nach vorne bringen! Vereinbaren Sie ein unverbindliches und kostenfreies Erstgespräch – wir freuen uns auf Ihre Ideen und zeigen Ihnen, wie wir Ihre Marke gemeinsam stärken können.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "link": {
+      "type": "reference",
+      "newTab": false,
+      "reference": {
+        "relationTo": "pages",
+        "value": {
+          "id": 12,
+          "title": "Projektanfrage",
+          "slug": "projekt-starten",
+          "path": "/projekt-starten"
+        }
+      },
+      "url": null,
+      "file": null,
+      "label": "Erstgespräch vereinbaren"
+    }
+  },
+  "projectBadgeLink": {
+    "type": "reference",
+    "newTab": false,
+    "reference": {
+      "relationTo": "pages",
+      "value": {
+        "id": 12,
+        "title": "Projektanfrage",
+        "slug": "projekt-starten",
+        "path": "/projekt-starten"
+      }
+    },
+    "url": null,
+    "file": null
+  },
+  "updatedAt": "2026-12-08T12:31:10.274Z",
+  "createdAt": "2026-12-08T12:27:43.222Z",
+  "globalType": "settings"
+}

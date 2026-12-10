@@ -1,4 +1,4 @@
-import {
+﻿import {
 	defineDocuments,
 	defineLocations,
 	presentationTool,
@@ -29,8 +29,16 @@ export default presentationTool({
 				filter: groq`_type == 'page' && metadata.slug.current == $slug`,
 			},
 			{
-				route: `/${ROUTES.blog}/:slug`,
-				filter: groq`_type == 'blog.post' && metadata.slug.current == $slug`,
+				route: '/aktuelles/:category',
+				filter: groq`_type == 'blog.category' && slug.current == $category`,
+			},
+			{
+				route: '/aktuelles/:category/:slug',
+				filter: groq`_type == 'blog.post' && metadata.slug.current == $slug && category->slug.current == $category`,
+			},
+			{
+				route: `/${ROUTES.projects}/:slug`,
+				filter: groq`_type == 'project' && metadata.slug.current == $slug`,
 			},
 		]),
 		locations: locationResolvers({
@@ -56,14 +64,43 @@ export default presentationTool({
 				}),
 			}),
 			'blog.post': defineLocations({
-				select: { title: 'metadata.title', slug: 'metadata.slug.current' },
+				select: {
+					title: 'metadata.title',
+					slug: 'metadata.slug.current',
+					category: 'category->slug.current',
+				},
+				resolve: (doc) => ({
+					locations: [
+						{
+							title: doc?.title,
+							href:
+								doc?.slug && doc?.category
+									? `/aktuelles/${doc.category}/${doc.slug}`
+									: '/aktuelles',
+						},
+					],
+				}),
+			}),
+			'blog.category': defineLocations({
+				select: { title: 'title', slug: 'slug.current' },
+				resolve: (doc) => ({
+					locations: [
+						{
+							title: doc?.title,
+							href: doc?.slug ? `/aktuelles/${doc.slug}` : '/aktuelles',
+						},
+					],
+				}),
+			}),
+			project: defineLocations({
+				select: { title: 'title', slug: 'metadata.slug.current' },
 				resolve: (doc) => ({
 					locations: [
 						{
 							title: doc?.title,
 							href: doc?.slug
-								? `/${ROUTES.blog}/${doc.slug}`
-								: `/${ROUTES.blog}`,
+								? `/${ROUTES.projects}/${doc.slug}`
+								: `/${ROUTES.projects}`,
 						},
 					],
 				}),
@@ -72,6 +109,7 @@ export default presentationTool({
 			quote: referenceLocations('quote'),
 			logo: referenceLocations('logo'),
 			person: referenceLocations('person'),
+			customer: referenceLocations('customer'),
 		}),
 	},
 })

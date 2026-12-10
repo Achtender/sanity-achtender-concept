@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import type { LinkList } from '@/sanity/types'
+import type { LinkList_2 } from '@/sanity/types'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
 
 export default function ({
@@ -9,7 +9,7 @@ export default function ({
 	_type,
 	_key,
 	...props
-}: LinkList & React.ComponentProps<'li'> & Partial<{ _key: string }>) {
+}: LinkList_2 & React.ComponentProps<'li'> & Partial<{ _key: string }>) {
 	return (
 		<li className={cn('grid gap-1 text-left', className)} {...props}>
 			{link && (

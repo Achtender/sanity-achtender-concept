@@ -1,0 +1,450 @@
+[
+  {
+    "id": 1,
+    "title": "Architektur",
+    "generateSlug": false,
+    "slug": "architektur",
+    "updatedAt": "2026-12-08T12:28:35.675Z",
+    "createdAt": "2026-12-08T12:23:20.307Z"
+  },
+  {
+    "id": 2,
+    "title": "B2B",
+    "generateSlug": false,
+    "slug": "b2b",
+    "updatedAt": "2026-12-08T12:28:35.845Z",
+    "createdAt": "2026-12-08T12:23:20.418Z"
+  },
+  {
+    "id": 3,
+    "title": "Barrierefreie Gestaltung",
+    "generateSlug": false,
+    "slug": "barrierefreie-gestaltung",
+    "updatedAt": "2026-12-08T12:28:36.002Z",
+    "createdAt": "2026-12-08T12:23:20.531Z"
+  },
+  {
+    "id": 4,
+    "title": "Beratung",
+    "generateSlug": false,
+    "slug": "beratung",
+    "updatedAt": "2026-12-08T12:28:36.162Z",
+    "createdAt": "2026-12-08T12:23:20.641Z"
+  },
+  {
+    "id": 5,
+    "title": "Bildung",
+    "generateSlug": false,
+    "slug": "bildung",
+    "updatedAt": "2026-12-08T12:28:36.322Z",
+    "createdAt": "2026-12-08T12:23:20.746Z"
+  },
+  {
+    "id": 6,
+    "title": "Branding",
+    "generateSlug": false,
+    "slug": "branding",
+    "updatedAt": "2026-12-08T12:28:36.483Z",
+    "createdAt": "2026-12-08T12:23:20.857Z"
+  },
+  {
+    "id": 7,
+    "title": "Content",
+    "generateSlug": false,
+    "slug": "content",
+    "updatedAt": "2026-12-08T12:28:36.648Z",
+    "createdAt": "2026-12-08T12:23:20.968Z"
+  },
+  {
+    "id": 8,
+    "title": "Corporate Design",
+    "generateSlug": false,
+    "slug": "corporate-design",
+    "updatedAt": "2026-12-08T12:28:36.826Z",
+    "createdAt": "2026-12-08T12:23:21.080Z"
+  },
+  {
+    "id": 9,
+    "title": "Employer Branding",
+    "generateSlug": false,
+    "slug": "employer-branding",
+    "updatedAt": "2026-12-08T12:28:36.987Z",
+    "createdAt": "2026-12-08T12:23:21.191Z"
+  },
+  {
+    "id": 10,
+    "title": "Energie",
+    "generateSlug": false,
+    "slug": "energie",
+    "updatedAt": "2026-12-08T12:28:37.147Z",
+    "createdAt": "2026-12-08T12:23:21.309Z"
+  },
+  {
+    "id": 11,
+    "title": "Engagement",
+    "generateSlug": false,
+    "slug": "engagement",
+    "updatedAt": "2026-12-08T12:28:37.301Z",
+    "createdAt": "2026-12-08T12:23:21.416Z"
+  },
+  {
+    "id": 12,
+    "title": "Event",
+    "generateSlug": false,
+    "slug": "event",
+    "updatedAt": "2026-12-08T12:28:37.462Z",
+    "createdAt": "2026-12-08T12:23:21.528Z"
+  },
+  {
+    "id": 13,
+    "title": "Gemeinnützig",
+    "generateSlug": false,
+    "slug": "gemeinnuetzig",
+    "updatedAt": "2026-12-08T12:28:37.616Z",
+    "createdAt": "2026-12-08T12:23:21.639Z"
+  },
+  {
+    "id": 14,
+    "title": "Gesellschaft",
+    "generateSlug": false,
+    "slug": "gesellschaft",
+    "updatedAt": "2026-12-08T12:28:37.771Z",
+    "createdAt": "2026-12-08T12:23:21.750Z"
+  },
+  {
+    "id": 15,
+    "title": "Handwerk",
+    "generateSlug": false,
+    "slug": "handwerk",
+    "updatedAt": "2026-12-08T12:28:37.934Z",
+    "createdAt": "2026-12-08T12:23:21.862Z"
+  },
+  {
+    "id": 16,
+    "title": "Helfer",
+    "generateSlug": false,
+    "slug": "helfer",
+    "updatedAt": "2026-12-08T12:28:38.095Z",
+    "createdAt": "2026-12-08T12:23:21.969Z"
+  },
+  {
+    "id": 17,
+    "title": "Ikonografie",
+    "generateSlug": false,
+    "slug": "ikonografie",
+    "updatedAt": "2026-12-08T12:28:38.257Z",
+    "createdAt": "2026-12-08T12:23:22.080Z"
+  },
+  {
+    "id": 18,
+    "title": "Illustration",
+    "generateSlug": false,
+    "slug": "illustration",
+    "updatedAt": "2026-12-08T12:28:38.417Z",
+    "createdAt": "2026-12-08T12:23:22.193Z"
+  },
+  {
+    "id": 19,
+    "title": "Industrie",
+    "generateSlug": false,
+    "slug": "industrie",
+    "updatedAt": "2026-12-08T12:28:38.577Z",
+    "createdAt": "2026-12-08T12:23:22.301Z"
+  },
+  {
+    "id": 20,
+    "title": "Infografik",
+    "generateSlug": false,
+    "slug": "infografik",
+    "updatedAt": "2026-12-08T12:28:38.748Z",
+    "createdAt": "2026-12-08T12:23:22.411Z"
+  },
+  {
+    "id": 21,
+    "title": "Informationsdesign",
+    "generateSlug": false,
+    "slug": "informationsdesign",
+    "updatedAt": "2026-12-08T12:28:38.919Z",
+    "createdAt": "2026-12-08T12:23:22.520Z"
+  },
+  {
+    "id": 22,
+    "title": "IT mit Persönlichkeit",
+    "generateSlug": false,
+    "slug": "it-mit-persoenlichkeit",
+    "updatedAt": "2026-12-08T12:28:39.086Z",
+    "createdAt": "2026-12-08T12:23:22.631Z"
+  },
+  {
+    "id": 23,
+    "title": "Jugend",
+    "generateSlug": false,
+    "slug": "jugend",
+    "updatedAt": "2026-12-08T12:28:39.239Z",
+    "createdAt": "2026-12-08T12:23:22.739Z"
+  },
+  {
+    "id": 24,
+    "title": "Kampagne",
+    "generateSlug": false,
+    "slug": "kampagne",
+    "updatedAt": "2026-12-08T12:28:39.398Z",
+    "createdAt": "2026-12-08T12:23:22.850Z"
+  },
+  {
+    "id": 25,
+    "title": "Kommunikationsdesign",
+    "generateSlug": false,
+    "slug": "kommunikationsdesign",
+    "updatedAt": "2026-12-08T12:28:39.561Z",
+    "createdAt": "2026-12-08T12:23:22.963Z"
+  },
+  {
+    "id": 26,
+    "title": "Konzeption",
+    "generateSlug": false,
+    "slug": "konzeption",
+    "updatedAt": "2026-12-08T12:28:39.720Z",
+    "createdAt": "2026-12-08T12:23:23.078Z"
+  },
+  {
+    "id": 27,
+    "title": "Kulturprojekt",
+    "generateSlug": false,
+    "slug": "kulturprojekt",
+    "updatedAt": "2026-12-08T12:28:39.879Z",
+    "createdAt": "2026-12-08T12:23:23.192Z"
+  },
+  {
+    "id": 28,
+    "title": "Leitsystem",
+    "generateSlug": false,
+    "slug": "leitsystem",
+    "updatedAt": "2026-12-08T12:28:40.039Z",
+    "createdAt": "2026-12-08T12:23:23.299Z"
+  },
+  {
+    "id": 29,
+    "title": "Marke",
+    "generateSlug": false,
+    "slug": "marke",
+    "updatedAt": "2026-12-08T12:28:40.199Z",
+    "createdAt": "2026-12-08T12:23:23.410Z"
+  },
+  {
+    "id": 30,
+    "title": "Marke und Strategie",
+    "generateSlug": false,
+    "slug": "marke-und-strategie",
+    "updatedAt": "2026-12-08T12:28:40.354Z",
+    "createdAt": "2026-12-08T12:23:23.517Z"
+  },
+  {
+    "id": 31,
+    "title": "Medizin",
+    "generateSlug": false,
+    "slug": "medizin",
+    "updatedAt": "2026-12-08T12:28:40.511Z",
+    "createdAt": "2026-12-08T12:23:23.627Z"
+  },
+  {
+    "id": 32,
+    "title": "Mobilität",
+    "generateSlug": false,
+    "slug": "mobilitaet",
+    "updatedAt": "2026-12-08T12:28:40.665Z",
+    "createdAt": "2026-12-08T12:23:23.737Z"
+  },
+  {
+    "id": 33,
+    "title": "Nachhaltige Energie",
+    "generateSlug": false,
+    "slug": "nachhaltige-energie",
+    "updatedAt": "2026-12-08T12:28:40.823Z",
+    "createdAt": "2026-12-08T12:23:23.847Z"
+  },
+  {
+    "id": 34,
+    "title": "Nachhaltigkeit",
+    "generateSlug": false,
+    "slug": "nachhaltigkeit",
+    "updatedAt": "2026-12-08T12:28:40.995Z",
+    "createdAt": "2026-12-08T12:23:23.965Z"
+  },
+  {
+    "id": 35,
+    "title": "Natur",
+    "generateSlug": false,
+    "slug": "natur",
+    "updatedAt": "2026-12-08T12:28:41.156Z",
+    "createdAt": "2026-12-08T12:23:24.078Z"
+  },
+  {
+    "id": 36,
+    "title": "Non-Profit",
+    "generateSlug": false,
+    "slug": "non-profit",
+    "updatedAt": "2026-12-08T12:28:41.316Z",
+    "createdAt": "2026-12-08T12:23:24.189Z"
+  },
+  {
+    "id": 37,
+    "title": "Out of Home",
+    "generateSlug": false,
+    "slug": "out-of-home",
+    "updatedAt": "2026-12-08T12:28:41.474Z",
+    "createdAt": "2026-12-08T12:23:24.295Z"
+  },
+  {
+    "id": 38,
+    "title": "Print",
+    "generateSlug": false,
+    "slug": "print",
+    "updatedAt": "2026-12-08T12:28:41.633Z",
+    "createdAt": "2026-12-08T12:23:24.425Z"
+  },
+  {
+    "id": 39,
+    "title": "Radio",
+    "generateSlug": false,
+    "slug": "radio",
+    "updatedAt": "2026-12-08T12:28:41.787Z",
+    "createdAt": "2026-12-08T12:23:24.536Z"
+  },
+  {
+    "id": 40,
+    "title": "Rebrand",
+    "generateSlug": false,
+    "slug": "rebrand",
+    "updatedAt": "2026-12-08T12:28:41.948Z",
+    "createdAt": "2026-12-08T12:23:24.649Z"
+  },
+  {
+    "id": 41,
+    "title": "Redaktion",
+    "generateSlug": false,
+    "slug": "redaktion",
+    "updatedAt": "2026-12-08T12:28:42.121Z",
+    "createdAt": "2026-12-08T12:23:24.757Z"
+  },
+  {
+    "id": 42,
+    "title": "Redesign",
+    "generateSlug": false,
+    "slug": "redesign",
+    "updatedAt": "2026-12-08T12:28:42.278Z",
+    "createdAt": "2026-12-08T12:23:24.871Z"
+  },
+  {
+    "id": 43,
+    "title": "Regional",
+    "generateSlug": false,
+    "slug": "regional",
+    "updatedAt": "2026-12-08T12:28:42.435Z",
+    "createdAt": "2026-12-08T12:23:24.982Z"
+  },
+  {
+    "id": 44,
+    "title": "Regionale Initiative",
+    "generateSlug": false,
+    "slug": "regionale-initiative",
+    "updatedAt": "2026-12-08T12:28:42.597Z",
+    "createdAt": "2026-12-08T12:23:25.091Z"
+  },
+  {
+    "id": 45,
+    "title": "Regionale Marke",
+    "generateSlug": false,
+    "slug": "regionale-marke",
+    "updatedAt": "2026-12-08T12:28:42.768Z",
+    "createdAt": "2026-12-08T12:23:25.200Z"
+  },
+  {
+    "id": 46,
+    "title": "Regionalprojekt",
+    "generateSlug": false,
+    "slug": "regionalprojekt",
+    "updatedAt": "2026-12-08T12:28:42.926Z",
+    "createdAt": "2026-12-08T12:23:25.309Z"
+  },
+  {
+    "id": 47,
+    "title": "Regionalverkehr",
+    "generateSlug": false,
+    "slug": "regionalverkehr",
+    "updatedAt": "2026-12-08T12:28:43.083Z",
+    "createdAt": "2026-12-08T12:23:25.419Z"
+  },
+  {
+    "id": 48,
+    "title": "SEO",
+    "generateSlug": false,
+    "slug": "seo",
+    "updatedAt": "2026-12-08T12:28:43.239Z",
+    "createdAt": "2026-12-08T12:23:25.529Z"
+  },
+  {
+    "id": 49,
+    "title": "Social Media",
+    "generateSlug": false,
+    "slug": "social-media",
+    "updatedAt": "2026-12-08T12:28:43.397Z",
+    "createdAt": "2026-12-08T12:23:25.649Z"
+  },
+  {
+    "id": 50,
+    "title": "Sonne pur",
+    "generateSlug": false,
+    "slug": "sonne-pur",
+    "updatedAt": "2026-12-08T12:28:43.555Z",
+    "createdAt": "2026-12-08T12:23:25.761Z"
+  },
+  {
+    "id": 51,
+    "title": "Strategie",
+    "generateSlug": false,
+    "slug": "strategie",
+    "updatedAt": "2026-12-08T12:28:43.717Z",
+    "createdAt": "2026-12-08T12:23:25.869Z"
+  },
+  {
+    "id": 52,
+    "title": "Umweltbildung",
+    "generateSlug": false,
+    "slug": "umweltbildung",
+    "updatedAt": "2026-12-08T12:28:43.871Z",
+    "createdAt": "2026-12-08T12:23:25.976Z"
+  },
+  {
+    "id": 53,
+    "title": "Web UX/UI",
+    "generateSlug": false,
+    "slug": "web-ux-ui",
+    "updatedAt": "2026-12-08T12:28:44.033Z",
+    "createdAt": "2026-12-08T12:23:26.092Z"
+  },
+  {
+    "id": 54,
+    "title": "Werbung",
+    "generateSlug": false,
+    "slug": "werbung",
+    "updatedAt": "2026-12-08T12:28:44.191Z",
+    "createdAt": "2026-12-08T12:23:26.200Z"
+  },
+  {
+    "id": 55,
+    "title": "Wissenschaft",
+    "generateSlug": false,
+    "slug": "wissenschaft",
+    "updatedAt": "2026-12-08T12:28:44.346Z",
+    "createdAt": "2026-12-08T12:23:26.309Z"
+  },
+  {
+    "id": 56,
+    "title": "Wording",
+    "generateSlug": false,
+    "slug": "wording",
+    "updatedAt": "2026-12-08T12:28:44.512Z",
+    "createdAt": "2026-12-08T12:23:26.418Z"
+  }
+]

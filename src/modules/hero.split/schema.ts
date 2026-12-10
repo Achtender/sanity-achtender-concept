@@ -33,6 +33,33 @@ export default defineModule({
 			group: 'content',
 		}),
 		defineField({
+			name: 'variant',
+			type: 'string',
+			options: {
+				layout: 'radio',
+				list: [
+					{ title: 'Default', value: 'default' },
+					{ title: 'Home (gradient pattern)', value: 'home' },
+				],
+			},
+			initialValue: 'default',
+			group: 'options',
+		}),
+		defineField({
+			name: 'tone',
+			type: 'string',
+			options: {
+				layout: 'radio',
+				list: [
+					{ title: 'White', value: 'none' },
+					{ title: 'Cream', value: 'cream' },
+					{ title: 'Mint', value: 'mint' },
+				],
+			},
+			initialValue: 'none',
+			group: 'options',
+		}),
+		defineField({
 			name: 'image',
 			type: 'image',
 			options: {

@@ -10,15 +10,15 @@ export default function ({ form }: { form: Form }) {
 					name="name"
 					type="text"
 					autoComplete="name"
-					placeholder="John Doe"
+					placeholder="Vor- und Nachname"
 				/>
 			</label>
 
 			<label>
 				<span>
-					Email{' '}
+					E-Mail{' '}
 					<small aria-hidden="true" className="text-foreground/50 ml-[.5ch]">
-						Required
+						Pflichtfeld
 					</small>
 				</span>
 				<input
@@ -26,25 +26,25 @@ export default function ({ form }: { form: Form }) {
 					name="email"
 					type="email"
 					autoComplete="email"
-					placeholder="john@example.com"
+					placeholder="name@beispiel.de"
 					required
 					aria-required="true"
 				/>
 			</label>
 
 			<label>
-				<span>Message</span>
+				<span>Nachricht</span>
 				<textarea
 					className="input w-full"
 					name="message"
-					placeholder="Your message..."
-					rows={3}
+					placeholder="Ihre Nachricht …"
+					rows={5}
 				/>
 			</label>
 
 			<div>
 				<button className="action max-sm:w-full" type="submit">
-					Submit
+					Nachricht senden
 				</button>
 			</div>
 		</form>

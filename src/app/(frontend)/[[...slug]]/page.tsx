@@ -1,10 +1,8 @@
 import pkg from '@@/package.json'
 import type { Metadata } from 'next'
 import { groq } from 'next-sanity'
-import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
-import { Suspense, ViewTransition } from 'react'
-import { dev, ROUTES } from '@/lib/env'
+import { ROUTES } from '@/lib/env'
 import { resolveOgImage } from '@/lib/og'
 import ModulesResolver from '@/modules'
 import {
@@ -24,29 +22,21 @@ import type {
 	PAGE_METADATA_QUERY_RESULT,
 	PAGE_QUERY_RESULT,
 } from '@/sanity/types'
-import Loading from '@/ui/loading'
 
-type Props = PageProps<'/[[...slug]]'>
-
-export default async function Page({ params }: Props) {
-	const { isEnabled: isDraftMode } = await draftMode()
-	const showDrafts = isDraftMode || dev
-
-	if (showDrafts) {
-		return (
-			<ViewTransition update="auto" default="none">
-				<Suspense fallback={<Loading className="section" />}>
-					<DynamicPage params={params} />
-				</Suspense>
-			</ViewTransition>
-		)
-	}
-
-	const { slug } = await params
-	return <CachedPage slug={slug} perspective="published" stega={false} />
+type Props = {
+	params: Promise<{ slug?: string[] }>
 }
 
-async function DynamicPage({ params }: Pick<Props, 'params'>) {
+// TEMP-OLD-BEHAVIOUR-CHECK
+import { Suspense as __S } from 'react'
+export default async function Page({ params }: Props) {
+	return (
+		<__S fallback={null}>
+			<__Dyn params={params} />
+		</__S>
+	)
+}
+async function __Dyn({ params }: Props) {
 	const [{ slug }, { perspective, stega }] = await Promise.all([
 		params,
 		getDynamicFetchOptions(),
@@ -123,7 +113,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			// Self-referencing, resolved against `metadataBase` (no trailing slash or query)
 			canonical: page ? `/${slug?.join('/') ?? ''}` : undefined,
 			types: {
-				'application/rss+xml': `/${ROUTES.blog}/rss.xml`,
+				'application/rss+xml': '/aktuelles/rss.xml',
 				// Only advertise the .md route when a curated markdown copy exists
 				...(page?.hasMarkdown && {
 					'text/markdown': `/${slug?.length ? slug.join('/') : 'index'}.md`,

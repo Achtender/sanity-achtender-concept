@@ -1,0 +1,120 @@
+[
+  {
+    "id": 4,
+    "title": "Linsen mit Spätzle",
+    "archiveTitle": "Bisherige Linsenmenüs",
+    "description": null,
+    "generateSlug": false,
+    "slug": "linsen-mit-spatzle",
+    "parent": null,
+    "breadcrumbs": [
+      {
+        "id": "6b17f6b72c1999ad40f852fb",
+        "doc": 4,
+        "url": "/linsen-mit-spatzle",
+        "label": "Linsen mit Spätzle"
+      }
+    ],
+    "path": "/linsen-mit-spatzle",
+    "updatedAt": "2026-12-08T12:28:35.385Z",
+    "createdAt": "2026-12-08T12:23:19.894Z"
+  },
+  {
+    "id": 3,
+    "title": "Neues von Achtender",
+    "archiveTitle": "Agenturnews",
+    "description": "Neuigkeiten aus der Agentur Achtender in Schwäbisch Gmünd.",
+    "generateSlug": false,
+    "slug": "news",
+    "parent": {
+      "id": 1,
+      "title": "Aktuelles",
+      "slug": "aktuelles",
+      "breadcrumbs": [
+        {
+          "id": "6b17f6b62c1999ad40f852f6",
+          "doc": 1,
+          "url": "/aktuelles",
+          "label": "Aktuelles"
+        }
+      ],
+      "path": "/aktuelles"
+    },
+    "breadcrumbs": [
+      {
+        "id": "6b17f6b72c1999ad40f852f9",
+        "doc": 1,
+        "url": "/aktuelles",
+        "label": "Aktuelles"
+      },
+      {
+        "id": "6b17f6b72c1999ad40f852fa",
+        "doc": 3,
+        "url": "/aktuelles/news",
+        "label": "Neues von Achtender"
+      }
+    ],
+    "path": "/aktuelles/news",
+    "updatedAt": "2026-12-08T12:28:35.111Z",
+    "createdAt": "2026-12-08T12:23:19.388Z"
+  },
+  {
+    "id": 2,
+    "title": "Designwissen",
+    "archiveTitle": null,
+    "description": "Designwissen von Achtender: Beiträge zu Marke, Design, Web und Sichtbarkeit.",
+    "generateSlug": false,
+    "slug": "blog",
+    "parent": {
+      "id": 1,
+      "title": "Aktuelles",
+      "slug": "aktuelles",
+      "breadcrumbs": [
+        {
+          "id": "6b17f6b62c1999ad40f852f6",
+          "doc": 1,
+          "url": "/aktuelles",
+          "label": "Aktuelles"
+        }
+      ],
+      "path": "/aktuelles"
+    },
+    "breadcrumbs": [
+      {
+        "id": "6b17f6b62c1999ad40f852f7",
+        "doc": 1,
+        "url": "/aktuelles",
+        "label": "Aktuelles"
+      },
+      {
+        "id": "6b17f6b62c1999ad40f852f8",
+        "doc": 2,
+        "url": "/aktuelles/blog",
+        "label": "Designwissen"
+      }
+    ],
+    "path": "/aktuelles/blog",
+    "updatedAt": "2026-12-08T12:28:34.749Z",
+    "createdAt": "2026-12-08T12:23:18.789Z"
+  },
+  {
+    "id": 1,
+    "title": "Aktuelles",
+    "archiveTitle": "Neues von Achtender",
+    "description": null,
+    "generateSlug": false,
+    "slug": "aktuelles",
+    "parent": null,
+    "breadcrumbs": [
+      {
+        "id": "6b17f6b62c1999ad40f852f6",
+        "doc": 1,
+        "url": "/aktuelles",
+        "label": "Aktuelles"
+      }
+    ],
+    "path": "/aktuelles",
+    "updatedAt": "2026-12-08T12:28:33.686Z",
+    "createdAt": "2026-12-08T12:23:18.243Z"
+  }
+]

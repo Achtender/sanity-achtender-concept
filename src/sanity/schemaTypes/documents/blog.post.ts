@@ -91,9 +91,13 @@ export default defineType({
 			group: 'content',
 		}),
 		defineField({
-			name: 'categories',
-			type: 'array',
-			of: [{ type: 'reference', to: [{ type: 'blog.category' }] }],
+			name: 'category',
+			title: 'Category',
+			description:
+				'Determines the URL segment, e.g. /aktuelles/<category>/<slug>. A post belongs to exactly one category.',
+			type: 'reference',
+			to: [{ type: 'blog.category' }],
+			validation: (Rule) => Rule.required(),
 			group: 'content',
 		}),
 		defineField({

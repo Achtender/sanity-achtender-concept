@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity'
+﻿import { defineField, defineType } from 'sanity'
 import { LinkIcon } from '@sanity/icons/Link'
 import resolveSlug from '@/sanity/lib/resolve-slug'
 
@@ -26,7 +26,7 @@ export default defineType({
 		defineField({
 			name: 'internal',
 			type: 'reference',
-			to: [{ type: 'page' }, { type: 'blog.post' }],
+			to: [{ type: 'page' }, { type: 'blog.post' }, { type: 'project' }],
 			hidden: ({ parent }) => parent?.type !== 'internal',
 		}),
 		defineField({
@@ -54,12 +54,13 @@ export default defineType({
 			_type: 'internal._type',
 			title: 'internal.title',
 			internal: 'internal.metadata.slug.current',
+			category: 'internal.category.slug.current',
 			params: 'params',
 			external: 'external',
 		},
-		prepare: ({ label, title, _type, internal, params, external }) => ({
+		prepare: ({ label, title, _type, internal, params, category, external }) => ({
 			title: label || title,
-			subtitle: resolveSlug({ _type, internal, params, external }),
+			subtitle: resolveSlug({ _type, internal, params, category, external }),
 		}),
 	},
 })

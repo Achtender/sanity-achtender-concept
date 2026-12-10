@@ -1,7 +1,9 @@
-import { structureTool } from 'sanity/structure'
+﻿import { structureTool } from 'sanity/structure'
+import { CaseIcon } from '@sanity/icons/Case'
 import { DocumentIcon } from '@sanity/icons/Document'
 import { EarthGlobeIcon } from '@sanity/icons/EarthGlobe'
 import { EmptyIcon } from '@sanity/icons/Empty'
+import { UsersIcon } from '@sanity/icons/Users'
 import { apiVersion } from './env'
 import { singleton } from './lib/builders'
 import { pageDirectoriesListItem } from './lib/page-directories'
@@ -19,6 +21,11 @@ export default structureTool({
 				S.divider().title('Pages'),
 				S.documentTypeListItem('page').title('Pages').icon(DocumentIcon),
 				pageDirectoriesListItem(S, context),
+
+				S.divider().title('Projects'),
+				S.documentTypeListItem('project').title('Projects').icon(CaseIcon),
+				S.documentTypeListItem('project.tag').title('Project tags'),
+				S.documentTypeListItem('customer').title('Customers').icon(UsersIcon),
 
 				S.divider().title('Blog'),
 				S.documentTypeListItem('blog.post').title('Posts'),

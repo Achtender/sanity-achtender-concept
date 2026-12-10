@@ -1,8 +1,5 @@
 import type { Metadata } from 'next'
 import { groq } from 'next-sanity'
-import { draftMode } from 'next/headers'
-import { Suspense, ViewTransition } from 'react'
-import { dev } from '@/lib/env'
 import ModulesResolver from '@/modules'
 import {
 	getDynamicFetchOptions,
@@ -19,26 +16,8 @@ import type {
 	NOT_FOUND_METADATA_QUERY_RESULT,
 	NOT_FOUND_QUERY_RESULT,
 } from '@/sanity/types'
-import Loading from '@/ui/loading'
 
 export default async function NotFound() {
-	const { isEnabled: isDraftMode } = await draftMode()
-	const showDrafts = isDraftMode || dev
-
-	if (showDrafts) {
-		return (
-			<ViewTransition update="auto" default="none">
-				<Suspense fallback={<Loading className="section" />}>
-					<DynamicNotFound />
-				</Suspense>
-			</ViewTransition>
-		)
-	}
-
-	return <CachedNotFound perspective="published" stega={false} />
-}
-
-async function DynamicNotFound() {
 	const { perspective, stega } = await getDynamicFetchOptions()
 	return <CachedNotFound perspective={perspective} stega={stega} />
 }

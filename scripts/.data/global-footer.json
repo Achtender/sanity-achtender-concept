@@ -1,0 +1,284 @@
+{
+  "id": 1,
+  "socialLinks": [
+    {
+      "id": "6b17f88dcd22167ed8d14617",
+      "link": {
+        "type": "custom",
+        "newTab": true,
+        "url": "https://www.linkedin.com/company/achtender-gmbh/",
+        "file": null,
+        "label": "LinkedIn"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d14618",
+      "link": {
+        "type": "custom",
+        "newTab": true,
+        "url": "https://www.instagram.com/alleachtender/",
+        "file": null,
+        "label": "Instagram"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d14619",
+      "link": {
+        "type": "custom",
+        "newTab": true,
+        "url": "https://www.facebook.com/einachtender/",
+        "file": null,
+        "label": "Facebook"
+      }
+    }
+  ],
+  "newsletterForm": {
+    "id": 4,
+    "title": "Newsletteranmeldung",
+    "fields": [
+      {
+        "id": "6b17f808cd22167ed8d1447b",
+        "message": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Neuigkeiten aus der Agentur, Einblicke in aktuelle Projekte und die nächsten Termine für Linsen mit Spätzle – direkt in Ihr Postfach.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": null
+          }
+        },
+        "blockName": null,
+        "blockType": "message"
+      },
+      {
+        "id": "6b17f808cd22167ed8d1447c",
+        "name": "email",
+        "label": "E-Mail-Adresse",
+        "width": 100,
+        "required": true,
+        "blockName": null,
+        "blockType": "email"
+      },
+      {
+        "id": "6b17f808cd22167ed8d1447f",
+        "name": "themen",
+        "label": "Themen",
+        "width": null,
+        "required": null,
+        "blockName": null,
+        "options": [
+          {
+            "id": "6b17f808cd22167ed8d1447d",
+            "label": "Agentur-News"
+          },
+          {
+            "id": "6b17f808cd22167ed8d1447e",
+            "label": "Linsen mit Spätzle"
+          }
+        ],
+        "blockType": "checkboxGroup"
+      }
+    ],
+    "submitButtonLabel": "Anmelden",
+    "confirmationType": "message",
+    "confirmationMessage": {
+      "root": {
+        "type": "root",
+        "format": "",
+        "indent": 0,
+        "version": 1,
+        "children": [
+          {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "mode": "normal",
+                "text": "Vielen Dank! Bitte bestätigen Sie Ihre Anmeldung über den Link in der E-Mail, die wir Ihnen gerade geschickt haben.",
+                "type": "text",
+                "style": "",
+                "detail": 0,
+                "format": 0,
+                "version": 1
+              }
+            ],
+            "direction": null,
+            "textStyle": "",
+            "textFormat": 0
+          }
+        ],
+        "direction": null
+      }
+    },
+    "redirect": {
+      "url": null
+    },
+    "updatedAt": "2026-12-08T12:28:56.241Z",
+    "createdAt": "2026-12-08T12:23:58.401Z",
+    "emails": []
+  },
+  "footerNav": [
+    {
+      "id": "6b17f88dcd22167ed8d1461a",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 2,
+            "title": "Werbeagentur",
+            "slug": "werbeagentur",
+            "path": "/werbeagentur"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Werbeagentur"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d1461b",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 3,
+            "title": "Digitale Lösungen",
+            "slug": "digitale-loesungen",
+            "path": "/digitale-loesungen"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Digitale Lösungen"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d1461c",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 4,
+            "title": "Strategie & Beratung",
+            "slug": "strategie-beratung",
+            "path": "/strategie-beratung"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Strategie & Beratung"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d1461d",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 10,
+            "title": "Linsen mit Spätzle",
+            "slug": "linsen-mit-spatzle",
+            "path": "/linsen-mit-spatzle"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Linsen mit Spätzle"
+      }
+    }
+  ],
+  "legalLinks": [
+    {
+      "id": "6b17f88dcd22167ed8d1461e",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 13,
+            "title": "Impressum",
+            "slug": "impressum",
+            "path": "/impressum"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Impressum"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d1461f",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 14,
+            "title": "Datenschutzerklärung",
+            "slug": "datenschutz",
+            "path": "/datenschutz"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Datenschutzerklärung"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d14620",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 15,
+            "title": "Allgemeine Geschäftsbedingungen (AGB)",
+            "slug": "agb",
+            "path": "/agb"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "AGB"
+      }
+    }
+  ],
+  "updatedAt": "2026-12-08T12:31:09.763Z",
+  "createdAt": "2026-12-08T12:27:42.790Z",
+  "globalType": "footer"
+}

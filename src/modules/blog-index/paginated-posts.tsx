@@ -33,8 +33,7 @@ export default function ({
 
 	const processedPosts = posts
 		?.filter((post, i) => {
-			if (category)
-				return post.categories?.some((c) => c.slug?.current === category)
+			if (category) return post.category?.slug?.current === category
 			if (showFeatured) return !featuredIdSet.has(post._id)
 			return i !== 0
 		})

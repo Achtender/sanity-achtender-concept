@@ -1,4 +1,6 @@
 import { defineField, defineType } from 'sanity'
+import { AKTUELLES_BASE } from '@/lib/blog'
+import { ROUTES } from '@/lib/env'
 import CharacterCount from '@/sanity/ui/character-count'
 
 export default defineType({
@@ -31,6 +33,17 @@ export default defineType({
 			},
 			validation: (Rule) => [
 				Rule.required(),
+				Rule.custom((slug, context) => {
+					if (context.document?._type !== 'page') return true
+					const current = slug?.current
+					if (
+						current &&
+						new RegExp(`^(${AKTUELLES_BASE}|${ROUTES.projects})/`).test(current)
+					) {
+						return `This path is reserved. /${AKTUELLES_BASE} and /${ROUTES.projects} are generated from blog posts and projects — create those documents instead of a page.`
+					}
+					return true
+				}),
 				Rule.custom((slug, context) => {
 					if (context.document?._type !== 'page') return true
 					if (slug?.current === 'index') {

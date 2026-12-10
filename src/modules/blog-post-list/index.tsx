@@ -1,5 +1,4 @@
 import { groq, PortableText } from 'next-sanity'
-import { ROUTES } from '@/lib/env'
 import { Module } from '@/modules'
 import { sanityFetch, type DynamicFetchOptions } from '@/sanity/lib/live'
 import { BLOG_POST_PREVIEW_QUERY } from '@/sanity/lib/queries'
@@ -56,7 +55,7 @@ async function getPosts({
 	'use cache'
 	const { data } = await sanityFetch({
 		query: BLOG_POST_LIST_QUERY,
-		params: { limit, blogDir: `/${ROUTES.blog}/` },
+		params: { limit },
 		perspective,
 		stega,
 	})

@@ -1,18 +1,10 @@
 import { PortableText } from 'next-sanity'
 import { Module } from '@/modules'
-import {
-	getDynamicFetchOptions,
-	type DynamicFetchOptions,
-} from '@/sanity/lib/live'
+import type { DynamicFetchOptions } from '@/sanity/lib/live'
 import { getSite } from '@/sanity/lib/queries'
 import type { Cta } from '@/sanity/types'
 import CTAList from '@/ui/cta-list'
 import ElementHeight from '@/ui/element-height'
-
-export async function DynamicAnnouncement() {
-	const { perspective, stega } = await getDynamicFetchOptions()
-	return <CachedAnnouncement perspective={perspective} stega={stega} />
-}
 
 export default async function Announcement(props: DynamicFetchOptions) {
 	return <CachedAnnouncement {...props} />

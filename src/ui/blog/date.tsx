@@ -11,6 +11,9 @@ export default function ({
 	)
 }
 
-const { format } = new Intl.DateTimeFormat('en-US', {
-	dateStyle: 'medium',
+const { format } = new Intl.DateTimeFormat('de-DE', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'Europe/Berlin',
 })

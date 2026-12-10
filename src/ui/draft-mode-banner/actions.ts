@@ -2,7 +2,7 @@
 
 import { groq } from 'next-sanity'
 import { draftMode } from 'next/headers'
-import { ROUTES } from '@/lib/env'
+import { AKTUELLES_BASE } from '@/lib/blog'
 import {
 	getDynamicFetchOptions,
 	sanityFetch,
@@ -41,11 +41,14 @@ async function cachedGlobalModules({
 	'use cache'
 	const segments = pathname.split('/').filter(Boolean)
 
-	// blog post: /blog/<slug>
-	if (segments.length === 2 && segments[0] === ROUTES.blog) {
+	// blog post: /aktuelles/<category>/<slug>
+	if (segments.length === 3 && segments[0] === AKTUELLES_BASE) {
 		const { data } = await sanityFetch({
 			query: BLOG_POST_GLOBAL_MODULES_QUERY,
-			params: { slug: segments[1], blogDir: `${ROUTES.blog}/` },
+			params: {
+				slug: segments[2],
+				blogDir: `/${segments[0]}/${segments[1]}/`,
+			},
 			perspective,
 			stega,
 		})

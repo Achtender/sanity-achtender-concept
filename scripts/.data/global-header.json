@@ -1,0 +1,216 @@
+{
+  "id": 1,
+  "mainNav": [
+    {
+      "id": "6b17f88dcd22167ed8d1460d",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 2,
+            "title": "Werbeagentur",
+            "slug": "werbeagentur",
+            "path": "/werbeagentur"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Werbeagentur"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d1460e",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 3,
+            "title": "Digitale Lösungen",
+            "slug": "digitale-loesungen",
+            "path": "/digitale-loesungen"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Digitale Lösungen"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d1460f",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 4,
+            "title": "Strategie & Beratung",
+            "slug": "strategie-beratung",
+            "path": "/strategie-beratung"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Strategie & Beratung"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d14610",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 10,
+            "title": "Linsen mit Spätzle",
+            "slug": "linsen-mit-spatzle",
+            "path": "/linsen-mit-spatzle"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Linsen mit Spätzle"
+      }
+    }
+  ],
+  "menuNav": [
+    {
+      "id": "6b17f88dcd22167ed8d14611",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 7,
+            "title": "Projekte",
+            "slug": "referenzen",
+            "path": "/referenzen"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Projekte"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d14612",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 6,
+            "title": "Kunden",
+            "slug": "kunden",
+            "path": "/kunden"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Kunden"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d14613",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 5,
+            "title": "Agentur",
+            "slug": "agentur",
+            "path": "/agentur"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Agentur"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d14614",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 8,
+            "title": "Aktuelles",
+            "slug": "aktuelles",
+            "path": "/aktuelles"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Aktuelles"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d14615",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 9,
+            "title": "Jobs",
+            "slug": "jobs",
+            "path": "/jobs"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Jobs"
+      }
+    },
+    {
+      "id": "6b17f88dcd22167ed8d14616",
+      "link": {
+        "type": "reference",
+        "newTab": false,
+        "reference": {
+          "relationTo": "pages",
+          "value": {
+            "id": 11,
+            "title": "Kontakt",
+            "slug": "kontakt",
+            "path": "/kontakt"
+          }
+        },
+        "url": null,
+        "file": null,
+        "label": "Kontakt"
+      }
+    }
+  ],
+  "cta": {
+    "type": "reference",
+    "newTab": false,
+    "reference": {
+      "relationTo": "pages",
+      "value": {
+        "id": 12,
+        "title": "Projektanfrage",
+        "slug": "projekt-starten",
+        "path": "/projekt-starten"
+      }
+    },
+    "url": null,
+    "file": null,
+    "label": "Erstgespräch vereinbaren"
+  },
+  "updatedAt": "2026-12-08T12:31:09.203Z",
+  "createdAt": "2026-12-08T12:27:42.322Z",
+  "globalType": "header"
+}

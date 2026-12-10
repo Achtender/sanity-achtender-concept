@@ -1,6 +1,6 @@
 import type { DynamicFetchOptions } from '@/sanity/lib/live'
 import { getSite } from '@/sanity/lib/queries'
-import type { LinkList as LinkListType } from '@/sanity/types'
+import type { LinkList_2 as LinkListType } from '@/sanity/types'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
 import LinkList from './link.list'
 
@@ -8,8 +8,8 @@ export default async function ({ perspective, stega }: DynamicFetchOptions) {
 	const site = await getSite({ perspective, stega })
 
 	return (
-		<nav>
-			<ul className="gap-y-lh flex items-start justify-center gap-x-[2lh] max-md:flex-col">
+		<nav aria-label="Footer">
+			<ul className="flex flex-wrap items-start gap-x-6 gap-y-2">
 				{site?.footer?.items?.map((item, i) => {
 					switch (item._type) {
 						case 'link':
@@ -17,7 +17,7 @@ export default async function ({ perspective, stega }: DynamicFetchOptions) {
 								<li key={`${item._key}-${i}`}>
 									<SanityLink
 										link={item as SanityLinkType}
-										className="text-current hover:underline"
+										className="hover:underline"
 									/>
 								</li>
 							)
