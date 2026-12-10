@@ -1,562 +1,520 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+/*
+ * Achtender design system.
+ * Ported from the previous Next.js site (achtender-concept/app/globals.css) and aligned
+ * with the live site (achtender.com): monochrome colours, its breakpoints, a 1352px
+ * content width and its type scale.
+ * Layout utilities keep their `wp-*` / `page-*` names so markup stays comparable.
+ */
 
 @theme {
-	--font-sans: 'Satoshi-Variable', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-	--font-mono: 'Fira Code VF', 'Fira Code', ui-monospace, monospace;
+  --breakpoint-sm: 37.5rem;
+  --breakpoint-md: 50rem;
+  --breakpoint-lg: 68.75rem;
+  --breakpoint-xl: 87.5rem;
 
-	--color-background: #fff;
-	--color-foreground: #1a1a1a;
-	--color-stroke: #e5e5e5;
-	--color-accent: #d4ff00;
-
-	--color-primary: #1a1a1a;
-
-	--spacing-lh: 1lh;
-	--spacing-ch: 1ch;
+  --text-sm--line-height: 1.4;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.222;
+  --text-lg--line-height: 1.4;
+  --text-xl--line-height: 1.4;
 }
 
-@custom-variant hover (&:hover);
+:root {
+  /* The site is monochrome: links and hovers stay dark, only arrows move. */
+  --background: #ffffff;
+  --foreground: #1d1d1b;
+  /* --foreground: #030303; */
+  --card: #ffffff;
+  --card-foreground: #1d1d1b;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1b;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #fffcf6;
+  --secondary-foreground: #1d1d1b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #1d1d1b;
+  --destructive: #c1121f;
+  --destructive-foreground: #fafafa;
+  --border: #ededed;
+  --input: #464646;
+  --ring: #1d1d1b;
 
-@custom-variant header-open (body:has(#header-open:checked) &);
-@custom-variant header-not-open (body:has(#header-open:not(:checked)) &);
+  /* Section tones */
+  --tone-cream: #fffcf6;
+  --tone-mint: #c6e4e2;
+  --tone-yellow: color-mix(in srgb, #fed203 25%, white);
+  --tone-dark: #0a0a0a;
 
-@custom-variant headings (& :is(h1, h2, h3, h4, h5, h6));
+  /* Grain for the header backdrop (PageBackground) and `.paper`: a seamless 512-unit
+     SVG tile rendered by the browser. Black, only the alpha varies.
+     - Dots: one octave of noise at 1.2 cycles/unit gives single-unit grains with
+       no larger structure. Alpha: mean 0.225, sd 0.135, p95 0.47, matched to the
+       80px AVIF tile it replaced.
+     - Calm patches: very low-frequency noise (0.006) through a table masks the
+       dots. It stays at 1 almost everywhere and only lowers them in a few soft
+       areas (about 16% of the surface below 95%, 5% below 75%, down to 40%), so
+       the grain is less even without adding anything darker.
+     --paper-grain-size scales the tile, and with it the dots: the SVG stays sharp,
+     768px for 512 units = 1.5px dots. */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer result='dots'%3E%3CfeFuncA type='linear' slope='1.3' intercept='-0.425'/%3E%3C/feComponentTransfer%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer result='calm'%3E%3CfeFuncA type='table' tableValues='0.4 0.4 0.4 0.4 0.4 0.55 0.8 0.95 1 1 1 1 1 1 1 1 1 1 1 1 1'/%3E%3C/feComponentTransfer%3E%3CfeComposite in='dots' in2='calm' operator='in'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-grain-size: 768px;
+
+  /* Typography: text and headings use separate fonts so either can change on
+     its own. Swap the font here and the loader in layout.tsx. */
+  /* --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif; */
+  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  /* Weights for the text font: regular copy and emphasis (links, nav, buttons). */
+  /* --weight-body: 400;
+  --weight-strong: 500; */
+  --weight-body: 500;
+  --weight-strong: 600;
+  --radius: 0.5rem;
+  --tracking-normal: 0em;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-tone-cream: var(--tone-cream);
+  --color-tone-dark: var(--tone-dark);
+  --color-tone-mint: var(--tone-mint);
+  --color-tone-yellow: var(--tone-yellow);
+
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-weight-body: var(--weight-body);
+  --font-weight-strong: var(--weight-strong);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+}
 
 @layer base {
-	@supports (interpolate-size: allow-keywords) {
-		:root {
-			interpolate-size: allow-keywords;
-		}
-	}
+  * {
+    @apply border-border outline-ring/50;
+  }
 
-	:target {
-		scroll-margin-top: var(--header-height);
+  /* A single, high-contrast focus indicator for every interactive element.
+     Components may still opt into a custom ring with `focus-visible:outline-none`. */
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
 
-		&:is(h1, h2, h3, h4, h5, h6) {
-			animation: anchored-heading 2s ease-in-out forwards;
-		}
-	}
+  html,
+  body {
+    @apply bg-white text-foreground font-sans;
+  }
 
-	@keyframes anchored-heading {
+  body {
+    @apply min-h-screen flex flex-col;
+    @apply overflow-x-hidden max-w-full;
+    @apply font-body leading-[1.3] antialiased;
+  }
 
-		0%,
-		50% {
-			background-color: color-mix(in oklab,
-					var(--color-amber-400) 50%,
-					transparent);
-		}
-	}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
 
-	:focus-visible {
-		@apply focus-ring;
-	}
-
-	* {
-		min-width: 0;
-
-		@media (prefers-reduced-motion: reduce) {
-			transition-duration: 0s !important;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		::view-transition-old(*),
-		::view-transition-new(*),
-		::view-transition-group(*) {
-			animation-duration: 0s !important;
-			animation-delay: 0s !important;
-		}
-	}
-
-	html {
-		scroll-behavior: smooth;
-		@apply accent-primary caret-primary;
-	}
-
-	body {
-		&:has(#header-open:checked):has(.layout-header nav > details:open) {
-			overflow: hidden;
-		}
-	}
-
-	details {
-		--details-duration: var(--default-transition-duration);
-
-		display: grid;
-		grid-template-rows: auto 0fr;
-		align-content: start;
-		transition: grid-template-rows var(--details-duration) var(--default-transition-timing-function);
-
-		&::details-content {
-			content-visibility: visible;
-			overflow: clip;
-			min-block-size: 0;
-		}
-
-		>:not(summary) {
-			transition: visibility var(--details-duration);
-		}
-
-		&:not(:is([open], :open))>:not(summary) {
-			visibility: hidden;
-		}
-
-		&:is([open], :open) {
-			grid-template-rows: auto 1fr;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-
-		details,
-		details::details-content,
-		details>:not(summary) {
-			transition-duration: 0s;
-		}
-	}
-
-	summary,
-	label {
-		cursor: pointer;
-	}
-
-	a {
-		color: inherit;
-	}
-
-	cite {
-		font-style: normal;
-	}
+  p > a {
+    @apply underline decoration-1 underline-offset-[0.15em] transition-colors hover:text-muted-foreground;
+  }
 }
 
-/* typography */
-
-@utility h-base {
-	@apply font-bold;
+@keyframes nav-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-@utility h0 {
-	@apply h-base text-6xl leading-[1.1];
+@keyframes scroll-scan {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+  100% {
+    left: 100%;
+  }
 }
 
-@utility h1 {
-	@apply h-base text-4xl;
+@layer utilities {
+  .prose,
+  .prose ::marker {
+    @apply font-body;
+  }
+
+  .prose :where(h1, h2, h3, h4, h5, h6) {
+    @apply font-heading;
+  }
+
+  /* Bold in running text uses the text font's emphasis weight. */
+  .prose :where(strong, b) {
+    @apply font-strong;
+  }
+
+  /* Typography colours follow the site tokens (black text, red links). */
+  .prose {
+    --tw-prose-body: var(--foreground);
+    --tw-prose-headings: var(--foreground);
+    --tw-prose-lead: var(--foreground);
+    --tw-prose-links: var(--primary);
+    --tw-prose-bold: var(--foreground);
+    --tw-prose-counters: var(--foreground);
+    --tw-prose-bullets: var(--foreground);
+    --tw-prose-quotes: var(--foreground);
+    --tw-prose-quote-borders: var(--foreground);
+    --tw-prose-hr: var(--border);
+    --tw-prose-invert-body: #fff;
+    --tw-prose-invert-headings: #fff;
+    --tw-prose-invert-links: #fff;
+    --tw-prose-invert-bold: #fff;
+    --tw-prose-invert-counters: #fff;
+    --tw-prose-invert-bullets: #fff;
+    --tw-prose-invert-quotes: #fff;
+    color: var(--tw-prose-body);
+  }
+
+  .prose.prose-invert {
+    --tw-prose-body: var(--tw-prose-invert-body);
+    --tw-prose-headings: var(--tw-prose-invert-headings);
+    --tw-prose-links: var(--tw-prose-invert-links);
+    --tw-prose-bold: var(--tw-prose-invert-bold);
+    --tw-prose-counters: var(--tw-prose-invert-counters);
+    --tw-prose-bullets: var(--tw-prose-invert-bullets);
+    --tw-prose-quotes: var(--tw-prose-invert-quotes);
+  }
+
+  .prose a {
+    @apply underline-offset-2;
+  }
+
+  .wp-main,
+  .wp-main > article,
+  .wp-footer,
+  .wp-header {
+    @apply w-full flex flex-col gap-20;
+  }
+
+  .wp-header {
+    @apply z-30 bg-transparent transition-colors duration-200 will-change-transform;
+  }
+
+  .wp-header[data-mode='sticky'] {
+    @apply sticky top-0;
+  }
+
+  .wp-header[data-mode='resting'] {
+    @apply relative;
+  }
+
+  .wp-header[data-stuck='true'] {
+    @apply bg-white/95 border-b border-border supports-backdrop-filter:backdrop-blur;
+  }
+
+  .wp-header[data-stuck='false'] {
+    @apply bg-transparent border-0;
+  }
+
+  .wp-header[data-mode='sticky'][data-visible='true'] {
+    transform: translateY(0);
+    transition:
+      transform 200ms ease-out,
+      background-color 200ms ease-out,
+      border-color 200ms ease-out;
+  }
+
+  .wp-header[data-mode='sticky'][data-visible='false'] {
+    transform: translateY(-100%);
+    transition: transform 200ms ease-out;
+  }
+
+  .wp-header[data-reading='false'] {
+    transition: transform 0ms ease-out !important;
+  }
+
+  .wp-main {
+    @apply flex-1;
+  }
+
+  /* Sections are 80px apart (40px padding each), the content gap is 24px. */
+  .wp-section {
+    @apply w-full flex flex-col items-center gap-10;
+  }
+
+  /* Content width follows achtender.com: the container is tied to the
+     previous breakpoint (640, 752, 1052, 1352px) instead of growing fluidly. */
+  .wp-row {
+    @apply flex w-full flex-col flex-nowrap gap-6 px-4 sm:px-6;
+    max-width: 42rem;
+  }
+
+  @media (width >= 50rem) {
+    .wp-row {
+      max-width: 50rem;
+    }
+  }
+
+  @media (width >= 68.75rem) {
+    .wp-row {
+      max-width: 68.75rem;
+    }
+  }
+
+  @media (width >= 87.5rem) {
+    .wp-row {
+      max-width: 87.5rem;
+    }
+  }
+
+  .wp-post-text-columns {
+    @apply grid gap-6 md:grid-cols-12;
+
+    @variant md {
+      & > * {
+        @apply col-span-10;
+      }
+    }
+
+    @variant lg {
+      & > * {
+        @apply col-span-6;
+      }
+    }
+
+    @variant xl {
+      & > * {
+        @apply col-span-5;
+      }
+    }
+  }
+
+  .wp-nav-item {
+    @apply text-xl leading-[1.2] text-foreground font-strong flex-none flex flex-row items-center;
+  }
+
+  /* Links with an arrow and navigation links: 16px, emphasis weight. */
+  .wp-link-button {
+    @apply text-base font-strong leading-[1.2] text-foreground min-h-5 flex-none flex flex-row items-center w-max;
+  }
+
+  /* Small uppercase labels, e.g. "Projekte" in the left column or breadcrumbs. */
+  .wp-hint {
+    @apply text-base font-body leading-[1.2] text-foreground min-h-5 flex-none flex flex-row items-center uppercase;
+  }
+
+  .page-text-display-xl {
+    @apply text-[3rem] leading-none tracking-[-0.01em] md:text-[3.5rem] lg:text-[5.625rem] font-heading font-black md:text-balance;
+  }
+
+  .page-text-display {
+    @apply text-[min(3rem,13vw)] leading-none tracking-[-0.01em] md:text-7xl lg:text-[5.625rem] font-heading font-black text-balance;
+  }
+
+  .page-text-display em,
+  .page-text-display-xl em {
+    @apply font-medium;
+  }
+
+  .page-h1-dense {
+    @apply text-[2.5rem] md:text-5xl font-heading font-bold leading-[1.25] text-balance;
+  }
+
+  /* Lead paragraph, e.g. the statement on the home page or the intro of a project. */
+  .page-h1-excerpt,
+  .page-lead {
+    @apply text-2xl md:text-[2.125rem] leading-[1.2] font-heading font-bold text-balance;
+  }
+
+  .page-h2 {
+    @apply text-[2.5rem] leading-none md:text-5xl md:leading-[1.25] font-heading font-bold;
+  }
+
+  .page-h2-balance {
+    @apply text-[2.5rem] leading-none md:text-5xl md:leading-[1.25] font-heading font-bold text-balance;
+  }
+
+  .page-h2-balance em,
+  .page-h2 em {
+    @apply font-medium;
+  }
+
+  /* Smaller section heading, e.g. "Bereit für den nächsten Schritt?" in the dark band. */
+  .page-h2-small {
+    @apply text-[1.75rem] leading-[1.25] font-heading font-bold text-balance;
+  }
+
+  .page-h3 {
+    @apply text-xl leading-[1.3] font-heading font-bold text-balance;
+  }
+
+  .page-bg-header {
+    background: var(--tone-cream);
+  }
+
+  .page-bg-form-card {
+    background: var(--tone-mint);
+  }
+
+  .page-pattern-grid-reverse,
+  .page-pattern-grid {
+    @apply grid grid-cols-2 md:grid-cols-24 auto-rows-auto gap-6;
+  }
+
+  .page-pattern-grid-reverse > *,
+  .page-pattern-grid > * {
+    @apply col-span-2;
+  }
+
+  .page-pattern-grid-reverse > *,
+  .page-pattern-grid > *:not(:nth-child(4n)):not(:nth-child(4n + 1)) {
+    @apply md:col-span-11;
+  }
+
+  .page-pattern-grid-reverse > *:not(:nth-child(4n)):not(:nth-child(4n + 1)),
+  .page-pattern-grid > * {
+    @apply md:col-span-13;
+  }
+
+  .page-header-height {
+    height: min(calc(100vh - 258px), calc(var(--spacing) * 140));
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .animate-nav-fade-in-up {
+    animation: nav-fade-in-up 140ms ease-out 200ms both;
+  }
 }
 
-@utility h2 {
-	@apply h-base text-3xl;
+/*
+ * Paper: a surface that everything inside looks printed on.
+ *
+ * Two layers, the same as the header:
+ *   1. Paper  the element's own background, one of the light tones (bg-tone-*).
+ *             Content sits on it unchanged: images keep their colours, text
+ *             its foreground colour.
+ *   2. Grain  ::after lays the grain (--paper-grain) over everything with
+ *             `overlay`. Overlay deepens mid-tones (gradients, photos, mint)
+ *             and leaves near-white and near-black alone, so on cream the
+ *             grain only shows where there is colour.
+ *
+ *   paper            the surface (add a bg-tone-* class for the colour)
+ *   paper-on-light   grain with `multiply`, so it also shows on cream and white
+ *   paper-soft       half strength
+ *
+ * On a direct child:
+ *   data-print="absorb"  white and light areas take on the paper tone (`darken`):
+ *                        for images with a white background, such as logos.
+ *                        Anything darker than the paper keeps its exact colour.
+ *   data-print="off"     no grain, for interactive elements that sit on the
+ *                        paper rather than being printed on it.
+ */
+@utility paper {
+  position: relative;
+  isolation: isolate;
+
+  & > [data-print='absorb'] {
+    mix-blend-mode: darken;
+  }
+
+  & > [data-print='off'] {
+    position: relative;
+    z-index: 2;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: var(--paper-grain);
+    background-repeat: repeat;
+    background-size: var(--paper-grain-size);
+    mix-blend-mode: var(--paper-blend, overlay);
+    opacity: calc(var(--paper-opacity, 1) * var(--paper-strength, 1));
+  }
+
+  /* The grain is decoration: drop it when the user asks for more contrast. */
+  @media (prefers-contrast: more), (forced-colors: active) {
+    &::after {
+      display: none;
+    }
+  }
 }
 
-@utility h3 {
-	@apply h-base text-2xl;
+@utility paper-on-light {
+  --paper-blend: multiply;
+  --paper-opacity: 0.2;
 }
 
-@utility h4 {
-	@apply h-base text-xl;
+@utility paper-soft {
+  --paper-strength: 0.5;
 }
 
-@utility h5 {
-	@apply h-base text-lg;
-}
-
-@utility h6 {
-	@apply h-base text-base;
-}
-
-@utility technical {
-	@apply font-mono tracking-widest uppercase;
-}
-
-/* ctas, links */
-
-@utility action-base {
-	cursor: pointer;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	text-align: center;
-	gap: 0.5em;
-	padding: 0.25em 0.75em;
-	@apply active:scale-98 transition-all;
-}
-
-@utility action {
-	@apply action-base bg-primary text-background;
-}
-
-@utility action-outline {
-	@apply action-base bg-background border-stroke text-foreground border hover:border-current;
-}
-
-@utility ghost {
-	@apply action-base bg-current/2 text-inherit hover:bg-current/5;
-}
-
-@utility link {
-	@apply text-primary cursor-pointer underline hover:decoration-2;
-}
-
-@utility input {
-	padding: 0.25em 0.5em;
-	@apply bg-background border-foreground/10 focus-within:border-foreground/30 border leading-normal;
-
-	&:focus {
-		@apply outline-none ring-3 ring-primary/20 border-primary;
-	}
-}
-
-@utility focus-ring {
-	@apply outline-2 outline-dashed outline-offset-2 outline-primary z-1;
-}
-
-@utility skip-link {
-	@apply action-base bg-background text-foreground sr-only;
-
-	&:focus {
-		@apply not-sr-only fixed top-4 left-4 focus-ring z-100;
-	}
-}
-
-/* components */
-
-@utility section {
-	@apply mx-auto w-full max-w-7xl px-4 py-12 md:px-8;
-}
-
-@utility tone-cream {
-	background-color: #f4f0e6;
-}
-
-@utility tone-mint {
-	background-color: #e6f2e9;
-}
-
-@utility tone-dark {
-	background-color: var(--color-foreground);
-	color: var(--color-background);
-
-	& :where(a) {
-		color: inherit;
-	}
-
-	& .prose a:not([class]) {
-		color: inherit;
-	}
-
-	& .action {
-		background-color: var(--color-background);
-		color: var(--color-foreground);
-	}
-
-	& .action-outline {
-		border-color: currentColor;
-	}
-}
-
-@utility page-pattern-grid {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	align-items: start;
-	gap: 1.25rem;
-
-	&:not(:has(> :nth-child(2)))> :first-child {
-		grid-column: span 2;
-	}
-}
-
-@utility page-pattern-grid-reverse {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	align-items: start;
-	gap: 1.25rem;
-	direction: rtl;
-
-	&>* {
-		direction: ltr;
-	}
-
-	&:not(:has(> :nth-child(2)))> :first-child {
-		grid-column: span 2;
-	}
-}
-
-@utility prose {
-	@apply space-y-4 leading-relaxed;
-
-	h1 {
-		@apply h1;
-	}
-
-	h2 {
-		@apply h2;
-	}
-
-	h3 {
-		@apply h3;
-	}
-
-	h4 {
-		@apply h4;
-	}
-
-	h5 {
-		@apply h5;
-	}
-
-	h6 {
-		@apply h6;
-	}
-
-	:is(ul, ol) {
-		list-style: revert;
-		padding-left: 1.5em;
-
-		&>li>ol {
-			list-style: lower-alpha;
-		}
-	}
-
-	a:not([class]) {
-		@apply link;
-	}
-
-	blockquote {
-		@apply border-stroke border-l-4 pl-4;
-	}
-
-	:not(pre)>code {
-		padding-inline: 0.25em;
-		font-size: 0.875em;
-		@apply bg-foreground/5 rounded-sm;
-	}
-
-	pre {
-		overflow-x: auto;
-		font-size: 0.875em;
-	}
-
-	table {
-		min-width: 100%;
-		display: block;
-		overflow-x: auto;
-		line-height: 1.3;
-
-		@apply max-md:full-bleed;
-
-		:is(th, td) {
-			padding: 0.5lh 1em;
-		}
-
-		tbody tr:nth-child(odd) {
-			@apply bg-foreground/5;
-		}
-	}
-}
-
-@utility carousel {
-	--anchor-name: attr(data-anchor-name type(<custom-ident>), --carousel);
-	anchor-name: var(--anchor-name);
-	display: grid;
-	grid-auto-flow: column;
-	grid-auto-columns: min(var(--container-xs), 80vw);
-	overflow-x: auto;
-	scroll-behavior: smooth;
-	scroll-snap-type: x mandatory;
-
-	@apply *:md:snap-start *:snap-center;
-}
-
-@utility carousel-scroll-buttons {
-	@supports (position-anchor: var(--anchor-name)) {
-		@apply no-scrollbar;
-
-		&::scroll-button(*) {
-			cursor: pointer;
-			position: absolute;
-			position-anchor: var(--anchor-name);
-			z-index: 1;
-			display: block;
-			aspect-ratio: 1;
-			width: 1.5lh;
-			margin-inline: -100%;
-			background-color: currentColor;
-		}
-
-		&::scroll-button(left) {
-			content: '' / 'Scroll left';
-			position-area: center start;
-			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23fff' d='M256 48C141.13 48 48 141.13 48 256s93.13 208 208 208 208-93.13 208-208S370.87 48 256 48zm62.63 304L296 374.63 177.37 256 296 137.37 318.63 160l-96 96z'/%3E%3C/svg%3E") center / cover;
-		}
-
-		&::scroll-button(right) {
-			content: '' / 'Scroll right';
-			position-area: center end;
-			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23fff' d='M256 48C141.13 48 48 141.13 48 256s93.13 208 208 208 208-93.13 208-208S370.87 48 256 48zm-40 326.63L193.37 352l96-96-96-96L216 137.37 334.63 256z'/%3E%3C/svg%3E") center / cover;
-		}
-	}
-}
-
-@utility carousel-scroll-marker {
-	--size: 12px;
-	scroll-marker-group: after;
-
-	&::scroll-marker-group {
-		position: absolute;
-		position-anchor: var(--anchor-name);
-		top: calc(anchor(bottom) + 1rem);
-		justify-self: center;
-		display: flex;
-		align-items: center;
-		gap: 0.5ch;
-	}
-
-	&>* {
-		&::scroll-marker {
-			content: '';
-			@apply bg-foreground/25 block size-1 rounded-full;
-		}
-
-		&::scroll-marker:target-current {
-			@apply bg-foreground w-[2ch] opacity-100;
-		}
-	}
-}
-
-@utility accordion {
-	&>summary {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.5em;
-
-		svg {
-			@apply shrink-0 transition-[rotate];
-		}
-	}
-
-	&:open>summary svg {
-		rotate: .5turn;
-	}
-}
-
-@utility dropdown {
-	summary {
-		anchor-name: var(--anchor-name);
-	}
-
-	> :not(summary) {
-		position-anchor: var(--anchor-name);
-		position-area: end span-end;
-		position-try-fallbacks: end span-start, flip-block;
-		position-try: end span-start, flip-block;
-
-		transition: var(--default-transition-duration) var(--default-transition-timing-function);
-		transition-property: opacity, translate, scale, visibility;
-
-		@apply fixed z-1 min-w-max bg-background shadow-lg origin-top;
-	}
-
-	&:not(:open)>:not(summary) {
-		@apply -translate-y-1 scale-95 opacity-0;
-	}
-}
-
-@utility skeleton {
-	background-size: 200% 100%;
-	background-image: linear-gradient(to right,
-			color-mix(in oklab, var(--color-foreground) 10%, transparent),
-			color-mix(in oklab, var(--color-foreground) 5%, transparent),
-			color-mix(in oklab, var(--color-foreground) 10%, transparent));
-	animation: skeleton 1.2s linear infinite;
-
-	@apply block h-lh;
-}
-
-@keyframes skeleton {
-	to {
-		background-position: -200% 0;
-	}
-}
-
-/* utilities */
-
-@utility full-bleed {
-	width: 100vw;
-	margin-inline: calc(50% - 50vw);
-}
-
-@utility no-scrollbar {
-	-webkit-overflow-scrolling: touch;
-	scrollbar-width: none;
-
-	&::-webkit-scrollbar {
-		display: none;
-	}
-}
-
-@utility sticky-below-header {
-	position: sticky;
-	top: calc(var(--header-height) + var(--offset, 0px));
-}
-
-/* anims */
-
-@utility anim-fade {
-	transition: var(--default-transition-duration) var(--default-transition-timing-function);
-	transition-property: opacity, translate, scale;
-	@apply starting:opacity-0;
-}
-
-@utility anim-fade-to-l {
-	@apply anim-fade starting:translate-x-4;
-}
-
-@utility anim-fade-to-r {
-	@apply anim-fade starting:-translate-x-4;
-}
-
-@utility anim-fade-to-t {
-	@apply anim-fade starting:translate-y-4;
-}
-
-@utility anim-fade-to-b {
-	@apply anim-fade starting:-translate-y-4;
-}
-
-@utility anim-toggle {
-	transition: var(--default-transition-duration) var(--default-transition-timing-function);
-	transition-property: opacity, translate, scale, visibility;
-
-	:where(details:not(:open))>& {
-		@apply -translate-y-4 opacity-0;
-	}
-}
-
-/* Home hero gradient pattern (approx. of the live Achtender header artwork) */
-.hero-pattern {
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-	z-index: -1;
-	background:
-		radial-gradient(68% 82% at 74% 36%,
-			#ff1f87 0%,
-			#ff3c80 22%,
-			#ff6f61 42%,
-			#ffb488 58%,
-			rgba(255, 220, 200, 0.35) 70%,
-			transparent 82%);
-	filter: blur(28px);
-	opacity: 0.9;
-}
-
-@media (width < 48rem) {
-	.hero-pattern {
-		background:
-			radial-gradient(90% 70% at 90% 28%,
-				#ff1f87 0%,
-				#ff3c80 26%,
-				#ff6f61 46%,
-				#ffb488 62%,
-				transparent 85%);
-		opacity: 0.75;
-	}
+/* Respect the operating system setting. Movement is decorative on this site,
+   so removing it does not hide any content or functionality. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

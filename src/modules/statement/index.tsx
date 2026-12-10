@@ -1,17 +1,26 @@
-﻿import { PortableText } from 'next-sanity'
-import { Module } from '@/modules'
+import type { ModuleBaseProps } from '@/modules'
 import type { Statement } from '@/sanity/types'
-import CTAList from '@/ui/cta-list'
-import Eyebrow from '@/ui/eyebrow'
+import { CMSLink, type ResolvedLink } from '@/ui/cms-link'
+import { Section } from '@/ui/section'
 
-export default function ({ eyebrow, content = [], ctas, ...props }: Statement) {
+export default function StatementModule({
+	text,
+	link,
+	context: _context,
+	...props
+}: Omit<Statement, '_type'> & ModuleBaseProps) {
 	return (
-		<Module className="section space-y-6" {...props}>
-			<div className="prose max-w-4xl">
-				<Eyebrow value={eyebrow} />
-				<PortableText value={content} />
-				<CTAList ctas={ctas} />
+		<Section {...props}>
+			<div className="wp-row grid! grid-cols-1 lg:grid-cols-12">
+				<div className="lg:col-span-10">
+					<p className="page-lead whitespace-pre-line">{text}</p>
+				</div>
+				{link ? (
+					<div className="flex flex-col items-start justify-end lg:col-span-2 lg:items-end">
+						<CMSLink link={link as ResolvedLink} />
+					</div>
+				) : null}
 			</div>
-		</Module>
+		</Section>
 	)
 }

@@ -1,58 +1,73 @@
-import { PortableText } from 'next-sanity'
-import { cn, toneClassName } from '@/lib/utils'
-import { Module } from '@/modules'
-import CustomHTML from '@/modules/custom-html'
+import type { ModuleBaseProps } from '@/modules'
 import type { ProjectIntro } from '@/sanity/types'
-import Img from '@/ui/img'
-import ProjectSection, { ProjectImage } from '@/ui/project-section'
+import { imageSizes, Media } from '@/ui/media'
+import RichText from '@/ui/rich-text'
+import { Section, SideLabel } from '@/ui/section'
 
-export default function ({
+/** Project image, cropped to 16:9 as on achtender.com. */
+export const ProjectImage = ({
+	image,
+	size = imageSizes.half,
+}: {
+	image: any
+	size?: string
+}) => (
+	<Media
+		image={image}
+		className="self-start overflow-hidden bg-muted"
+		imgClassName="aspect-video w-full object-cover"
+		size={size}
+	/>
+)
+
+/** Label in the first column, content in the other eleven (layout of the project pages). */
+export function ProjectSection({
 	label,
+	children,
+	...props
+}: {
+	label: React.ReactNode
+	children: React.ReactNode
+} & Omit<ModuleBaseProps, 'context'>) {
+	return (
+		<Section {...props}>
+			<div className="wp-row grid! grid-cols-1 lg:grid-cols-12">
+				<div className="lg:col-span-1">{label}</div>
+				<div className="grid min-w-0 gap-6 lg:col-span-11">{children}</div>
+			</div>
+		</Section>
+	)
+}
+
+export default function ProjectIntroModule({
+	label,
+	imageOne,
 	heading,
 	content,
-	imageOne,
 	imageTwo,
 	imageThree,
-	tone,
+	context: _context,
 	...props
-}: ProjectIntro) {
+}: Omit<ProjectIntro, '_type'> & ModuleBaseProps) {
 	return (
-		<Module className={cn('py-16 md:py-20', toneClassName(tone))} {...props}>
-			<ProjectSection label={label || 'Details'}>
-				<div className="page-pattern-grid-reverse">
-					{imageOne ? <ProjectImage image={imageOne} /> : <div />}
-					<div className="flex flex-col gap-6">
-						{heading && <h2 className="h3">{heading}</h2>}
-						<div className="prose">
-							<PortableText
-								value={content ?? []}
-								components={{
-									types: {
-										image: ({ value }) => (
-											<figure>
-												<Img
-													className="w-full"
-													image={value}
-													width={1000}
-													alt={value.alt ?? ''}
-												/>
-											</figure>
-										),
-										'custom-html': ({ value }) => <CustomHTML {...value} />,
-									},
-								}}
-							/>
-						</div>
-					</div>
+		<ProjectSection
+			label={<SideLabel uppercase={false}>{label || 'Details'}</SideLabel>}
+			{...props}
+		>
+			<div className="page-pattern-grid-reverse">
+				{imageOne?.asset ? <ProjectImage image={imageOne} /> : <div />}
+				<div className="flex flex-col gap-6">
+					{heading ? <h2 className="page-h2-small">{heading}</h2> : null}
+					<RichText value={content} />
 				</div>
+			</div>
 
-				{(imageTwo || imageThree) && (
-					<div className="page-pattern-grid">
-						{imageTwo ? <ProjectImage image={imageTwo} /> : <div />}
-						{imageThree ? <ProjectImage image={imageThree} /> : <div />}
-					</div>
-				)}
-			</ProjectSection>
-		</Module>
+			{imageTwo?.asset || imageThree?.asset ? (
+				<div className="page-pattern-grid">
+					{imageTwo?.asset ? <ProjectImage image={imageTwo} /> : <div />}
+					{imageThree?.asset ? <ProjectImage image={imageThree} /> : <div />}
+				</div>
+			) : null}
+		</ProjectSection>
 	)
 }

@@ -27,6 +27,14 @@ export default defineType({
 			group: 'content',
 		}),
 		defineField({
+			name: 'showProjectCta',
+			title: 'Projektanfrage über dem Fußbereich zeigen',
+			description: 'Der schwarze Abschnitt „Bereit für den nächsten Schritt?“ am Seitenende.',
+			type: 'boolean',
+			initialValue: true,
+			group: 'content',
+		}),
+		defineField({
 			name: 'markdown',
 			type: 'code',
 			description:

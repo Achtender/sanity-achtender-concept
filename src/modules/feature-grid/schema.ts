@@ -1,93 +1,33 @@
 import { defineArrayMember, defineField } from 'sanity'
-import { TfiLayoutGrid2Thumb } from 'react-icons/tfi'
-import { count } from '@/lib/utils'
+import { ThLargeIcon } from '@sanity/icons/ThLarge'
 import defineModule from '@/sanity/schemaTypes/fragments/define-module'
+import { count } from '@/lib/utils'
+import {
+	headingField,
+	imageField,
+	linkField,
+	toneField,
+} from '@/sanity/schemaTypes/fragments/fields'
 
 export default defineModule({
 	name: 'feature-grid',
-	title: 'Feature grid',
+	title: 'Kachelraster',
 	type: 'object',
-	icon: TfiLayoutGrid2Thumb,
-	groups: [
-		{ name: 'content', default: true },
-		{ name: 'items' },
-		{ name: 'options' },
-	],
+	icon: ThLargeIcon,
+	groups: [{ name: 'content', default: true }, { name: 'options' }],
 	fields: [
-		defineField({
-			name: 'heading',
-			type: 'string',
-			group: 'content',
-		}),
-		defineField({
-			name: 'intro',
-			type: 'text',
-			rows: 3,
-			group: 'content',
-		}),
-		defineField({
-			name: 'items',
-			type: 'array',
-			of: [
-				defineArrayMember({
-					name: 'item',
-					type: 'object',
-					fields: [
-						defineField({
-							name: 'title',
-							type: 'string',
-							validation: (Rule) => Rule.required(),
-						}),
-						defineField({
-							name: 'badge',
-							type: 'string',
-							description: 'e.g. “Auf Anfrage”',
-						}),
-						defineField({
-							name: 'image',
-							type: 'image',
-							options: {
-								hotspot: true,
-								metadata: ['lqip'],
-							},
-							fields: [
-								defineField({
-									name: 'alt',
-									type: 'string',
-								}),
-							],
-						}),
-						defineField({
-							name: 'text',
-							type: 'text',
-							rows: 4,
-						}),
-						defineField({
-							name: 'cta',
-							title: 'Call-to-action',
-							type: 'cta',
-						}),
-					],
-					preview: {
-						select: {
-							title: 'title',
-							subtitle: 'badge',
-							media: 'image',
-						},
-					},
-				}),
-			],
-			group: 'items',
-		}),
+		headingField({ group: 'content' }),
+		defineField({ name: 'intro', title: 'Einleitung', type: 'text', rows: 3, group: 'content' }),
 		defineField({
 			name: 'style',
+			title: 'Stil',
+			description: 'Bildkarten zeigen das Bild der Kachel; die ganze Karte ist klickbar.',
 			type: 'string',
 			options: {
-				layout: 'radio',
 				list: [
-					{ title: 'Plain', value: 'plain' },
-					{ title: 'Cards with lines', value: 'cards' },
-					{ title: 'Image cards', value: 'imageCards' },
+					{ title: 'Schlicht', value: 'plain' },
+					{ title: 'Karten mit Linien', value: 'cards' },
+					{ title: 'Bildkarten', value: 'imageCards' },
 				],
 			},
 			initialValue: 'plain',
@@ -95,38 +35,53 @@ export default defineModule({
 		}),
 		defineField({
 			name: 'columns',
+			title: 'Spalten',
 			type: 'string',
-			options: {
-				layout: 'radio',
-				list: ['2', '3'],
-			},
+			options: { list: ['2', '3'], layout: 'radio' },
 			initialValue: '3',
 			group: 'options',
 		}),
 		defineField({
-			name: 'tone',
-			type: 'string',
-			options: {
-				layout: 'radio',
-				list: [
-					{ title: 'White', value: 'none' },
-					{ title: 'Cream', value: 'cream' },
-					{ title: 'Mint', value: 'mint' },
-					{ title: 'Dark', value: 'dark' },
-				],
-			},
-			initialValue: 'none',
-			group: 'options',
+			name: 'items',
+			title: 'Kacheln',
+			type: 'array',
+			of: [
+				defineArrayMember({
+					name: 'item',
+					title: 'Kachel',
+					type: 'object',
+					fields: [
+						defineField({
+							name: 'title',
+							title: 'Titel',
+							type: 'string',
+							validation: (Rule) => Rule.required(),
+						}),
+						defineField({
+							name: 'badge',
+							title: 'Badge',
+							description: 'Z. B. „Auf Anfrage“',
+							type: 'string',
+						}),
+						imageField({
+							description: 'Nur für Bildkarten. Ohne Bild bleibt die Karte textbasiert.',
+						}),
+						defineField({ name: 'text', title: 'Text', type: 'text', rows: 4 }),
+						linkField(),
+					],
+					preview: { select: { title: 'title', subtitle: 'text', media: 'image' } },
+				}),
+			],
+			validation: (Rule) => Rule.min(1),
+			group: 'content',
 		}),
+		toneField(['none', 'cream', 'mint']),
 	],
 	preview: {
-		select: {
-			heading: 'heading',
-			items: 'items',
-		},
+		select: { heading: 'heading', items: 'items' },
 		prepare: ({ heading, items }) => ({
-			title: heading || 'Feature grid',
-			subtitle: count(items, 'item'),
+			title: heading || count(items, 'Kachel', 'Kacheln'),
+			subtitle: 'Kachelraster',
 		}),
 	},
 })

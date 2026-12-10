@@ -1,42 +1,35 @@
-﻿import { defineField } from 'sanity'
-import { UlistIcon } from '@sanity/icons/Ulist'
-import { count, getBlockText } from '@/lib/utils'
+import { defineField } from 'sanity'
+import { LinkIcon } from '@sanity/icons/Link'
 import defineModule from '@/sanity/schemaTypes/fragments/define-module'
+import { headingField, linksField, toneField } from '@/sanity/schemaTypes/fragments/fields'
 
 export default defineModule({
 	name: 'link-list',
-	title: 'Link list',
+	title: 'Linkliste',
 	type: 'object',
-	icon: UlistIcon,
-	groups: [{ name: 'content', default: true }],
+	icon: LinkIcon,
+	groups: [{ name: 'content', default: true }, { name: 'options' }],
 	fields: [
 		defineField({
-			name: 'eyebrow',
+			name: 'layout',
+			title: 'Aufteilung',
 			type: 'string',
+			options: {
+				list: [
+					{ title: 'Überschrift oben, Links im Raster', value: 'grid' },
+					{ title: 'Kleines Label links, Links untereinander', value: 'sideLabel' },
+				],
+			},
+			initialValue: 'grid',
 			group: 'content',
 		}),
-		defineField({
-			name: 'intro',
-			type: 'array',
-			of: [{ type: 'block' }],
-			group: 'content',
-		}),
-		defineField({
-			name: 'links',
-			type: 'array',
-			of: [{ type: 'link' }],
-			validation: (Rule) => Rule.min(1),
-			group: 'content',
-		}),
+		headingField({ group: 'content' }),
+		defineField({ name: 'intro', title: 'Einleitung', type: 'text', rows: 3, group: 'content' }),
+		linksField({ group: 'content' }),
+		toneField(['none', 'cream', 'mint']),
 	],
 	preview: {
-		select: {
-			intro: 'intro',
-			links: 'links',
-		},
-		prepare: ({ intro, links }) => ({
-			title: getBlockText(intro),
-			subtitle: `Link list (${count(links, 'link')})`,
-		}),
+		select: { title: 'heading' },
+		prepare: ({ title }) => ({ title: title || 'Links', subtitle: 'Linkliste' }),
 	},
 })

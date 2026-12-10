@@ -1,92 +1,32 @@
 ﻿import { groq } from 'next-sanity'
-import { BREADCRUMBS_QUERY } from '@/modules/breadcrumbs/query'
-import { CARD_LIST_QUERY } from '@/modules/card-list/query'
-import { CONTACT_LIST_QUERY } from '@/modules/contact-list/query'
-import { EVENT_CARD_QUERY } from '@/modules/event-card/query'
-import { FEATURE_GRID_QUERY } from '@/modules/feature-grid/query'
-import { FORM_MODULE_QUERY } from '@/modules/form-module/query'
-import { IMAGE_GALLERY_QUERY } from '@/modules/image-gallery/query'
-import { LINK_LIST_MODULE_QUERY } from '@/modules/link-list/query'
-import { LOGO_LIST_QUERY } from '@/modules/logo-list/query'
-import { PERSON_LIST_QUERY } from '@/modules/person-list/query'
-import { PRICING_QUERY } from '@/modules/pricing/query'
-import { PROJECT_REVEAL_QUERY } from '@/modules/project-reveal/query'
-import { PROSE_QUERY } from '@/modules/prose/query'
-import { QUOTE_LIST_QUERY } from '@/modules/quote-list/query'
-import { SHOWCASE_CARDS_QUERY } from '@/modules/showcase-cards/query'
-import { TABBED_CONTENT_QUERY } from '@/modules/tabbed-content/query'
-import { TEXT_SECTION_QUERY } from '@/modules/text-section/query'
 import type { SITE_QUERY_RESULT } from '@/sanity/types'
-import { LINK_QUERY } from './fragments'
+import { DOC_PATH_QUERY, LINK_QUERY, MODULES_QUERY } from './fragments'
 import { sanityFetch, type DynamicFetchOptions } from './live'
 
 /* fragments */
 
-export { LINK_QUERY }
+export { DOC_PATH_QUERY, LINK_QUERY, MODULES_QUERY }
 
 // @sanity-typegen-ignore
 const NAVIGATION_QUERY = groq`
-	...,
-	items[]{
-		${LINK_QUERY},
-		defined(link) => { link{ ${LINK_QUERY} } },
-		defined(links[]) => { links[]{ ${LINK_QUERY} } },
-		_type == 'megamenu' => {
-			defined(link) => { link{ ${LINK_QUERY} } },
-			items[]{
-				...,
-				_type == 'link' => { ${LINK_QUERY} },
-				_type == 'link.list' => {
-					defined(link) => { link{ ${LINK_QUERY} } },
-					links[]{ ${LINK_QUERY} }
-				},
-				_type == 'link.card' => {
-					defined(link) => { link{ ${LINK_QUERY} } },
-					image{
-						...,
-						asset->{
-							...,
-							metadata
-						}
-					}
-				}
-			}
-		}
-	}
-`
-
-// @sanity-typegen-ignore
-const SIDEBAR_QUERY = groq`
-	...,
-	modules[]{
-		...,
-		_type == 'callout' => {
-			ctas[]{
-				...,
-				link{ ${LINK_QUERY} }
-			}
-		}
-	}
+	title,
+	items[]{ ${LINK_QUERY} }
 `
 
 const SITE_QUERY = groq`*[_type == 'site'][0]{
 	...,
-	announcement->{
-		...,
-		ctas[]{
-			...,
-			link{ ${LINK_QUERY} }
-		}
-	},
 	header->{ ${NAVIGATION_QUERY} },
 	menu->{ ${NAVIGATION_QUERY} },
-	ctas[]{
-		...,
-		link{ ${LINK_QUERY} }
-	},
+	menuCta{ ${LINK_QUERY} },
 	footer->{ ${NAVIGATION_QUERY} },
 	bottom->{ ${NAVIGATION_QUERY} },
 	social->{ ${NAVIGATION_QUERY} },
+	newsletterForm->,
+	projectCta{
+		...,
+		link{ ${LINK_QUERY} }
+	},
+	projectBadgeLink{ ${LINK_QUERY} },
 }`
 
 export const GLOBAL_MODULE_EXCLUDE_QUERY = groq`
@@ -101,80 +41,34 @@ export const GLOBAL_MODULE_PATH_QUERY = groq`
 	&& ${GLOBAL_MODULE_EXCLUDE_QUERY}
 `
 
+/** Fields of a post card (see `ui/cards/post-card.tsx`). */
 // @sanity-typegen-ignore
-export const BLOG_POST_FRAGMENT_QUERY = groq`
-	'readTime': length(string::split(pt::text(content), ' ')) / 200,
-	category->{
-		title,
-		slug
-	},
-	author->{
-		name,
-		title,
-		enableSchema,
-		'description': pt::text(content),
-		image{
-			...,
-			asset->
-		}
-	}
-`
-
-// Only the fields post previews render; previews are passed to client
-// components, so everything here is serialized into the page payload
-// @sanity-typegen-ignore
-export const BLOG_POST_PREVIEW_QUERY = groq`
+export const POST_CARD_QUERY = groq`
 	_id,
-	_type,
 	title,
 	publishDate,
-	'slug': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current,
-	metadata{
-		slug,
-		description,
-		image{
-			...,
-			asset->{ _id, url, metadata{ lqip } }
-		}
-	},
-	category->{
-		title,
-		slug
-	},
-	author->{
-		name,
-		image{
-			...,
-			asset->{ _id, url, metadata{ lqip } }
-		}
-	}
+	heroImage,
+	'href': '/aktuelles/' + coalesce(category->slug.current, 'blog') + '/' + metadata.slug.current + '/',
+	'words': length(string::split(pt::text(content), ' '))
+`
+
+/** Fields of a project card (see `ui/cards/project-card.tsx`). */
+// @sanity-typegen-ignore
+export const PROJECT_CARD_QUERY = groq`
+	_id,
+	title,
+	coverImage,
+	'href': '/referenzen/' + metadata.slug.current + '/',
+	'tags': tags[]->title
 `
 
 // @sanity-typegen-ignore
-export const MODULES_QUERY = groq`
-	...,
-	ctas[]{
-		...,
-		link{ ${LINK_QUERY} }
-	},
-	sidebar{ ${SIDEBAR_QUERY} },
-	${FORM_MODULE_QUERY},
-	${BREADCRUMBS_QUERY},
-	${CARD_LIST_QUERY},
-	${CONTACT_LIST_QUERY},
-	${EVENT_CARD_QUERY},
-	${FEATURE_GRID_QUERY},
-	${IMAGE_GALLERY_QUERY},
-	${LINK_LIST_MODULE_QUERY},
-	${LOGO_LIST_QUERY},
-	${PERSON_LIST_QUERY},
-	${PRICING_QUERY},
-	${PROJECT_REVEAL_QUERY},
-	${PROSE_QUERY},
-	${QUOTE_LIST_QUERY},
-	${SHOWCASE_CARDS_QUERY},
-	${TABBED_CONTENT_QUERY},
-	${TEXT_SECTION_QUERY},
+export const CUSTOMER_TILE_QUERY = groq`
+	_id,
+	name,
+	location,
+	url,
+	logo
 `
 
 /* queries */
@@ -184,3 +78,9 @@ export async function getSite({ perspective, stega }: DynamicFetchOptions) {
 	const { data } = await sanityFetch({ query: SITE_QUERY, perspective, stega })
 	return data as SITE_QUERY_RESULT
 }
+
+export type Site = NonNullable<SITE_QUERY_RESULT>
+
+/** Minutes needed to read a text at roughly 200 words per minute. */
+export const readingTime = (words?: number | null) =>
+	words ? Math.max(1, Math.round(words / 200)) : null

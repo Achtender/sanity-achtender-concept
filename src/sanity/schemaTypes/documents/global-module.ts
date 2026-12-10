@@ -43,16 +43,12 @@ export default defineType({
 			fieldset: 'path',
 		}),
 		defineField({
-			...modules({
-				of: [{ type: 'blog-post-content' }],
-			}),
+			...modules(),
 			name: 'before',
 			description: 'Added before all page modules',
 		}),
 		defineField({
-			...modules({
-				of: [{ type: 'blog-post-content' }],
-			}),
+			...modules(),
 			name: 'after',
 			description: 'Added after all page modules',
 		}),

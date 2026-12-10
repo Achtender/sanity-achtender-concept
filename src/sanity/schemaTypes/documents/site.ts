@@ -1,17 +1,21 @@
 import { defineField, defineType } from 'sanity'
+import { linkField, richTextField } from '../fragments/fields'
 
+/** Company data, navigation and defaults that are reused across the site. */
 export default defineType({
 	name: 'site',
-	title: 'Site',
+	title: 'Website-Einstellungen',
 	type: 'document',
 	groups: [
-		{ name: 'branding', default: true },
-		{ name: 'navigation' },
-		{ name: 'info' },
+		{ name: 'contact', title: 'Kontakt', default: true },
+		{ name: 'navigation', title: 'Navigation' },
+		{ name: 'projectCta', title: 'Projektanfrage' },
+		{ name: 'branding', title: 'Branding' },
 	],
 	fields: [
 		defineField({
 			name: 'title',
+			title: 'Titel der Website',
 			type: 'string',
 			validation: (Rule) => Rule.required(),
 			group: 'branding',
@@ -23,95 +27,108 @@ export default defineType({
 		}),
 		defineField({
 			name: 'ogimage',
-			title: 'OpenGraph image (global)',
-			description: 'Used for social sharing previews',
+			title: 'Vorschaubild für soziale Medien',
 			type: 'image',
-			options: {
-				hotspot: true,
-			},
+			options: { hotspot: true },
 			group: 'branding',
 		}),
+
 		defineField({
-			name: 'announcement',
-			type: 'reference',
-			to: [{ type: 'announcement' }],
-			group: 'navigation',
+			name: 'companyName',
+			title: 'Firmenname',
+			type: 'string',
+			initialValue: 'Achtender GmbH',
+			group: 'contact',
 		}),
+		defineField({ name: 'street', title: 'Straße', type: 'string', group: 'contact' }),
+		defineField({ name: 'postalCode', title: 'PLZ', type: 'string', group: 'contact' }),
+		defineField({ name: 'city', title: 'Ort', type: 'string', group: 'contact' }),
+		defineField({
+			name: 'phone',
+			title: 'Telefon (Anzeige)',
+			description: 'Z. B. 07171 876 22 99',
+			type: 'string',
+			group: 'contact',
+		}),
+		defineField({ name: 'email', title: 'E-Mail', type: 'string', group: 'contact' }),
+
 		defineField({
 			name: 'header',
-			title: 'Header navigation (primary)',
+			title: 'Hauptnavigation',
+			description: 'Links in der Kopfzeile (große Bildschirme).',
 			type: 'reference',
 			to: [{ type: 'navigation' }],
 			group: 'navigation',
 		}),
 		defineField({
 			name: 'menu',
-			title: 'Header menu (secondary)',
-			description: 'Shown in the header menu panel below the primary links.',
+			title: 'Menü',
+			description: 'Weitere Links im aufklappbaren Menü.',
 			type: 'reference',
 			to: [{ type: 'navigation' }],
 			group: 'navigation',
 		}),
-		defineField({
-			name: 'ctas',
-			title: 'Call-to-actions',
-			type: 'array',
-			of: [{ type: 'cta' }],
+		linkField({
+			name: 'menuCta',
+			title: 'Link unten im Menü',
 			group: 'navigation',
 		}),
 		defineField({
 			name: 'footer',
+			title: 'Navigation im Fußbereich',
 			type: 'reference',
 			to: [{ type: 'navigation' }],
 			group: 'navigation',
 		}),
 		defineField({
 			name: 'bottom',
+			title: 'Rechtliches',
 			type: 'reference',
 			to: [{ type: 'navigation' }],
 			group: 'navigation',
 		}),
 		defineField({
 			name: 'social',
+			title: 'Social Media',
 			type: 'reference',
 			to: [{ type: 'navigation' }],
 			group: 'navigation',
 		}),
 		defineField({
-			name: 'copyright',
-			type: 'array',
-			of: [
-				{
-					type: 'block',
-					styles: [{ title: 'Normal', value: 'normal' }],
-					lists: [],
-				},
+			name: 'newsletterForm',
+			title: 'Newsletter-Formular',
+			description:
+				'Formular für die Newsletteranmeldung im Fußbereich: optionaler Text, E-Mail-Feld und optionale Themenauswahl.',
+			type: 'reference',
+			to: [{ type: 'form' }],
+			group: 'navigation',
+		}),
+
+		defineField({
+			name: 'projectCta',
+			title: 'Abschnitt „Bereit für den nächsten Schritt?“',
+			description:
+				'Standardinhalte des schwarzen Abschnitts am Seitenende und von Projektanfrage-Abschnitten.',
+			type: 'object',
+			fields: [
+				defineField({
+					name: 'heading',
+					title: 'Überschrift',
+					type: 'string',
+					initialValue: 'Bereit für den nächsten Schritt?',
+				}),
+				richTextField({ name: 'text', variant: 'simple' }),
+				linkField(),
 			],
-			group: 'info',
+			group: 'projectCta',
 		}),
-		defineField({
-			name: 'email',
-			title: 'Email',
-			type: 'string',
-			group: 'info',
-		}),
-		defineField({
-			name: 'phone',
-			title: 'Phone',
-			type: 'string',
-			group: 'info',
-		}),
-		defineField({
-			name: 'address',
-			title: 'Address',
-			type: 'text',
-			rows: 3,
-			group: 'info',
+		linkField({
+			name: 'projectBadgeLink',
+			title: 'Ziel des runden „Projekt starten“-Buttons',
+			group: 'projectCta',
 		}),
 	],
 	preview: {
-		prepare: () => ({
-			title: 'Site',
-		}),
+		prepare: () => ({ title: 'Website-Einstellungen' }),
 	},
 })

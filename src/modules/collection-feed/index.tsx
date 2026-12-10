@@ -1,203 +1,288 @@
-﻿import { groq, PortableText } from 'next-sanity'
-import { ROUTES } from '@/lib/env'
+import { groq, stegaClean } from 'next-sanity'
 import { cn } from '@/lib/utils'
-import { Module } from '@/modules'
+import type { ModuleBaseProps } from '@/modules'
 import { sanityFetch, type DynamicFetchOptions } from '@/sanity/lib/live'
-import { BLOG_POST_PREVIEW_QUERY } from '@/sanity/lib/queries'
+import {
+	CUSTOMER_TILE_QUERY,
+	POST_CARD_QUERY,
+	PROJECT_CARD_QUERY,
+	readingTime,
+} from '@/sanity/lib/queries'
 import type { CollectionFeed } from '@/sanity/types'
-import PostPreview from '@/ui/blog/post-preview'
-import CTAList from '@/ui/cta-list'
-import Eyebrow from '@/ui/eyebrow'
-import Img from '@/ui/img'
-import Link from 'next/link'
+import { CustomerTile, type CustomerTileData } from '@/ui/cards/customer-tile'
+import { PostCard, type PostCardData } from '@/ui/cards/post-card'
+import { PostCarousel } from '@/ui/cards/post-carousel'
+import { ProjectCard, type ProjectCardData } from '@/ui/cards/project-card'
+import { ShuffleList } from '@/ui/cards/shuffle-list'
+import { CMSLink, type ResolvedLink } from '@/ui/cms-link'
+import { Section, SideLabel } from '@/ui/section'
 
-type Props = CollectionFeed & DynamicFetchOptions & { _key?: string }
+type Props = Omit<CollectionFeed, '_type'> & ModuleBaseProps & DynamicFetchOptions
 
-export default async function ({
-	eyebrow,
-	intro,
-	source = 'project',
-	limit = 6,
-	layout = 'grid',
-	ctas,
-	perspective,
-	stega,
-	_key,
-	...props
-}: Props) {
-	const items = await getItems({ source, limit, perspective, stega })
+const refs = (items?: { _ref?: string }[] | null) =>
+	(items ?? []).map((item) => item._ref).filter((id): id is string => Boolean(id))
+
+export default async function CollectionFeedModule(props: Props) {
+	const {
+		headingStyle,
+		heading,
+		link,
+		tone,
+		_key,
+		_type,
+		attributes,
+		perspective,
+		stega,
+	} = props
+	const moduleProps = { _key, _type, attributes }
+
+	const content = await renderFeed(props, { perspective, stega })
+	if (!content) return null
+
+	const style = stegaClean(headingStyle) ?? 'label'
+	const resolvedLink = link as ResolvedLink | undefined
+	const isGenericMoreLink = resolvedLink?.label?.trim().toLowerCase() === 'mehr'
+	const moreLink = resolvedLink ? (
+		<CMSLink link={resolvedLink}>
+			{isGenericMoreLink && heading ? (
+				<>
+					<span aria-hidden>{resolvedLink.label}</span>
+					<span className="sr-only">Alle ansehen: {heading}</span>
+				</>
+			) : (
+				resolvedLink.label
+			)}
+		</CMSLink>
+	) : null
+
+	if (style === 'label') {
+		return (
+			<Section tone={tone} {...moduleProps}>
+				<div className="wp-row grid! grid-cols-2 md:grid-cols-12">
+					<div className="col-span-2 flex flex-col gap-1 md:col-span-3 lg:col-span-2">
+						{heading ? <SideLabel>{heading}</SideLabel> : null}
+						{moreLink}
+					</div>
+					<div className="col-span-2 min-w-0 md:col-span-9 lg:col-span-10">{content}</div>
+				</div>
+			</Section>
+		)
+	}
 
 	return (
-		<Module className="section space-y-8" {...props}>
-			{(eyebrow || intro?.length) && (
-				<header className="prose">
-					<Eyebrow value={eyebrow} />
-					<PortableText value={intro ?? []} />
-				</header>
-			)}
-
-			{source === 'blog.post' ? (
-				<ul
-					className={cn(
-						layout === 'carousel'
-							? 'carousel carousel-scroll-buttons carousel-scroll-marker max-md:full-bleed gap-lh items-stretch pb-2 max-md:px-4 md:mask-r-from-[calc(100%-2rem)] md:pr-4'
-							: 'grid gap-8 md:grid-cols-2 lg:grid-cols-3',
-					)}
-					data-anchor-name={_key ? `--collection-feed-${_key}` : undefined}
-				>
-					{items?.map((post: any) => (
-						<PostPreview
-							className={layout === 'carousel' ? 'md:snap-start' : undefined}
-							post={post}
-							key={post._id}
-						/>
-					))}
-				</ul>
-			) : source === 'project' ? (
-				<ul
-					className={cn(
-						layout === 'carousel'
-							? 'carousel carousel-scroll-buttons max-md:full-bleed gap-8 pb-2 max-md:px-4 md:pr-4'
-							: 'grid gap-8 md:grid-cols-2 lg:grid-cols-3',
-					)}
-				>
-					{items?.map((project: any) => (
-						<li key={project._id}>
-							<Link
-								href={project.href}
-								className="group grid gap-3 no-underline"
-							>
-								<Img
-									className="aspect-video w-full object-cover transition-transform group-hover:scale-[1.01]"
-									image={project.coverImage}
-									width={600}
-									alt={project.coverImage?.alt ?? project.title ?? ''}
-								/>
-								<div>
-									<p className="h4">{project.title}</p>
-									{project.customer?.name && (
-										<p className="text-sm opacity-70">{project.customer.name}</p>
-									)}
-									{project.excerpt && (
-										<p className="mt-2 text-sm opacity-80 line-clamp-3">
-											{project.excerpt}
-										</p>
-									)}
-								</div>
-							</Link>
-						</li>
-					))}
-				</ul>
-			) : (
-				<ul
-					className={cn(
-						layout === 'carousel'
-							? 'carousel carousel-scroll-buttons max-md:full-bleed items-center gap-8 pb-2 max-md:px-4'
-							: 'flex flex-wrap items-center justify-center gap-x-10 gap-y-6',
-					)}
-				>
-					{items?.map((customer: any) => {
-						const content = (
-							<Img
-								className="h-12 w-[160px] object-contain"
-								image={customer.logo}
-								width={200}
-								alt={customer.logo?.alt ?? customer.name ?? ''}
-							/>
-						)
-						return (
-							<li key={customer._id}>
-								{customer.url ? (
-									<a
-										href={customer.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										title={customer.name}
-									>
-										{content}
-									</a>
-								) : (
-									<span title={customer.name}>{content}</span>
-								)}
-							</li>
-						)
-					})}
-				</ul>
-			)}
-
-			<CTAList ctas={ctas} />
-		</Module>
+		<Section tone={tone} {...moduleProps}>
+			{style === 'heading' && (heading || moreLink) ? (
+				<div className="wp-row">
+					<div className="flex flex-col items-baseline justify-between gap-4 md:flex-row">
+						{heading ? <h2 className="page-h2-balance">{heading}</h2> : null}
+						{moreLink}
+					</div>
+				</div>
+			) : null}
+			<div className="wp-row">
+				{content}
+				{style === 'none' && moreLink ? <div>{moreLink}</div> : null}
+			</div>
+		</Section>
 	)
 }
 
-async function getItems({
-	source,
+async function renderFeed(
+	props: Props,
+	options: DynamicFetchOptions,
+): Promise<React.ReactNode> {
+	const source = stegaClean(props.source) ?? 'projects'
+	const populateBy = stegaClean(props.populateBy) ?? 'latest'
+	const isSelection = populateBy === 'selection'
+	const limit = props.limit ?? null
+
+	// A random selection needs all candidates, the list picks `limit` of them in the browser.
+	const shuffle = Boolean(props.shuffle) && !isSelection && source !== 'posts'
+	const queryLimit = shuffle ? null : limit
+
+	if (source === 'projects') {
+		const projects = await getProjects({
+			ids: isSelection ? refs(props.selectedProjects) : null,
+			limit: queryLimit,
+			...options,
+		})
+		if (!projects.length) return null
+
+		return (
+			<ShuffleList className="page-pattern-grid" limit={limit} shuffle={shuffle}>
+				{projects.map((project) => (
+					<ProjectCard key={project._id} project={project} />
+				))}
+			</ShuffleList>
+		)
+	}
+
+	if (source === 'customers') {
+		const customers = await getCustomers({
+			ids: isSelection ? refs(props.selectedCustomers) : null,
+			featured: populateBy === 'featured',
+			limit: queryLimit,
+			...options,
+		})
+		if (!customers.length) return null
+
+		return (
+			<ShuffleList
+				className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4"
+				limit={limit}
+				shuffle={shuffle}
+			>
+				{customers.map((customer) => (
+					<CustomerTile key={customer._id} customer={customer} />
+				))}
+			</ShuffleList>
+		)
+	}
+
+	// posts
+	const posts = await getPosts({
+		ids: isSelection ? refs(props.selectedPosts) : null,
+		categories: populateBy === 'latest' ? refs(props.categories) : null,
+		limit,
+		...options,
+	})
+	if (!posts.length) return null
+
+	const headingStyle = stegaClean(props.headingStyle) ?? 'label'
+	const headingLevel = headingStyle === 'none' ? 'h2' : 'h3'
+	const layout = stegaClean(props.layout) ?? 'grid'
+	const aspect = stegaClean(props.imageAspect)
+
+	if (layout === 'carousel') {
+		const wide = headingStyle !== 'label'
+		return (
+			<PostCarousel
+				label={props.heading ?? undefined}
+				itemClassName={cn('sm:basis-1/2', wide ? 'md:basis-1/3' : 'lg:basis-1/3')}
+				items={posts.map((post) => (
+					<PostCard
+						key={post._id}
+						post={post}
+						aspect={aspect}
+						headingLevel={headingLevel}
+					/>
+				))}
+			/>
+		)
+	}
+
+	const [first, ...rest] = posts
+	const featured = layout === 'featured'
+
+	return (
+		<ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+			{(featured ? [first] : []).map((post) => (
+				<li key={post._id} className="sm:col-span-2 lg:col-span-3">
+					<PostCard post={post} aspect={aspect} featured headingLevel={headingLevel} />
+				</li>
+			))}
+			{(featured ? rest : posts).map((post) => (
+				<li key={post._id}>
+					<PostCard post={post} aspect={aspect} headingLevel={headingLevel} />
+				</li>
+			))}
+		</ul>
+	)
+}
+
+/** Keeps the order of a manual selection. */
+const inOrder = <T extends { _id: string }>(docs: T[], ids?: string[] | null) =>
+	ids?.length
+		? ids.map((id) => docs.find((doc) => doc._id === id)).filter((doc): doc is T => !!doc)
+		: docs
+
+/** Number of items to fetch: all of a selection, otherwise the limit. */
+const maxItems = (ids?: string[] | null, limit?: number | null) =>
+	ids?.length || !limit ? 1000 : Math.floor(limit)
+
+/** Published projects in their manual order. */
+export async function getProjects({
+	ids,
+	limit,
+	perspective,
+	stega,
+}: { ids?: string[] | null; limit?: number | null } & DynamicFetchOptions) {
+	'use cache'
+	const { data } = await sanityFetch({
+		query: groq`*[_type == 'project' && (!defined($ids) || _id in $ids)]
+			|order(coalesce(order, 999) asc, publishDate desc)[0...$limit]{
+				${PROJECT_CARD_QUERY}
+			}`,
+		params: { ids: ids?.length ? ids : null, limit: maxItems(ids, limit) },
+		perspective,
+		stega,
+	})
+	return inOrder((data ?? []) as ProjectCardData[], ids)
+}
+
+/** Customers in their manual order. */
+export async function getCustomers({
+	ids,
+	featured,
 	limit,
 	perspective,
 	stega,
 }: {
-	source: string
-	limit: number
+	ids?: string[] | null
+	featured?: boolean
+	limit?: number | null
 } & DynamicFetchOptions) {
 	'use cache'
-
-	if (source === 'project') {
-		const { data } = await sanityFetch({
-			query: PROJECT_FEED_QUERY,
-			params: { limit, projectDir: `/${ROUTES.projects}/` },
-			perspective,
-			stega,
-		})
-		return data as any[]
-	}
-
-	if (source === 'customer') {
-		const { data } = await sanityFetch({
-			query: CUSTOMER_FEED_QUERY,
-			params: { limit },
-			perspective,
-			stega,
-		})
-		return data as any[]
-	}
-
 	const { data } = await sanityFetch({
-		query: BLOG_FEED_QUERY,
-		params: { limit },
+		query: groq`*[
+			_type == 'customer'
+			&& (!defined($ids) || _id in $ids)
+			&& (!$featured || featured == true)
+		]|order(coalesce(order, 999) asc, name asc)[0...$limit]{
+			${CUSTOMER_TILE_QUERY}
+		}`,
+		params: { ids: ids?.length ? ids : null, featured: Boolean(featured), limit: maxItems(ids, limit) },
 		perspective,
 		stega,
 	})
-	return data as any[]
+	return inOrder((data ?? []) as CustomerTileData[], ids)
 }
 
-const BLOG_FEED_QUERY = groq`
-	*[_type == 'blog.post']|order(publishDate desc)[0...$limit]{
-		${BLOG_POST_PREVIEW_QUERY}
-	}
-`
-
-const PROJECT_FEED_QUERY = groq`
-	*[_type == 'project']|order(publishDate desc, _createdAt desc)[0...$limit]{
-		_id,
-		title,
-		excerpt,
-		'href': $projectDir + metadata.slug.current,
-		coverImage{
-			...,
-			asset->
+/** Published posts, newest first. */
+export async function getPosts({
+	ids,
+	categories,
+	limit,
+	perspective,
+	stega,
+}: {
+	ids?: string[] | null
+	categories?: string[] | null
+	limit?: number | null
+} & DynamicFetchOptions) {
+	'use cache'
+	const { data } = await sanityFetch({
+		query: groq`*[
+			_type == 'blog.post'
+			&& defined(metadata.slug.current)
+			&& (!defined($ids) || _id in $ids)
+			&& (!defined($categories) || category._ref in $categories)
+		]|order(publishDate desc)[0...$limit]{
+			${POST_CARD_QUERY}
+		}`,
+		params: {
+			ids: ids?.length ? ids : null,
+			categories: categories?.length ? categories : null,
+			limit: maxItems(ids, limit),
 		},
-		customer->{ name }
-	}
-`
-
-const CUSTOMER_FEED_QUERY = groq`
-	*[_type == 'customer']|order(featured desc, name asc)[0...$limit]{
-		_id,
-		name,
-		url,
-		logo{
-			...,
-			asset->
-		}
-	}
-`
+		perspective,
+		stega,
+	})
+	return inOrder(
+		((data ?? []) as (PostCardData & { words?: number })[]).map((post) => ({
+			...post,
+			readingTime: readingTime(post.words),
+		})),
+		ids,
+	)
+}

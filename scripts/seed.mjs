@@ -1,10 +1,12 @@
 /**
  * Seeds the Sanity dataset with the Achtender content exported from the
- * Payload CMS (scripts/.data/*.json, written by scripts/dump-payload.mjs).
+ * Payload prototype (scripts/.data/*.json, written by scripts/dump-payload.mjs;
+ * forms.json from /api/forms).
  *
  * - Uploads every referenced Payload image to Sanity (cached in scripts/.cache/assets.json)
  * - Converts Payload Lexical rich text to Portable Text
- * - Maps Payload blocks to Sanity modules
+ * - Maps every Payload block 1:1 to the Sanity module with the same fields
+ * - Applies text corrections from the live site (TEXT_OVERRIDES)
  *
  * Usage: node scripts/seed.mjs
  */
@@ -33,16 +35,70 @@ const client = createClient({
 	useCdn: false,
 })
 
-const read = (name) => JSON.parse(fs.readFileSync(path.join(DATA, name), 'utf8'))
+const read = (name) =>
+	JSON.parse(fs.readFileSync(path.join(DATA, name), 'utf8').replace(/^﻿/, ''))
 const pages = read('pages.json')
 const projects = read('projects.json')
 const posts = read('posts.json')
 const categories = read('categories.json')
 const customers = read('customers.json')
 const tags = read('tags.json')
+const forms = read('forms.json')
 const header = read('global-header.json')
 const footer = read('global-footer.json')
 const settings = read('global-settings.json')
+
+/* -------------------------------------------------------------------------- */
+/* text corrections from the live site (achtender.com is the text reference)   */
+/* -------------------------------------------------------------------------- */
+
+/** Replacements inside any text. */
+const TEXT_OVERRIDES = [
+	// Home hero: the Payload source still contains a placeholder.
+	['kreativ, test', 'kreativ,'],
+]
+
+/** Whole values (labels, headings) that read differently on the live site. */
+const EXACT_OVERRIDES = {
+	'Alle Projekte ansehen': 'Mehr',
+	'Alle Kunden ansehen': 'Mehr',
+}
+
+/** Whole values that differ on one page only, keyed by Payload path. */
+const PAGE_OVERRIDES = {
+	'/': {
+		'Unsere Leistungen': 'Dabei helfen wir',
+		'Strategie & Beratung': 'Strategische Beratung & Konzeption',
+		'Werbeagentur entdecken': 'Zur Werbeagentur',
+		'Digitale Lösungen entdecken': 'Zu den digitalen Lösungen',
+		'Beratung entdecken': 'Zur strategischen Beratung',
+		'Linsen mit Spätzle – einfach gut!': 'Linsen mit Spätzle, oifach guad!',
+	},
+}
+
+/** Header link labels that differ on the live site, keyed by target path. */
+const HEADER_LABELS = {
+	'/strategie-beratung': 'Beratung & Konzeption',
+}
+
+/** Archive headings that differ on the live site (null: use the category title). */
+const ARCHIVE_TITLES = {
+	news: null,
+}
+
+/** Label of the link at the bottom of the menu on the live site. */
+const MENU_CTA_LABEL = 'Projekt starten'
+
+/** Overrides of the page that is being converted. */
+let pageOverrides = {}
+
+const fixText = (text) => {
+	if (typeof text !== 'string') return text
+	const trimmed = text.trim()
+	if (pageOverrides[trimmed]) return pageOverrides[trimmed]
+	if (EXACT_OVERRIDES[trimmed]) return EXACT_OVERRIDES[trimmed]
+	return TEXT_OVERRIDES.reduce((value, [from, to]) => value.replaceAll(from, to), text)
+}
 
 /* -------------------------------------------------------------------------- */
 /* helpers                                                                     */
@@ -68,6 +124,18 @@ const normPath = (value = '') => {
 
 const pageSlug = (page) =>
 	page.path === '/' ? 'index' : page.path.replace(/^\/+|\/+$/g, '')
+
+/** Drops undefined, null, empty strings and empty arrays. */
+const clean = (object) =>
+	Object.fromEntries(
+		Object.entries(object).filter(
+			([, value]) =>
+				value !== undefined &&
+				value !== null &&
+				value !== '' &&
+				!(Array.isArray(value) && value.length === 0),
+		),
+	)
 
 /* image uploads ------------------------------------------------------------ */
 
@@ -97,15 +165,11 @@ function schedule(fn) {
 	})
 }
 
-let cacheDirty = false
 function persistCache() {
-	if (!cacheDirty) return
 	fs.writeFileSync(CACHE_FILE, JSON.stringify(assetCache, null, 2))
-	cacheDirty = false
 }
 
-async function uploadImage(payloadImage) {
-	const source = payloadImage?.image?.url ? payloadImage.image : payloadImage
+async function uploadImage(source) {
 	if (!source?.url) return undefined
 	const filename = source.filename || source.url.split('/').pop()
 	if (assetCache[filename]) return assetCache[filename]
@@ -120,12 +184,12 @@ async function uploadImage(payloadImage) {
 			contentType: source.mimeType || res.headers.get('content-type') || undefined,
 		})
 		assetCache[filename] = asset._id
-		cacheDirty = true
 		persistCache()
 		return asset._id
 	})
 }
 
+/** Payload media → Sanity image (with focal point as hotspot). */
 async function image(payloadImage, altOverride) {
 	const source = payloadImage?.image?.url ? payloadImage.image : payloadImage
 	if (!source?.url) return undefined
@@ -136,35 +200,26 @@ async function image(payloadImage, altOverride) {
 		_key: key(),
 		asset: { _type: 'reference', _ref: assetId },
 	}
+	if (typeof source.focalX === 'number' && typeof source.focalY === 'number') {
+		value.hotspot = {
+			_type: 'sanity.imageHotspot',
+			x: source.focalX / 100,
+			y: source.focalY / 100,
+			width: 1,
+			height: 1,
+		}
+	}
 	const alt = altOverride ?? source.alt
 	if (alt) value.alt = alt
 	return value
 }
 
-async function localImage(filePath, filename, alt) {
-	const cacheKey = `local:${filename}`
-	if (assetCache[cacheKey]) {
-		return {
-			_type: 'image',
-			_key: key(),
-			asset: { _type: 'reference', _ref: assetCache[cacheKey] },
-			...(alt && { alt }),
-		}
-	}
-	const buffer = fs.readFileSync(filePath)
-	const asset = await client.assets.upload('image', buffer, {
-		filename,
-		contentType: 'image/png',
-	})
-	assetCache[cacheKey] = asset._id
-	cacheDirty = true
-	persistCache()
-	return {
-		_type: 'image',
-		_key: key(),
-		asset: { _type: 'reference', _ref: asset._id },
-		...(alt && { alt }),
-	}
+/** Image field (no `_key`, it is not an array member). */
+async function imageField(payloadImage, altOverride) {
+	const value = await image(payloadImage, altOverride)
+	if (!value) return undefined
+	const { _key, ...rest } = value
+	return rest
 }
 
 /* document ids ------------------------------------------------------------- */
@@ -174,46 +229,73 @@ const postId = (post) => `post-${post.slug}`
 const projectId = (project) => `project-${project.slug}`
 const categoryId = (category) => `category-${category.slug}`
 const tagId = (tag) => `tag-${tag.slug}`
-const personId = (name) => `person-${slugify(name)}`
+const customerId = (customer) => `customer-${slugify(customer.name)}`
+const formId = (form) => `form-${slugify(form.title)}`
 
 const PAGE_BY_ID = new Map(pages.map((page) => [page.id, pageId(page)]))
 const POST_BY_ID = new Map(posts.map((post) => [post.id, postId(post)]))
-const PROJECT_BY_ID = new Map(
-	projects.map((project) => [project.id, projectId(project)]),
-)
+const PROJECT_BY_ID = new Map(projects.map((project) => [project.id, projectId(project)]))
+const CATEGORY_BY_ID = new Map(categories.map((category) => [category.id, categoryId(category)]))
+const CUSTOMER_BY_ID = new Map(customers.map((customer) => [customer.id, customerId(customer)]))
+const FORM_BY_ID = new Map(forms.map((form) => [form.id, formId(form)]))
+
+/** Paths in Sanity differ for posts in the Linsen category (now below /aktuelles). */
+const postPathOf = (post) =>
+	`/aktuelles/${post.category?.slug ?? 'blog'}/${post.slug}`
 
 const PATH_TO_DOC = new Map()
 for (const page of pages) PATH_TO_DOC.set(normPath(page.path), pageId(page))
-for (const post of posts) PATH_TO_DOC.set(normPath(post.path), postId(post))
-for (const project of projects)
-	PATH_TO_DOC.set(normPath(project.path), projectId(project))
+for (const post of posts) {
+	PATH_TO_DOC.set(normPath(post.path), postId(post))
+	PATH_TO_DOC.set(normPath(postPathOf(post)), postId(post))
+}
+for (const project of projects) PATH_TO_DOC.set(normPath(project.path), projectId(project))
+
+/** Maps a Payload path to the Sanity path (posts moved below /aktuelles). */
+function sanityPath(url) {
+	const [pathname, rest = ''] = url.split(/(?=[?#])/)
+	const target = PATH_TO_DOC.get(normPath(pathname))
+	if (target?.startsWith('post-')) {
+		const post = posts.find((item) => postId(item) === target)
+		if (post) return `${postPathOf(post)}/${rest}`
+	}
+	return url
+}
+
+const refsOf = (items, map) =>
+	(items ?? [])
+		.map((item) => map.get(typeof item === 'object' ? item?.id : item))
+		.filter(Boolean)
+		.map((ref) => ({ _type: 'reference', _key: key(), _ref: ref }))
 
 /* links -------------------------------------------------------------------- */
 
-function linkFromPath(url, label) {
+function linkFromPath(url, label, newTab) {
 	if (!url) return undefined
 	if (/^(https?:|mailto:|tel:)/.test(url)) {
-		return { _type: 'link', type: 'external', label, external: url }
+		return clean({ _type: 'link', type: 'external', label, external: url, newTab })
 	}
 	const [beforeHash, hash] = url.split('#')
 	const [pathname, query] = beforeHash.split('?')
 	const target = PATH_TO_DOC.get(normPath(pathname))
 	if (target) {
-		return {
+		return clean({
 			_type: 'link',
 			type: 'internal',
 			label,
 			internal: { _type: 'reference', _ref: target },
-			...(hash && { params: `#${hash}` }),
-			...(query && !hash && { params: `?${query}` }),
-		}
+			params: hash ? `#${hash}` : query ? `?${query}` : undefined,
+			newTab,
+		})
 	}
-	return { _type: 'link', type: 'external', label, external: url }
+	return clean({ _type: 'link', type: 'external', label, external: url, newTab })
 }
 
+/** Payload `link` field → Sanity `link` object. */
 function toLink(payloadLink, labelOverride) {
 	if (!payloadLink) return undefined
-	const label = labelOverride ?? payloadLink.label ?? undefined
+	const label = fixText(labelOverride ?? payloadLink.label ?? undefined)
+	const newTab = payloadLink.newTab || undefined
 
 	if (payloadLink.type === 'reference' && payloadLink.reference?.value) {
 		const { relationTo, value } = payloadLink.reference
@@ -226,36 +308,40 @@ function toLink(payloadLink, labelOverride) {
 						? PROJECT_BY_ID.get(value.id)
 						: undefined
 		if (target) {
-			return {
+			return clean({
 				_type: 'link',
 				type: 'internal',
-				label: label ?? value.title,
+				label,
 				internal: { _type: 'reference', _ref: target },
-			}
+				newTab,
+			})
 		}
-		if (value.path) return linkFromPath(value.path, label ?? value.title)
+		if (value.path) return linkFromPath(value.path, label ?? value.title, newTab)
 		return undefined
+	}
+
+	if (payloadLink.type === 'file' && payloadLink.file?.url) {
+		return linkFromPath(
+			payloadLink.file.url.startsWith('http') ? payloadLink.file.url : BASE + payloadLink.file.url,
+			label,
+			newTab,
+		)
 	}
 
 	const url = payloadLink.url || payloadLink.reference?.value?.path
 	if (!url) return undefined
-
-	const resolved = linkFromPath(url, label)
-	if (resolved && !resolved.label) {
-		resolved.label =
-			payloadLink.reference?.value?.title ??
-			payloadLink.label ??
-			undefined
-	}
-	return resolved
+	return linkFromPath(url, label, newTab)
 }
 
-function toCta(payloadLink, theme = 'link') {
-	const link = toLink(payloadLink)
-	if (!link) return undefined
-	if (!link.label) link.label = payloadLink?.reference?.value?.title
-	return { _type: 'cta', _key: key(), link, theme }
+/** Array member variant of `toLink`. */
+const toLinkItem = (payloadLink, labelOverride) => {
+	const link = toLink(payloadLink, labelOverride)
+	return link ? { ...link, _key: key() } : undefined
 }
+
+/** Payload `linkArray` → array of Sanity links. */
+const toLinks = (rows) =>
+	(rows ?? []).map((row) => toLinkItem(row.link)).filter(Boolean)
 
 /* portable text ------------------------------------------------------------ */
 
@@ -263,579 +349,459 @@ const marksFromFormat = (format = 0) => {
 	const marks = []
 	if (format & 1) marks.push('strong')
 	if (format & 2) marks.push('em')
-	if (format & 4) marks.push('strike-through')
-	if (format & 8) marks.push('underline')
-	if (format & 16) marks.push('code')
 	return marks
 }
 
-function inlineNodes(children = [], inheritedFormat = 0, markDefs = []) {
+function inlineNodes(children = [], markDefs = []) {
 	const spans = []
 	for (const node of children) {
-		const format = node.format || inheritedFormat || 0
 		if (node.type === 'text') {
 			if (!node.text) continue
 			spans.push({
 				_type: 'span',
 				_key: key(),
-				text: node.text,
-				marks: marksFromFormat(format),
+				text: fixText(node.text),
+				marks: marksFromFormat(node.format || 0),
 			})
 		} else if (node.type === 'linebreak') {
 			spans.push({ _type: 'span', _key: key(), text: '\n', marks: [] })
-		} else if (node.type === 'link') {
-			const href = node.fields?.url || node.fields?.doc?.value?.path
-			if (href) {
-				const def = { _key: key(), _type: 'link', href }
+		} else if (node.type === 'link' || node.type === 'autolink') {
+			const raw = node.fields?.url || node.fields?.doc?.value?.path
+			const inner = inlineNodes(node.children, markDefs).spans
+			if (raw) {
+				const def = clean({
+					_key: key(),
+					_type: 'link',
+					href: sanityPath(raw),
+					blank: node.fields?.newTab || undefined,
+				})
 				markDefs.push(def)
-				spans.push(
-					...inlineNodes(node.children, format, markDefs).spans.map((span) => ({
-						...span,
-						marks: [...span.marks, def._key],
-					})),
-				)
+				spans.push(...inner.map((span) => ({ ...span, marks: [...span.marks, def._key] })))
 			} else {
-				spans.push(...inlineNodes(node.children, format, markDefs).spans)
+				spans.push(...inner)
 			}
+		} else if (node.children) {
+			spans.push(...inlineNodes(node.children, markDefs).spans)
 		}
 	}
 	return { spans, markDefs }
 }
 
 function block(style, children, markDefs = []) {
-	return {
-		_type: 'block',
-		_key: key(),
-		style,
-		markDefs,
-		children,
-	}
+	return { _type: 'block', _key: key(), style, markDefs, children }
 }
 
-function textBlock(text, style = 'normal') {
-	if (text === undefined || text === null || text === '') return []
-	const lines = String(text).split('\n')
-	return [
-		block(
-			style,
-			lines.flatMap((line, index) => [
-				...(index
-					? [{ _type: 'span', _key: key(), text: '\n', marks: [] }]
-					: []),
-				{ _type: 'span', _key: key(), text: line, marks: [] },
-			]),
-		),
-	]
-}
-
+/** Lexical → Portable Text (paragraphs, headings, quotes, lists). */
 function pt(lexical) {
 	const root = lexical?.root
 	if (!root?.children?.length) return []
 
 	const blocks = []
+	const pushList = (node, level = 1) => {
+		const listItem = node.listType === 'number' || node.tag === 'ol' ? 'number' : 'bullet'
+		for (const item of node.children || []) {
+			const nested = (item.children || []).filter((child) => child.type === 'list')
+			const inline = (item.children || []).filter((child) => child.type !== 'list')
+			const markDefs = []
+			const { spans } = inlineNodes(inline, markDefs)
+			if (spans.length) blocks.push({ ...block('normal', spans, markDefs), listItem, level })
+			for (const list of nested) pushList(list, level + 1)
+		}
+	}
+
 	for (const node of root.children) {
+		const markDefs = []
 		if (node.type === 'paragraph') {
-			const { spans, markDefs } = inlineNodes(node.children, node.format)
+			const { spans } = inlineNodes(node.children, markDefs)
 			if (spans.length) blocks.push(block('normal', spans, markDefs))
 		} else if (node.type === 'heading') {
-			const { spans, markDefs } = inlineNodes(node.children, node.format)
-			if (spans.length)
-				blocks.push(block(node.tag || 'h2', spans, markDefs))
+			const { spans } = inlineNodes(node.children, markDefs)
+			const style = ['h2', 'h3', 'h4'].includes(node.tag) ? node.tag : 'h4'
+			if (spans.length) blocks.push(block(style, spans, markDefs))
 		} else if (node.type === 'quote') {
-			const { spans, markDefs } = inlineNodes(node.children, node.format)
+			const { spans } = inlineNodes(node.children, markDefs)
 			if (spans.length) blocks.push(block('blockquote', spans, markDefs))
 		} else if (node.type === 'list') {
-			const listItem =
-				node.tag === 'ol' || node.listType === 'number' ? 'number' : 'bullet'
-			for (const item of node.children || []) {
-				const { spans, markDefs } = inlineNodes(item.children, item.format)
-				if (!spans.length) continue
-				blocks.push({
-					...block('normal', spans, markDefs),
-					listItem,
-					level: 1,
-				})
-			}
+			pushList(node)
 		}
 	}
 	return blocks
 }
 
-function headline(lexical, style = 'h1') {
+/** Headline Lexical → one block per line (bold/italic kept). */
+function headline(lexical) {
 	const root = lexical?.root
 	if (!root?.children?.length) return []
-	const spans = []
-	const markDefs = []
-	for (const node of root.children) {
-		if (node.type === 'paragraph') {
-			const result = inlineNodes(node.children, node.format, markDefs)
-			if (spans.length)
-				spans.push({ _type: 'span', _key: key(), text: '\n', marks: [] })
-			spans.push(...result.spans)
-		}
-	}
-	if (!spans.length) return []
-	return [block(style, spans, markDefs)]
+	return root.children
+		.filter((node) => node.type === 'paragraph')
+		.map((node) => inlineNodes(node.children).spans)
+		.filter((spans) => spans.length)
+		.map((spans) => block('normal', spans))
 }
 
-/* person collection (discovered while converting pages) --------------------- */
-
-const persons = new Map()
-
-async function collectPerson(person) {
-	const id = personId(person.name)
-	if (!persons.has(id)) {
-		persons.set(id, {
-			_id: id,
-			_type: 'person',
-			name: person.name,
-			title: person.role || undefined,
-			email: person.email || undefined,
-			phone: person.phone || undefined,
-			image: await image(person.image, person.image?.alt ?? person.name),
-		})
-	}
-	return id
+function textBlocks(text) {
+	if (!text) return []
+	return [block('normal', [{ _type: 'span', _key: key(), text: fixText(text), marks: [] }])]
 }
 
 /* block converters --------------------------------------------------------- */
 
-async function convertHero(blockValue) {
-	const heading = headline(blockValue.title, 'h1')
-	// The live site reads "Verlässlich, kreativ, lecker!" while the Payload
-	// source still contains a placeholder "kreativ, test".
-	if (blockValue.variant === 'home') {
-		for (const line of heading) {
-			for (const span of line.children || []) {
-				if (span.text === 'kreativ, test') span.text = 'kreativ,'
-			}
-		}
-	}
+const attributes = (blockValue) =>
+	blockValue.anchor ? { _type: 'module-attributes', uid: blockValue.anchor } : undefined
 
-	const content = [
-		...heading,
-		...textBlock(blockValue.tagline),
-		...(blockValue.textColumns || []).flatMap((column) =>
-			textBlock(column.text),
-		),
-		...(blockValue.aside ? pt(blockValue.aside) : []),
-	]
-	return {
-		_type: 'hero.split',
-		_key: key(),
-		variant: blockValue.variant === 'home' ? 'home' : 'default',
-		content,
-		tone: blockValue.background && blockValue.background !== 'none' ? blockValue.background : 'none',
-	}
-}
+const base = (type, blockValue) =>
+	clean({ _type: type, _key: key(), attributes: attributes(blockValue) })
 
-async function convertStatement(blockValue) {
-	return {
-		_type: 'statement',
-		_key: key(),
-		content: textBlock(blockValue.text),
-		ctas: [toCta(blockValue.link)].filter(Boolean),
-	}
-}
-
-function convertCollectionFeed(blockValue) {
-	const source =
-		blockValue.source === 'posts'
-			? 'blog.post'
-			: blockValue.source === 'customers'
-				? 'customer'
-				: 'project'
-	return {
-		_type: 'collection-feed',
-		_key: key(),
-		eyebrow: blockValue.heading || undefined,
-		source,
-		limit: blockValue.limit || undefined,
-		layout: blockValue.layout === 'carousel' ? 'carousel' : 'grid',
-		ctas: [toCta(blockValue.link)].filter(Boolean),
-	}
-}
-
-async function convertFeatureGrid(blockValue) {
-	const items = await Promise.all(
-		(blockValue.items || []).map(async (item) => ({
-			_type: 'item',
-			_key: key(),
-			title: item.title,
-			badge: item.badge || undefined,
-			text: item.text || undefined,
-			image: await image(item.image),
-			cta: toCta(item.link),
-		})),
-	)
-	return {
-		_type: 'feature-grid',
-		_key: key(),
-		heading: blockValue.heading || undefined,
-		intro: blockValue.intro || undefined,
-		items,
-		style:
-			blockValue.style === 'cards'
-				? 'cards'
-				: blockValue.style === 'imageCards' || blockValue.style === 'image-cards'
-					? 'imageCards'
-					: 'plain',
-		columns: blockValue.columns === '2' ? '2' : '3',
-		tone: blockValue.tone || 'none',
-	}
-}
-
-function contactParagraph() {
-	const phone = settings.phone
-	const email = settings.email
-	const phoneRef = { _key: key(), _type: 'link', href: `tel:${phone.replaceAll(' ', '')}` }
-	const mailRef = { _key: key(), _type: 'link', href: `mailto:${email}` }
-	return block('normal', [
-		{ _type: 'span', _key: key(), text: 'Telefon ', marks: [] },
-		{ _type: 'span', _key: key(), text: phone, marks: [phoneRef._key] },
-		{ _type: 'span', _key: key(), text: ' · E-Mail ', marks: [] },
-		{ _type: 'span', _key: key(), text: email, marks: [mailRef._key] },
-	], [phoneRef, mailRef])
-}
-
-function convertCallToAction(blockValue) {
-	const intro = []
-	if (blockValue.useDefaults) {
-		intro.push(...textBlock(settings.projectCta.heading, 'h2'))
-		intro.push(...pt(settings.projectCta.text))
-	} else {
-		if (blockValue.heading) intro.push(...textBlock(blockValue.heading, 'h2'))
-		if (blockValue.text) intro.push(...pt(blockValue.text))
-	}
-	if (blockValue.showContact) intro.push(contactParagraph())
-
-	const ctas = (blockValue.links || []).map((item) => toCta(item.link)).filter(Boolean)
-	if (blockValue.useDefaults) {
-		const cta = toCta(settings.projectCta.link, 'action')
-		if (cta) ctas.unshift(cta)
-	}
-
-	return {
-		_type: 'callout',
-		_key: key(),
-		intro,
-		ctas,
-	}
-}
-
-async function convertMediaText(blockValue) {
-	return {
-		_type: 'media-text',
-		_key: key(),
-		content: [
-			...textBlock(blockValue.heading, 'h2'),
-			...pt(blockValue.content),
-		],
-		image: await image(blockValue.image),
-		ctas: (blockValue.links || []).map((item) => toCta(item.link)).filter(Boolean),
-		tone: blockValue.tone || 'none',
-	}
-}
-
-function convertProse(blockValue) {
-	return {
-		_type: 'prose',
-		_key: key(),
-		content: pt(blockValue.content),
-	}
-}
-
-async function convertGallery(blockValue) {
-	const images = await Promise.all(
-		(blockValue.images || []).map((item) => image(item.image)),
-	)
-	const valid = images.filter(Boolean)
-	const perRow = blockValue.layout === 'pairs' ? 2 : blockValue.layout === 'single' ? 1 : 3
-	const rows = []
-	for (let i = 0; i < valid.length; i += perRow) {
-		rows.push({ _type: 'row', _key: key(), images: valid.slice(i, i + perRow) })
-	}
-	return {
-		_type: 'image-gallery',
-		_key: key(),
-		rows,
-		autoScroll: false,
-	}
-}
-
-async function convertText(blockValue) {
-	const columns = await Promise.all(
-		(blockValue.columns || []).map(async (column) => ({
+async function convertHero(b) {
+	return clean({
+		...base('hero', b),
+		variant: b.variant || 'display',
+		title: headline(b.title),
+		tagline: fixText(b.tagline),
+		textColumns: (b.textColumns || []).map((column) => ({
 			_type: 'column',
 			_key: key(),
-			content: pt(column.content),
+			text: fixText(column.text),
 		})),
-	)
-	const images = await Promise.all(
-		(blockValue.images || []).map((item) => image(item)),
-	)
-	return {
-		_type: 'text-section',
-		_key: key(),
-		eyebrow: blockValue.label || undefined,
-		intro: [
-			...(blockValue.badge ? textBlock(blockValue.badge, 'h6') : []),
-			...(blockValue.heading ? textBlock(blockValue.heading, 'h2') : []),
-		],
-		columns,
-		images: images.filter(Boolean),
-		ctas: (blockValue.links || []).map((item) => toCta(item.link)).filter(Boolean),
-		layout:
-			blockValue.layout === 'sideHeading' || blockValue.layout === 'sideLabel'
-				? 'sideHeading'
-				: 'stacked',
-		tone:
-			blockValue.tone === 'yellow' || !blockValue.tone
-				? 'none'
-				: blockValue.tone,
-	}
-}
-
-function linkParagraph(payloadLink, label, meta) {
-	const href = payloadLink?.url || payloadLink?.reference?.value?.path
-	const children = [
-		{ _type: 'span', _key: key(), text: label || payloadLink?.label || 'Link', marks: [] },
-	]
-	const markDefs = []
-	if (href) {
-		const def = { _key: key(), _type: 'link', href }
-		markDefs.push(def)
-		children[0].marks = [def._key]
-	}
-	if (meta) {
-		children.push({
-			_type: 'span',
-			_key: key(),
-			text: `\n${meta}`,
-			marks: [],
-		})
-	}
-	return block('normal', children, markDefs)
-}
-
-async function convertAccordion(blockValue) {
-	const accordions = (blockValue.items || []).map((item, index) => {
-		let content = item.content ? pt(item.content) : []
-		if (!content.length && item.description) content = textBlock(item.description)
-		if (item.type === 'link' && item.link) {
-			content = [linkParagraph(item.link, item.title, item.meta)]
-		} else if (item.meta && content.length) {
-			content = [...textBlock(item.meta, 'h6'), ...content]
-		}
-		return {
-			_type: 'accordion',
-			_key: key(),
-			summary: item.title || 'Details',
-			content,
-			open: Boolean(blockValue.openFirst && index === 0),
-		}
+		aside: pt(b.aside),
+		showProjectBadge: b.showProjectBadge !== false,
+		background: b.background || 'none',
 	})
-
-	return {
-		_type: 'accordion-list',
-		_key: key(),
-		intro: [
-			...(blockValue.heading ? textBlock(blockValue.heading, 'h2') : []),
-			...(blockValue.intro ? textBlock(blockValue.intro) : []),
-		],
-		accordions,
-		exclusive: false,
-		enableSchema: Boolean(blockValue.structuredData),
-		layout: 'vertical',
-	}
 }
 
-function convertPricing(blockValue) {
-	return {
-		_type: 'pricing',
-		_key: key(),
-		intro: blockValue.heading ? textBlock(blockValue.heading, 'h2') : [],
-		plans: (blockValue.plans || []).map((plan) => ({
-			_type: 'plan',
-			_key: key(),
-			name: plan.name,
-			label: plan.label || undefined,
-			description: plan.description || undefined,
-			priceMonthly: plan.priceMonthly || undefined,
-			priceYearly: plan.priceYearly || undefined,
-			features: [
-				...(plan.included || []).map((item) => item.text),
-				...(plan.excluded || []).map((item) => `Nicht enthalten: ${item.text}`),
-			],
-			ctas: [toCta(plan.link)].filter(Boolean),
-			highlighted: false,
-		})),
-		note: pt(blockValue.note),
-	}
+const convertStatement = (b) =>
+	clean({ ...base('statement', b), text: fixText(b.text), link: toLink(b.link) })
+
+async function convertText(b) {
+	return clean({
+		...base('text-block', b),
+		layout: b.layout || 'sideHeading',
+		label: fixText(b.label),
+		heading: fixText(b.heading),
+		badge: fixText(b.badge),
+		columns: (b.columns || []).map((column) =>
+			clean({
+				_type: 'column',
+				_key: key(),
+				content: pt(column.content),
+				links: toLinks(column.links),
+			}),
+		),
+		links: toLinks(b.links),
+		images: (await Promise.all((b.images || []).map((item) => image(item)))).filter(Boolean),
+		tone: b.tone === 'yellow' ? 'none' : b.tone || 'none',
+	})
 }
 
-async function convertContactPerson(blockValue) {
-	const people = []
-	for (const person of blockValue.people || []) {
-		people.push({ _type: 'reference', _key: key(), _ref: await collectPerson(person) })
-	}
-	return {
-		_type: 'contact-list',
-		_key: key(),
-		eyebrow: blockValue.heading || undefined,
-		people,
-	}
+async function convertGallery(b) {
+	return clean({
+		...base('gallery', b),
+		layout: b.layout || 'pairs',
+		label: fixText(b.label),
+		labelLink: b.label ? toLink(b.labelLink) : undefined,
+		images: (
+			await Promise.all((b.images || []).map((item) => image(item.image)))
+		).filter(Boolean),
+	})
 }
 
-async function convertEventCard(blockValue) {
-	return {
-		_type: 'event-card',
-		_key: key(),
-		title: blockValue.heading || undefined,
-		dates: blockValue.dates
-			? blockValue.dates.split('\n').map((value) => value.trim()).filter(Boolean)
-			: undefined,
-		text: blockValue.text || undefined,
-		highlight: blockValue.highlight || undefined,
-		highlightText: blockValue.highlightText || undefined,
-		image: await image(blockValue.image),
-		ctas: [toCta(blockValue.link)].filter(Boolean),
-	}
+async function convertFeatureGrid(b) {
+	return clean({
+		...base('feature-grid', b),
+		heading: fixText(b.heading),
+		intro: fixText(b.intro),
+		style: b.style || 'plain',
+		columns: b.columns === '2' ? '2' : '3',
+		items: await Promise.all(
+			(b.items || []).map(async (item) =>
+				clean({
+					_type: 'item',
+					_key: key(),
+					title: fixText(item.title),
+					badge: fixText(item.badge),
+					image: await imageField(item.image),
+					text: fixText(item.text),
+					link: item.enableLink ? toLink(item.link) : undefined,
+				}),
+			),
+		),
+		tone: b.tone || 'none',
+	})
 }
 
-async function convertProjectIntro(blockValue) {
-	return {
-		_type: 'project-intro',
-		_key: key(),
-		label: blockValue.label || undefined,
-		heading: blockValue.heading || undefined,
-		content: pt(blockValue.content),
-		imageOne: await image(blockValue.imageOne),
-		imageTwo: await image(blockValue.imageTwo),
-		imageThree: await image(blockValue.imageThree),
-		tone: 'none',
-	}
+async function convertShowcaseCards(b) {
+	return clean({
+		...base('showcase-cards', b),
+		heading: fixText(b.heading),
+		intro: fixText(b.intro),
+		items: await Promise.all(
+			(b.items || []).map(async (item) =>
+				clean({
+					_type: 'item',
+					_key: key(),
+					visual: await imageField(item.visual),
+					title: fixText(item.title),
+					text: fixText(item.text),
+					link: item.enableLink ? toLink(item.link) : undefined,
+				}),
+			),
+		),
+		panelTone: b.panelTone || 'muted',
+		tone: b.tone || 'none',
+	})
 }
 
-async function convertProjectReveal(blockValue) {
-	return {
-		_type: 'project-reveal',
-		_key: key(),
-		label: blockValue.label || undefined,
-		labelCta:
-			blockValue.enableLabelLink && blockValue.labelLink
-				? toCta(blockValue.labelLink, 'link')
-				: undefined,
-		heading: blockValue.heading || undefined,
-		contentOne: pt(blockValue.contentOne),
-		contentTwo: pt(blockValue.contentTwo),
-		imageOne: await image(blockValue.imageOne),
-		imageTwo: await image(blockValue.imageTwo),
-		imageThree: await image(blockValue.imageThree),
-		tone: 'none',
-	}
+async function convertMediaText(b) {
+	return clean({
+		...base('media-text', b),
+		heading: fixText(b.heading),
+		content: pt(b.content),
+		links: toLinks(b.links),
+		image: await imageField(b.image),
+		imagePosition: b.imagePosition || 'end',
+		tone: b.tone || 'none',
+	})
 }
 
-function convertFormBlock() {
-	return {
-		_type: 'form-module',
-		_key: key(),
-		form: { _type: 'reference', _ref: 'form-contact' },
-	}
+function convertCollectionFeed(b) {
+	const selection = b.populateBy === 'selection'
+	return clean({
+		...base('collection-feed', b),
+		source: b.source || 'projects',
+		populateBy: b.populateBy || 'latest',
+		categories: b.source === 'posts' && !selection ? refsOf(b.categories, CATEGORY_BY_ID) : [],
+		selectedProjects: selection ? refsOf(b.selectedProjects, PROJECT_BY_ID) : [],
+		selectedPosts: selection ? refsOf(b.selectedPosts, POST_BY_ID) : [],
+		selectedCustomers: selection ? refsOf(b.selectedCustomers, CUSTOMER_BY_ID) : [],
+		limit: selection ? undefined : b.limit || undefined,
+		headingStyle: b.headingStyle || 'label',
+		heading: b.headingStyle === 'none' ? undefined : fixText(b.heading),
+		link: b.enableLink ? toLink(b.link) : undefined,
+		layout: b.source === 'posts' ? b.layout || 'grid' : undefined,
+		imageAspect: b.source === 'posts' ? b.imageAspect || 'video' : undefined,
+		shuffle: b.source !== 'posts' ? Boolean(b.shuffle) : undefined,
+		tone: b.tone || 'none',
+	})
+}
+
+function convertCallToAction(b) {
+	const useDefaults = b.useDefaults !== false
+	return clean({
+		...base('call-to-action', b),
+		tone: b.tone || 'dark',
+		useDefaults,
+		heading: useDefaults ? undefined : fixText(b.heading),
+		text: useDefaults ? undefined : pt(b.text),
+		links: useDefaults ? undefined : toLinks(b.links),
+		showContact: b.showContact !== false,
+	})
+}
+
+function convertAccordion(b) {
+	return clean({
+		...base('accordion', b),
+		heading: fixText(b.heading),
+		intro: fixText(b.intro),
+		items: (b.items || []).map((item) =>
+			item.type === 'link'
+				? clean({
+						_type: 'item',
+						_key: key(),
+						type: 'link',
+						title: fixText(item.title),
+						meta: fixText(item.meta),
+						description: fixText(item.description),
+						link: toLink(item.link, item.title),
+					})
+				: clean({
+						_type: 'item',
+						_key: key(),
+						type: 'text',
+						title: fixText(item.title),
+						meta: fixText(item.meta),
+						content: pt(item.content),
+						links: toLinks(item.links),
+					}),
+		),
+		openFirst: Boolean(b.openFirst),
+		structuredData: Boolean(b.structuredData),
+		tone: b.tone || 'none',
+	})
+}
+
+function convertFormBlock(b) {
+	const formRef = FORM_BY_ID.get(typeof b.form === 'object' ? b.form?.id : b.form)
+	return clean({
+		...base('form-block', b),
+		form: formRef ? { _type: 'reference', _ref: formRef } : undefined,
+		heading: fixText(b.heading),
+		intro: pt(b.intro),
+		appearance: b.appearance || 'plain',
+	})
+}
+
+const convertProse = (b) => clean({ ...base('prose', b), content: pt(b.content) })
+
+function convertPricing(b) {
+	return clean({
+		...base('pricing', b),
+		heading: fixText(b.heading),
+		plans: (b.plans || []).map((plan) =>
+			clean({
+				_type: 'plan',
+				_key: key(),
+				name: fixText(plan.name),
+				label: fixText(plan.label),
+				description: fixText(plan.description),
+				priceMonthly: plan.priceMonthly,
+				priceYearly: plan.priceYearly,
+				included: (plan.included || []).map((item) => fixText(item.text)),
+				excluded: (plan.excluded || []).map((item) => fixText(item.text)),
+				link: toLink(plan.link),
+			}),
+		),
+		note: pt(b.note),
+	})
+}
+
+async function convertContactPerson(b) {
+	return clean({
+		...base('contact-person', b),
+		heading: fixText(b.heading),
+		people: await Promise.all(
+			(b.people || []).map(async (person) =>
+				clean({
+					_type: 'person',
+					_key: key(),
+					name: person.name,
+					role: fixText(person.role),
+					image: await imageField(person.image, person.name),
+					phone: person.phone,
+					email: person.email,
+				}),
+			),
+		),
+	})
+}
+
+async function convertEventCard(b) {
+	return clean({
+		...base('event-card', b),
+		heading: fixText(b.heading),
+		dates: fixText(b.dates),
+		text: fixText(b.text),
+		highlight: b.highlight,
+		highlightText: fixText(b.highlightText),
+		link: toLink(b.link),
+		image: await imageField(b.image),
+	})
+}
+
+async function convertProjectIntro(b) {
+	return clean({
+		...base('project-intro', b),
+		label: fixText(b.label),
+		imageOne: await imageField(b.imageOne),
+		heading: fixText(b.heading),
+		content: pt(b.content),
+		imageTwo: await imageField(b.imageTwo),
+		imageThree: await imageField(b.imageThree),
+	})
+}
+
+async function convertProjectReveal(b) {
+	return clean({
+		...base('project-reveal', b),
+		label: fixText(b.label),
+		labelLink: b.enableLabelLink ? toLink(b.labelLink) : undefined,
+		imageOne: await imageField(b.imageOne),
+		heading: fixText(b.heading),
+		contentOne: pt(b.contentOne),
+		contentTwo: pt(b.contentTwo),
+		imageTwo: await imageField(b.imageTwo),
+		imageThree: await imageField(b.imageThree),
+	})
+}
+
+function convertLinkList(b) {
+	return clean({
+		...base('link-list', b),
+		layout: b.layout || 'grid',
+		heading: fixText(b.heading),
+		intro: fixText(b.intro),
+		links: toLinks(b.links),
+		tone: b.tone || 'none',
+	})
+}
+
+const CONVERTERS = {
+	hero: convertHero,
+	statement: convertStatement,
+	text: convertText,
+	gallery: convertGallery,
+	featureGrid: convertFeatureGrid,
+	showcaseCards: convertShowcaseCards,
+	mediaText: convertMediaText,
+	collectionFeed: convertCollectionFeed,
+	callToAction: convertCallToAction,
+	accordion: convertAccordion,
+	formBlock: convertFormBlock,
+	prose: convertProse,
+	pricing: convertPricing,
+	contactPerson: convertContactPerson,
+	eventCard: convertEventCard,
+	projectIntro: convertProjectIntro,
+	projectReveal: convertProjectReveal,
+	linkList: convertLinkList,
 }
 
 async function convertBlock(blockValue) {
-	// Project layouts come from Payload without a `blockType`; they are galleries.
+	// Project layouts may come without a `blockType`; they are galleries.
 	if (!blockValue.blockType && Array.isArray(blockValue.images)) {
 		return convertGallery(blockValue)
 	}
-
-	switch (blockValue.blockType) {
-		case 'hero':
-			return convertHero(blockValue)
-		case 'statement':
-			return convertStatement(blockValue)
-		case 'collectionFeed':
-			return convertCollectionFeed(blockValue)
-		case 'featureGrid':
-			return convertFeatureGrid(blockValue)
-		case 'callToAction':
-			return convertCallToAction(blockValue)
-		case 'mediaText':
-			return convertMediaText(blockValue)
-		case 'prose':
-			return convertProse(blockValue)
-		case 'gallery':
-			return convertGallery(blockValue)
-		case 'text':
-			return convertText(blockValue)
-		case 'accordion':
-			return convertAccordion(blockValue)
-		case 'pricing':
-			return convertPricing(blockValue)
-		case 'contactPerson':
-			return convertContactPerson(blockValue)
-		case 'eventCard':
-			return convertEventCard(blockValue)
-		case 'projectIntro':
-			return convertProjectIntro(blockValue)
-		case 'projectReveal':
-			return convertProjectReveal(blockValue)
-		case 'formBlock':
-			return convertFormBlock(blockValue)
-		default:
-			console.warn('Unmapped block:', blockValue.blockType)
-			return undefined
+	const converter = CONVERTERS[blockValue.blockType]
+	if (!converter) {
+		console.warn('  ! unmapped block:', blockValue.blockType)
+		return undefined
 	}
+	return converter(blockValue)
 }
 
-/* project call-to-action (rendered at the end of most pages) ----------------- */
-
-function projectCtaModule() {
-	return {
-		_type: 'callout',
-		_key: key(),
-		tone: 'dark',
-		intro: [
-			...textBlock(settings.projectCta.heading, 'h2'),
-			...pt(settings.projectCta.text),
-			contactParagraph(),
-		],
-		ctas: [toCta(settings.projectCta.link, 'action')].filter(Boolean),
-	}
-}
+const convertLayout = async (layout) =>
+	(await Promise.all((layout || []).map(convertBlock))).filter(Boolean)
 
 /* documents ---------------------------------------------------------------- */
 
-function metadata({ title, description, slug, image, noIndex }) {
-	return {
+async function metadata({ title, description, slug, image: metaImage, noIndex }) {
+	return clean({
 		_type: 'metadata',
-		title: title || undefined,
-		description: description || undefined,
+		title: fixText(title),
+		description: fixText(description),
 		slug: slug ? { _type: 'slug', current: slug } : undefined,
-		image: image || undefined,
+		image: await imageField(metaImage),
 		noIndex: Boolean(noIndex),
-	}
+	})
 }
 
 async function buildPages() {
 	const docs = []
 	for (const page of pages) {
 		const slug = pageSlug(page)
-		const modules = (
-			await Promise.all((page.layout || []).map(convertBlock))
-		).filter(Boolean)
-		if (page.showProjectCta !== false) modules.push(projectCtaModule())
+		pageOverrides = PAGE_OVERRIDES[page.path] ?? {}
+		const modules = await convertLayout(page.layout)
+		pageOverrides = {}
 		docs.push({
 			_id: pageId(page),
 			_type: 'page',
-			title: page.title,
+			title: fixText(page.title),
 			modules,
-			metadata: metadata({
+			showProjectCta: page.showProjectCta !== false,
+			metadata: await metadata({
 				title: page.meta?.title || page.title,
 				description: page.meta?.description,
 				slug,
-				image: await image(page.meta?.image),
+				image: page.meta?.image,
 				noIndex: page.meta?.noindex,
 			}),
 		})
@@ -846,33 +812,28 @@ async function buildPages() {
 
 async function buildProjects() {
 	const docs = []
-	for (const project of projects) {
-		const modules = (
-			await Promise.all((project.layout || []).map(convertBlock))
-		).filter(Boolean)
-		modules.push(projectCtaModule())
-		const tagsRefs = (project.tags || []).map((tag) => ({
-			_type: 'reference',
-			_key: key(),
-			_ref: tagId(tag),
-		}))
-		docs.push({
-			_id: projectId(project),
-			_type: 'project',
-			title: project.title,
-			excerpt: project.excerpt,
-			coverImage: await image(project.coverImage, project.title),
-			modules,
-			tags: tagsRefs,
-			publishDate: project.publishedAt?.slice(0, 10),
-			metadata: metadata({
-				title: project.meta?.title || project.title,
-				description: project.meta?.description || project.excerpt,
-				slug: project.slug,
-				image: await image(project.meta?.image),
-				noIndex: project.meta?.noindex,
+	for (const [index, project] of projects.entries()) {
+		const modules = await convertLayout(project.layout)
+		docs.push(
+			clean({
+				_id: projectId(project),
+				_type: 'project',
+				title: fixText(project.title),
+				excerpt: fixText(project.excerpt),
+				coverImage: await imageField(project.coverImage, project.title),
+				modules,
+				tags: refsOf(project.tags, new Map(tags.map((tag) => [tag.id, tagId(tag)]))),
+				order: index + 1,
+				publishDate: project.publishedAt?.slice(0, 10),
+				metadata: await metadata({
+					title: project.meta?.title || project.title,
+					description: project.meta?.description || project.excerpt,
+					slug: project.slug,
+					image: project.meta?.image,
+					noIndex: project.meta?.noindex,
+				}),
 			}),
-		})
+		)
 		console.log(`  project ${project.slug} (${modules.length} modules)`)
 	}
 	return docs
@@ -886,21 +847,26 @@ async function buildPosts() {
 			console.warn(`  ! post without known category: ${post.slug}`)
 			continue
 		}
-		docs.push({
-			_id: postId(post),
-			_type: 'blog.post',
-			title: post.title,
-			content: pt(post.content),
-			publishDate: post.publishedAt?.slice(0, 10),
-			category: { _type: 'reference', _ref: categoryId(category) },
-			metadata: metadata({
-				title: post.meta?.title || post.title,
-				description: post.meta?.description || post.excerpt,
-				slug: post.slug,
-				image: await image(post.meta?.image || post.heroImage),
-				noIndex: post.meta?.noindex,
+		docs.push(
+			clean({
+				_id: postId(post),
+				_type: 'blog.post',
+				title: fixText(post.title),
+				heroImage: await imageField(post.heroImage),
+				headerImage: await imageField(post.headerImage),
+				excerpt: fixText(post.excerpt),
+				content: pt(post.content),
+				publishDate: post.publishedAt?.slice(0, 10),
+				category: { _type: 'reference', _ref: categoryId(category) },
+				metadata: await metadata({
+					title: post.meta?.title || post.title,
+					description: post.meta?.description || post.excerpt,
+					slug: post.slug,
+					image: post.meta?.image,
+					noIndex: post.meta?.noindex,
+				}),
 			}),
-		})
+		)
 	}
 	console.log(`  ${docs.length} posts`)
 	return docs
@@ -908,83 +874,84 @@ async function buildPosts() {
 
 async function buildCustomers() {
 	const docs = []
-	for (const customer of customers) {
-		docs.push({
-			_id: `customer-${slugify(customer.name)}`,
-			_type: 'customer',
-			name: customer.name,
-			logo: await image(customer.logo, customer.name),
-			url: customer.website || undefined,
-			featured: Boolean(customer.featured),
-		})
+	for (const [index, customer] of customers.entries()) {
+		docs.push(
+			clean({
+				_id: customerId(customer),
+				_type: 'customer',
+				name: customer.name,
+				location: customer.location,
+				logo: await imageField(customer.logo, customer.name),
+				url: customer.website,
+				featured: Boolean(customer.featured),
+				order: index + 1,
+			}),
+		)
 	}
 	console.log(`  ${docs.length} customers`)
 	return docs
 }
 
-/* navigation + site -------------------------------------------------------- */
-
-function navLink(payloadLink, labelOverride) {
-	const link = toLink(payloadLink, labelOverride)
-	if (!link) return undefined
-	return { _key: key(), _type: 'link', ...link }
+function buildForms() {
+	return forms.map((form) =>
+		clean({
+			_id: formId(form),
+			_type: 'form',
+			title: form.title,
+			submitButtonLabel: form.submitButtonLabel,
+			confirmationMessage: pt(form.confirmationMessage),
+			fields: (form.fields || []).map((field) =>
+				clean({
+					_type: 'formField',
+					_key: key(),
+					kind: field.blockType,
+					name: field.name,
+					label: fixText(field.label),
+					placeholder: field.placeholder,
+					defaultValue:
+						field.defaultValue === undefined || field.defaultValue === null
+							? undefined
+							: String(field.defaultValue),
+					required: field.required || undefined,
+					width: field.width || undefined,
+					options: (field.options || []).map((option) =>
+						clean({
+							_type: 'option',
+							_key: key(),
+							label: fixText(option.label),
+							value: option.value,
+						}),
+					),
+					message: pt(field.message),
+				}),
+			),
+		}),
+	)
 }
 
-function navItems(list, labelKey = 'label') {
-	return list
-		.map((entry) => navLink(entry.link, entry.link?.[labelKey]))
+/* navigation + site -------------------------------------------------------- */
+
+function navItems(rows, labels = {}) {
+	return (rows || [])
+		.map((row) => {
+			const target = row.link?.reference?.value?.path ?? row.link?.url
+			const label = target ? labels[normPath(target)] : undefined
+			return toLinkItem(row.link, label)
+		})
 		.filter(Boolean)
 }
 
-const headerNav = {
-	_id: 'navigation-header',
-	_type: 'navigation',
-	title: 'Header',
-	items: navItems(header.mainNav || []).map((item) =>
-		item.internal?._ref === 'page-strategie-beratung'
-			? { ...item, label: 'Beratung & Konzeption' }
-			: item,
-	),
-}
+const navigation = (id, title, items) => ({ _id: id, _type: 'navigation', title, items })
 
-const menuNav = {
-	_id: 'navigation-menu',
-	_type: 'navigation',
-	title: 'Menu',
-	items: navItems(header.menuNav || []),
-}
-
-const footerNav = {
-	_id: 'navigation-footer',
-	_type: 'navigation',
-	title: 'Footer',
-	items: navItems(footer.footerNav || []),
-}
-
-const bottomNav = {
-	_id: 'navigation-bottom',
-	_type: 'navigation',
-	title: 'Legal',
-	items: navItems(footer.legalLinks || []),
-}
-
-const socialNav = {
-	_id: 'navigation-social',
-	_type: 'navigation',
-	title: 'Social',
-	items: navItems(footer.socialLinks || []),
-}
+const headerNav = navigation('navigation-header', 'Hauptnavigation', navItems(header.mainNav, HEADER_LABELS))
+const menuNav = navigation('navigation-menu', 'Menü', navItems(header.menuNav))
+const footerNav = navigation('navigation-footer', 'Fußbereich', navItems(footer.footerNav))
+const bottomNav = navigation('navigation-bottom', 'Rechtliches', navItems(footer.legalLinks))
+const socialNav = navigation('navigation-social', 'Social Media', navItems(footer.socialLinks))
 
 /* main --------------------------------------------------------------------- */
 
 async function main() {
-	console.log('Uploading brand logo…')
-	const logo = await localImage(
-		path.join(ROOT, 'public', 'assets', 'logo-black-web.png'),
-		'logo-black-web.png',
-		'Achtender',
-	)
-
 	console.log('Building pages…')
 	const pageDocs = await buildPages()
 
@@ -997,12 +964,22 @@ async function main() {
 	console.log('Building customers…')
 	const customerDocs = await buildCustomers()
 
-	const categoryDocs = categories.map((category) => ({
-		_id: categoryId(category),
-		_type: 'blog.category',
-		title: category.title,
-		slug: { _type: 'slug', current: category.slug },
-	}))
+	// `/aktuelles/` is a page; only categories with posts become archives.
+	const categoryDocs = categories
+		.filter((category) => posts.some((post) => post.category?.id === category.id))
+		.map((category) =>
+			clean({
+				_id: categoryId(category),
+				_type: 'blog.category',
+				title: category.title,
+				slug: { _type: 'slug', current: category.slug },
+				archiveTitle:
+					category.slug in ARCHIVE_TITLES
+						? ARCHIVE_TITLES[category.slug]
+						: category.archiveTitle,
+				description: category.description,
+			}),
+		)
 
 	const tagDocs = tags.map((tag) => ({
 		_id: tagId(tag),
@@ -1011,48 +988,37 @@ async function main() {
 		slug: { _type: 'slug', current: tag.slug },
 	}))
 
-	const personDocs = [...persons.values()]
+	const formDocs = buildForms()
+	const newsletterFormId = FORM_BY_ID.get(
+		typeof footer.newsletterForm === 'object' ? footer.newsletterForm?.id : footer.newsletterForm,
+	)
 
-	const formDocs = [
-		{ _id: 'form-contact', _type: 'form', identifier: 'contact', endpoint: '' },
-	]
-
-	const siteDoc = {
+	const siteDoc = clean({
 		_id: 'site',
 		_type: 'site',
 		title: 'Achtender',
-		logo: { _type: 'logo', title: 'Achtender', image: { default: logo } },
+		companyName: settings.companyName,
+		street: settings.street,
+		postalCode: settings.postalCode,
+		city: settings.city,
+		phone: settings.phone,
+		email: settings.email,
 		header: { _type: 'reference', _ref: headerNav._id },
 		menu: { _type: 'reference', _ref: menuNav._id },
+		menuCta: toLink(header.cta, MENU_CTA_LABEL),
 		footer: { _type: 'reference', _ref: footerNav._id },
 		bottom: { _type: 'reference', _ref: bottomNav._id },
 		social: { _type: 'reference', _ref: socialNav._id },
-		ctas: [
-			{
-				_type: 'cta',
-				_key: key(),
-				theme: 'action',
-				link:
-					toLink(header.cta, 'Projekt starten') ??
-					toLink({ url: '/projekt-starten' }, 'Projekt starten'),
-			},
-		],
-		copyright: textBlock(`© ${new Date().getFullYear()} Achtender GmbH`),
-		email: settings.email,
-		phone: settings.phone,
-		address: [settings.companyName, settings.street, `${settings.postalCode} ${settings.city}`]
-			.filter(Boolean)
-			.join('\n'),
-	}
-
-	const globalModuleDoc = {
-		_id: 'global-module-aktuelles',
-		_type: 'global-module',
-		identifier: 'Aktuelles post template',
-		path: 'aktuelles/',
-		before: [{ _type: 'blog-post-content', _key: key() }],
-		after: [projectCtaModule()],
-	}
+		newsletterForm: newsletterFormId
+			? { _type: 'reference', _ref: newsletterFormId }
+			: undefined,
+		projectCta: clean({
+			heading: fixText(settings.projectCta?.heading),
+			text: pt(settings.projectCta?.text),
+			link: toLink(settings.projectCta?.link),
+		}),
+		projectBadgeLink: toLink(settings.projectBadgeLink),
+	})
 
 	const allDocs = [
 		...pageDocs,
@@ -1061,7 +1027,6 @@ async function main() {
 		...customerDocs,
 		...categoryDocs,
 		...tagDocs,
-		...personDocs,
 		...formDocs,
 		headerNav,
 		menuNav,
@@ -1069,7 +1034,6 @@ async function main() {
 		bottomNav,
 		socialNav,
 		siteDoc,
-		globalModuleDoc,
 	]
 
 	console.log(`\nClearing old content documents…`)
@@ -1086,6 +1050,7 @@ async function main() {
 		'form',
 		'logo',
 		'announcement',
+		'quote',
 		'global-module',
 		'seed.probe',
 	]
@@ -1097,9 +1062,7 @@ async function main() {
 	// every document as an empty shell first so cross-document links resolve, then
 	// fill them in.
 	const shells = client.transaction()
-	for (const doc of allDocs) {
-		shells.createIfNotExists({ _id: doc._id, _type: doc._type })
-	}
+	for (const doc of allDocs) shells.createIfNotExists({ _id: doc._id, _type: doc._type })
 	await shells.commit()
 
 	const chunkSize = 25

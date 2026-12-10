@@ -1,101 +1,44 @@
 ﻿import { defineField } from 'sanity'
 
+/** Groups follow the block groups of the Payload prototype. */
+const groups = [
+	{ name: 'einstieg', title: 'Einstieg', of: ['hero', 'statement'] },
+	{
+		name: 'text',
+		title: 'Text',
+		of: [
+			'text-block',
+			'feature-grid',
+			'showcase-cards',
+			'media-text',
+			'accordion',
+			'prose',
+			'link-list',
+		],
+	},
+	{ name: 'medien', title: 'Medien', of: ['gallery'] },
+	{ name: 'dynamisch', title: 'Dynamisch', of: ['collection-feed'] },
+	{
+		name: 'aktion',
+		title: 'Aktion',
+		of: ['call-to-action', 'form-block', 'contact-person', 'event-card', 'pricing'],
+	},
+	{ name: 'projekte', title: 'Projekte', of: ['project-intro', 'project-reveal'] },
+]
+
+export const MODULE_TYPES = groups.flatMap((group) => group.of)
+
 export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 	defineField({
 		name: 'modules',
+		title: 'Abschnitte',
 		type: 'array',
-		of: [
-			{ type: 'accordion-list' },
-			{ type: 'blog-index' },
-			{ type: 'blog-post-list' },
-			{ type: 'breadcrumbs' },
-			{ type: 'callout' },
-			{ type: 'card-list' },
-			{ type: 'collection-feed' },
-			{ type: 'contact-list' },
-			{ type: 'custom-html' },
-			{ type: 'event-card' },
-			{ type: 'feature-grid' },
-			{ type: 'form-module' },
-			{ type: 'hero.cover' },
-			{ type: 'hero.split' },
-			{ type: 'image-gallery' },
-			{ type: 'link-list' },
-			{ type: 'logo-list' },
-			{ type: 'media-text' },
-			{ type: 'person-list' },
-			{ type: 'pricing' },
-			{ type: 'prose' },
-			{ type: 'project-intro' },
-			{ type: 'project-reveal' },
-			{ type: 'quote-list' },
-			{ type: 'schema-markup' },
-			{ type: 'search-module' },
-			{ type: 'showcase-cards' },
-			{ type: 'statement' },
-			{ type: 'stat-list' },
-			{ type: 'step-list' },
-			{ type: 'tabbed-content' },
-			{ type: 'text-section' },
-			...of,
-		],
+		of: [...MODULE_TYPES.map((type) => ({ type })), ...of],
 		options: {
 			insertMenu: {
 				filter: true,
-				views: [
-					{
-						name: 'grid',
-						previewImageUrl: (module) => `/module-thumbnails/${module}.webp`,
-					},
-					{ name: 'list' },
-				],
-				groups: [
-					{
-						name: 'content',
-						of: [
-							'accordion-list',
-							'callout',
-							'card-list',
-							'collection-feed',
-							'contact-list',
-							'event-card',
-							'feature-grid',
-							'form-module',
-							'hero.cover',
-							'hero.split',
-							'image-gallery',
-							'link-list',
-							'logo-list',
-							'media-text',
-							'person-list',
-							'pricing',
-							'prose',
-							'project-intro',
-							'project-reveal',
-							'quote-list',
-							'showcase-cards',
-							'statement',
-							'stat-list',
-							'step-list',
-							'tabbed-content',
-							'text-section',
-						],
-					},
-					{
-						name: 'utility',
-						of: [
-							'breadcrumbs',
-							'custom-html',
-							'form-module',
-							'schema-markup',
-							'search-module',
-						],
-					},
-					{
-						name: 'blog',
-						of: ['blog-index', 'blog-post-content', 'blog-post-list'],
-					},
-				],
+				views: [{ name: 'list' }],
+				groups,
 			},
 		},
 	})

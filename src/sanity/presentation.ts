@@ -1,4 +1,4 @@
-﻿import {
+import {
 	defineDocuments,
 	defineLocations,
 	presentationTool,
@@ -58,7 +58,7 @@ export default presentationTool({
 					locations: [
 						{
 							title: doc?.title,
-							href: !doc?.slug || doc.slug === 'index' ? '/' : `/${doc.slug}`,
+							href: !doc?.slug || doc.slug === 'index' ? '/' : `/${doc.slug}/`,
 						},
 					],
 				}),
@@ -75,8 +75,8 @@ export default presentationTool({
 							title: doc?.title,
 							href:
 								doc?.slug && doc?.category
-									? `/aktuelles/${doc.category}/${doc.slug}`
-									: '/aktuelles',
+									? `/aktuelles/${doc.category}/${doc.slug}/`
+									: '/aktuelles/',
 						},
 					],
 				}),
@@ -87,7 +87,7 @@ export default presentationTool({
 					locations: [
 						{
 							title: doc?.title,
-							href: doc?.slug ? `/aktuelles/${doc.slug}` : '/aktuelles',
+							href: doc?.slug ? `/aktuelles/${doc.slug}/` : '/aktuelles/',
 						},
 					],
 				}),
@@ -99,16 +99,14 @@ export default presentationTool({
 						{
 							title: doc?.title,
 							href: doc?.slug
-								? `/${ROUTES.projects}/${doc.slug}`
-								: `/${ROUTES.projects}`,
+								? `/${ROUTES.projects}/${doc.slug}/`
+								: `/${ROUTES.projects}/`,
 						},
 					],
 				}),
 			}),
 			form: referenceLocations('form'),
-			quote: referenceLocations('quote'),
 			logo: referenceLocations('logo'),
-			person: referenceLocations('person'),
 			customer: referenceLocations('customer'),
 		}),
 	},

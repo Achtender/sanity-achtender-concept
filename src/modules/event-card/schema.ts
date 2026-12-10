@@ -1,42 +1,36 @@
-﻿import { defineField } from 'sanity'
+import { defineField } from 'sanity'
 import { CalendarIcon } from '@sanity/icons/Calendar'
-import { getBlockText } from '@/lib/utils'
 import defineModule from '@/sanity/schemaTypes/fragments/define-module'
+import { headingField, imageField, linkField } from '@/sanity/schemaTypes/fragments/fields'
 
+/** The "Nächstes Linsenessen" card with dates, free seats and a registration link. */
 export default defineModule({
 	name: 'event-card',
-	title: 'Event card',
+	title: 'Veranstaltung',
 	type: 'object',
 	icon: CalendarIcon,
-	groups: [{ name: 'content', default: true }, { name: 'image' }],
 	fields: [
-		defineField({ name: 'eyebrow', type: 'string', group: 'content' }),
+		headingField({ validation: (Rule: any) => Rule.required() }),
 		defineField({
-			name: 'intro',
-			type: 'array',
-			of: [{ type: 'block' }],
-			group: 'content',
+			name: 'dates',
+			title: 'Termine',
+			description: 'Ein Termin pro Zeile, z. B. „Mittwoch, 02. Dezember 2026“.',
+			type: 'text',
+			rows: 3,
 		}),
-		defineField({ name: 'title', type: 'string', group: 'content' }),
-		defineField({ name: 'dates', type: 'array', of: [{ type: 'string' }], group: 'content' }),
-		defineField({ name: 'text', type: 'text', rows: 3, group: 'content' }),
-		defineField({ name: 'highlight', type: 'string', description: 'Large number, e.g. "15"', group: 'content' }),
-		defineField({ name: 'highlightText', type: 'string', description: 'Text next to the number', group: 'content' }),
-		defineField({ name: 'ctas', title: 'Call-to-actions', type: 'array', of: [{ type: 'cta' }], group: 'content' }),
+		defineField({ name: 'text', title: 'Text', type: 'text', rows: 3 }),
 		defineField({
-			name: 'image',
-			type: 'image',
-			options: { hotspot: true, metadata: ['lqip'] },
-			fields: [defineField({ name: 'alt', type: 'string' })],
-			group: 'image',
+			name: 'highlight',
+			title: 'Große Zahl',
+			description: 'Z. B. „15“',
+			type: 'string',
 		}),
+		defineField({ name: 'highlightText', title: 'Text zur Zahl', type: 'text', rows: 2 }),
+		linkField(),
+		imageField({ title: 'Illustration' }),
 	],
 	preview: {
-		select: { title: 'title', intro: 'intro', image: 'image' },
-		prepare: ({ title, intro, image }) => ({
-			title: title || getBlockText(intro),
-			subtitle: 'Event card',
-			media: image,
-		}),
+		select: { title: 'heading', media: 'image' },
+		prepare: ({ title, media }) => ({ title, subtitle: 'Veranstaltung', media }),
 	},
 })

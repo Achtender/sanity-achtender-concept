@@ -1,91 +1,69 @@
-﻿import { defineArrayMember, defineField, defineType } from 'sanity'
+﻿import { defineField, defineType } from 'sanity'
 import { CaseIcon } from '@sanity/icons/Case'
-import { VscInspect } from 'react-icons/vsc'
-import { count } from '@/lib/utils'
+import { imageField } from '../fragments/fields'
 import modules from '../fragments/modules'
 
 export default defineType({
 	name: 'project',
-	title: 'Project',
+	title: 'Projekt',
 	type: 'document',
 	icon: CaseIcon,
 	groups: [
-		{ name: 'content', default: true },
-		{ name: 'options' },
-		{ name: 'metadata' },
+		{ name: 'content', title: 'Inhalt', default: true },
+		{ name: 'options', title: 'Einstellungen' },
+		{ name: 'metadata', title: 'SEO' },
 	],
 	fields: [
 		defineField({
 			name: 'title',
+			title: 'Titel',
 			type: 'string',
 			group: 'content',
 			validation: (Rule) => Rule.required(),
 		}),
 		defineField({
 			name: 'excerpt',
+			title: 'Einleitung',
+			description: 'Wird groß als Überschrift des Projekts gezeigt.',
 			type: 'text',
 			rows: 4,
 			group: 'content',
 			validation: (Rule) => Rule.required(),
 		}),
-		defineField({
+		imageField({
 			name: 'coverImage',
-			type: 'image',
-			options: {
-				hotspot: true,
-				metadata: ['lqip'],
-			},
-			fields: [
-				defineField({
-					name: 'alt',
-					type: 'string',
-				}),
-			],
+			title: 'Vorschaubild',
 			group: 'content',
-			validation: (Rule) => Rule.required(),
+			validation: (Rule: any) => Rule.required(),
 		}),
 		defineField({
-			...modules({
-				of: [
-					defineArrayMember({
-						name: 'ctas',
-						title: 'Call-to-actions',
-						type: 'object',
-						icon: VscInspect,
-						fields: [
-							defineField({
-								name: 'ctas',
-								title: 'Call-to-actions',
-								type: 'array',
-								of: [{ type: 'cta' }],
-							}),
-						],
-						preview: {
-							select: { ctas: 'ctas' },
-							prepare: ({ ctas }) => ({
-								title: count(ctas, 'CTA'),
-								subtitle: 'Call-to-actions',
-							}),
-						},
-					}),
-				],
-			}),
+			...modules(),
 			group: 'content',
 		}),
 		defineField({
 			name: 'customer',
+			title: 'Kunde',
 			type: 'reference',
 			to: [{ type: 'customer' }],
 			group: 'options',
 		}),
 		defineField({
 			name: 'tags',
+			title: 'Leistungen',
 			type: 'array',
 			of: [{ type: 'reference', to: [{ type: 'project.tag' }] }],
 			group: 'options',
 		}),
 		defineField({
+			name: 'order',
+			title: 'Reihenfolge',
+			description: 'Kleinere Zahlen stehen in Übersichten weiter vorne.',
+			type: 'number',
+			group: 'options',
+		}),
+		defineField({
 			name: 'publishDate',
+			title: 'Veröffentlicht am',
 			type: 'date',
 			group: 'options',
 		}),
@@ -104,13 +82,13 @@ export default defineType({
 	},
 	orderings: [
 		{
-			name: 'publishDate',
-			title: 'Publish date',
-			by: [{ field: 'publishDate', direction: 'desc' }],
+			name: 'order',
+			title: 'Reihenfolge',
+			by: [{ field: 'order', direction: 'asc' }],
 		},
 		{
 			name: 'title',
-			title: 'Title',
+			title: 'Titel',
 			by: [{ field: 'title', direction: 'asc' }],
 		},
 	],

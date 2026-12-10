@@ -12,47 +12,38 @@ import { pageDirectoriesListItem } from './lib/page-directories'
 export default structureTool({
 	structure: (S, context) =>
 		S.list()
-			.title('Structure')
+			.title('Inhalte')
 			.items([
-				S.divider().title('Global'),
-				singleton(S, 'site').title('Site').icon(EarthGlobeIcon),
-				S.documentTypeListItem('global-module').title('Global modules'),
+				S.divider().title('Einstellungen'),
+				singleton(S, 'site').title('Website-Einstellungen').icon(EarthGlobeIcon),
+				S.documentTypeListItem('navigation').title('Navigationen'),
+				S.documentTypeListItem('form').title('Formulare'),
+				S.documentTypeListItem('global-module').title('Globale Abschnitte'),
+				S.documentTypeListItem('redirect').title('Weiterleitungen'),
 
-				S.divider().title('Pages'),
-				S.documentTypeListItem('page').title('Pages').icon(DocumentIcon),
+				S.divider().title('Seiten'),
+				S.documentTypeListItem('page').title('Seiten').icon(DocumentIcon),
 				pageDirectoriesListItem(S, context),
 
-				S.divider().title('Projects'),
-				S.documentTypeListItem('project').title('Projects').icon(CaseIcon),
-				S.documentTypeListItem('project.tag').title('Project tags'),
-				S.documentTypeListItem('customer').title('Customers').icon(UsersIcon),
+				S.divider().title('Projekte'),
+				S.documentTypeListItem('project').title('Projekte').icon(CaseIcon),
+				S.documentTypeListItem('project.tag').title('Leistungen'),
+				S.documentTypeListItem('customer').title('Kunden').icon(UsersIcon),
 
-				S.divider().title('Blog'),
-				S.documentTypeListItem('blog.post').title('Posts'),
-				S.documentTypeListItem('blog.category').title('Categories'),
+				S.divider().title('Aktuelles'),
+				S.documentTypeListItem('blog.post').title('Beiträge'),
+				S.documentTypeListItem('blog.category').title('Kategorien'),
 
-				S.divider().title('Navigation'),
-				S.documentTypeListItem('navigation'),
-				S.documentTypeListItem('redirect').title('Redirects'),
-
-				S.divider().title('References'),
-				S.documentTypeListItem('announcement').title('Announcements'),
-				S.documentTypeListItem('form').title('Forms'),
+				S.divider().title('Sonstiges'),
 				S.documentTypeListItem('logo').title('Logos'),
-				S.documentTypeListItem('person').title('People'),
-				S.documentTypeListItem('quote').title('Quotes'),
-
-				S.divider().title('Drafts'),
 				S.listItem()
-					.title('Drafts')
+					.title('Entwürfe')
 					.icon(EmptyIcon)
 					.child(
 						S.documentList()
-							.title('Drafts')
+							.title('Entwürfe')
 							.apiVersion(apiVersion)
-							.filter(
-								'_originalId in path("drafts.**") && !(_type match "sanity.*")',
-							),
+							.filter('_originalId in path("drafts.**") && !(_type match "sanity.*")'),
 					),
 			]),
 })

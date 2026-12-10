@@ -1,123 +1,106 @@
-﻿import type { Get } from '@sanity/codegen'
-import { stegaClean } from 'next-sanity'
-import AccordionList from '@/modules/accordion-list'
-import BlogIndex from '@/modules/blog-index'
-import BlogPostContent from '@/modules/blog-post-content'
-import BlogPostList from '@/modules/blog-post-list'
-import Breadcrumbs from '@/modules/breadcrumbs'
-import Callout from '@/modules/callout'
-import CardList from '@/modules/card-list'
+﻿import { stegaClean } from 'next-sanity'
+import Accordion from '@/modules/accordion'
+import CallToAction from '@/modules/call-to-action'
 import CollectionFeed from '@/modules/collection-feed'
-import ContactList from '@/modules/contact-list'
-import CustomHTML from '@/modules/custom-html'
+import ContactPerson from '@/modules/contact-person'
 import EventCard from '@/modules/event-card'
 import FeatureGrid from '@/modules/feature-grid'
-import FormModule from '@/modules/form-module'
-import HeroCover from '@/modules/hero.cover'
-import HeroSplit from '@/modules/hero.split'
-import ImageGallery from '@/modules/image-gallery'
+import FormBlock from '@/modules/form-block'
+import Gallery from '@/modules/gallery'
+import Hero from '@/modules/hero'
 import LinkList from '@/modules/link-list'
-import LogoList from '@/modules/logo-list'
 import MediaText from '@/modules/media-text'
-import PersonList from '@/modules/person-list'
 import Pricing from '@/modules/pricing'
 import ProjectIntro from '@/modules/project-intro'
 import ProjectReveal from '@/modules/project-reveal'
 import Prose from '@/modules/prose'
-import QuoteList from '@/modules/quote-list'
-import SchemaMarkup from '@/modules/schema-markup'
-import SearchModule from '@/modules/search-module'
 import ShowcaseCards from '@/modules/showcase-cards'
 import Statement from '@/modules/statement'
-import StatList from '@/modules/stat-list'
-import StepList from '@/modules/step-list'
-import TabbedContent from '@/modules/tabbed-content'
-import TextSection from '@/modules/text-section'
+import TextBlock from '@/modules/text-block'
 import type { DynamicFetchOptions } from '@/sanity/lib/live'
-import type {
-	BLOG_POST_QUERY_RESULT,
-	ModuleAttributes,
-	PAGE_QUERY_RESULT,
-} from '@/sanity/types'
+import type { ModuleAttributes } from '@/sanity/types'
+import type { BreadcrumbItem } from '@/ui/breadcrumbs'
 
 const MODULES_MAP = {
-	'accordion-list': AccordionList,
-	'blog-index': BlogIndex,
-	'blog-post-content': BlogPostContent,
-	'blog-post-list': BlogPostList,
-	breadcrumbs: Breadcrumbs,
-	callout: Callout,
-	'card-list': CardList,
+	accordion: Accordion,
+	'call-to-action': CallToAction,
 	'collection-feed': CollectionFeed,
-	'contact-list': ContactList,
-	'custom-html': CustomHTML,
+	'contact-person': ContactPerson,
 	'event-card': EventCard,
 	'feature-grid': FeatureGrid,
-	'form-module': FormModule,
-	'hero.cover': HeroCover,
-	'hero.split': HeroSplit,
-	'image-gallery': ImageGallery,
+	'form-block': FormBlock,
+	gallery: Gallery,
+	hero: Hero,
 	'link-list': LinkList,
-	'logo-list': LogoList,
 	'media-text': MediaText,
-	'person-list': PersonList,
 	pricing: Pricing,
 	'project-intro': ProjectIntro,
 	'project-reveal': ProjectReveal,
 	prose: Prose,
-	'quote-list': QuoteList,
-	'schema-markup': SchemaMarkup,
-	'search-module': SearchModule,
 	'showcase-cards': ShowcaseCards,
 	statement: Statement,
-	'stat-list': StatList,
-	'step-list': StepList,
-	'tabbed-content': TabbedContent,
-	'text-section': TextSection,
+	'text-block': TextBlock,
 } as const
 
-export default function ({
-	page,
-	post,
+/** Context passed to every module (like `RenderBlocks` in the Payload prototype). */
+export type ModuleContext = {
+	/** Breadcrumbs of the current page (rendered by the hero). */
+	breadcrumbs?: BreadcrumbItem[]
+	/** Position of the module on the page. */
+	index: number
+	/** Project tags, only passed to the first module of a project. */
+	projectTags?: string[]
+}
+
+/** Props every module component receives besides its own fields. */
+export type ModuleBaseProps = {
+	_key?: string
+	_type?: string
+	attributes?: ModuleAttributes
+	context: ModuleContext
+}
+
+/** Modules that fetch their own data and need the perspective (see AGENTS.md). */
+const NEEDS_FETCH_OPTIONS = new Set(['collection-feed', 'hero', 'call-to-action'])
+
+export default function ModulesResolver({
+	modules,
+	breadcrumbs,
+	projectTags,
 	perspective,
 	stega,
 }: {
-	page?: PAGE_QUERY_RESULT
-	post?: BLOG_POST_QUERY_RESULT
+	modules?: any[] | null
+	breadcrumbs?: BreadcrumbItem[]
+	projectTags?: string[]
 } & Partial<DynamicFetchOptions>) {
-	const modules = [page, post].flatMap((item) => item?.modules ?? [])
-
-	const moduleSpecificProps = (module: ModuleProps) => {
-		switch (module._type) {
-			case 'blog-post-content':
-				return { post }
-			case 'breadcrumbs':
-				return { currentPage: page || post }
-			case 'blog-index':
-			case 'blog-post-list':
-			case 'collection-feed':
-				return { perspective, stega }
-			default:
-				return {}
-		}
-	}
+	if (!modules?.length) return null
 
 	return (
 		<>
-			{modules?.map((module, i) => {
-				if (!module) return null
+			{modules.map((module, index) => {
+				if (!module?._type) return null
 
 				const Component = MODULES_MAP[
 					module._type as keyof typeof MODULES_MAP
-				] as React.ComponentType
-
+				] as React.ComponentType<any>
 				if (!Component) return null
+
+				const context: ModuleContext = {
+					breadcrumbs,
+					index,
+					projectTags: index === 0 ? projectTags : undefined,
+				}
 
 				return (
 					<Component
-						key={`${module._key}-${i}`}
+						key={`${module._key}-${index}`}
 						{...module}
-						{...moduleSpecificProps(module)}
+						context={context}
+						{...(NEEDS_FETCH_OPTIONS.has(module._type) && {
+							perspective: perspective ?? 'published',
+							stega: stega ?? false,
+						})}
 					/>
 				)
 			})}
@@ -125,10 +108,10 @@ export default function ({
 	)
 }
 
-export type ModuleProps = Partial<
-	Get<PAGE_QUERY_RESULT | BLOG_POST_QUERY_RESULT, 'modules', 0>
-> & { attributes?: ModuleAttributes }
-
+/**
+ * Wrapper of every module: adds the id (anchor), `data-module` and the scoped
+ * CSS of the module attributes for Visual Editing.
+ */
 export function Module({
 	as: As = 'section',
 	_key,
@@ -136,13 +119,13 @@ export function Module({
 	attributes,
 	children,
 	...props
-}: Omit<ModuleProps, '_type' | '_key'> &
-	React.HTMLAttributes<HTMLElement> & {
-		as?: React.ElementType
-		_type?: string
-		_key?: string
-	}) {
-	const id = stegaClean(attributes?.uid) || `module-${_key}`
+}: React.HTMLAttributes<HTMLElement> & {
+	as?: React.ElementType
+	_type?: string
+	_key?: string
+	attributes?: ModuleAttributes | null
+}) {
+	const id = stegaClean(attributes?.uid) || (_key ? `module-${_key}` : undefined)
 	const css = stegaClean(attributes?.scopedCss?.code)
 
 	return (

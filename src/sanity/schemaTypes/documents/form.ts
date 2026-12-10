@@ -1,31 +1,119 @@
-import { defineField, defineType } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
 import { RxInput } from 'react-icons/rx'
+import { richTextField } from '../fragments/fields'
+
+const kinds = [
+	{ title: 'Text', value: 'text' },
+	{ title: 'E-Mail', value: 'email' },
+	{ title: 'Zahl', value: 'number' },
+	{ title: 'Mehrzeiliger Text', value: 'textarea' },
+	{ title: 'Auswahlliste', value: 'select' },
+	{ title: 'Checkbox', value: 'checkbox' },
+	{ title: 'Mehrfachauswahl', value: 'checkboxGroup' },
+	{ title: 'Hinweistext', value: 'message' },
+]
+
+const isMessage = ({ parent }: any) => parent?.kind === 'message'
+const hasOptions = ({ parent }: any) =>
+	!['select', 'checkboxGroup'].includes(parent?.kind)
 
 export default defineType({
 	name: 'form',
-	title: 'Form',
+	title: 'Formular',
 	type: 'document',
 	icon: RxInput,
 	fields: [
 		defineField({
-			name: 'identifier',
-			title: 'Identifier',
+			name: 'title',
+			title: 'Titel',
 			type: 'string',
-			placeholder: 'e.g. "contact" or "demo-request"',
+			validation: (Rule) => Rule.required(),
 		}),
 		defineField({
-			name: 'endpoint',
-			type: 'url',
+			name: 'fields',
+			title: 'Felder',
+			type: 'array',
+			of: [
+				defineArrayMember({
+					name: 'formField',
+					title: 'Feld',
+					type: 'object',
+					fields: [
+						defineField({
+							name: 'kind',
+							title: 'Art',
+							type: 'string',
+							options: { list: kinds },
+							initialValue: 'text',
+						}),
+						defineField({
+							name: 'name',
+							title: 'Name (technisch)',
+							description: 'Kleinbuchstaben ohne Leerzeichen, z. B. „email“.',
+							type: 'string',
+							hidden: isMessage,
+						}),
+						defineField({ name: 'label', title: 'Beschriftung', type: 'string', hidden: isMessage }),
+						defineField({ name: 'placeholder', title: 'Platzhalter', type: 'string', hidden: isMessage }),
+						defineField({ name: 'defaultValue', title: 'Standardwert', type: 'string', hidden: isMessage }),
+						defineField({ name: 'required', title: 'Pflichtfeld', type: 'boolean', hidden: isMessage }),
+						defineField({
+							name: 'width',
+							title: 'Breite (%)',
+							type: 'number',
+							options: { list: [25, 33, 50, 66, 75, 100] },
+							hidden: isMessage,
+						}),
+						defineField({
+							name: 'options',
+							title: 'Optionen',
+							type: 'array',
+							of: [
+								defineArrayMember({
+									name: 'option',
+									type: 'object',
+									fields: [
+										defineField({ name: 'label', title: 'Beschriftung', type: 'string' }),
+										defineField({ name: 'value', title: 'Wert', type: 'string' }),
+									],
+								}),
+							],
+							hidden: hasOptions,
+						}),
+						richTextField({
+							name: 'message',
+							title: 'Hinweistext',
+							variant: 'simple',
+							hidden: ({ parent }: any) => parent?.kind !== 'message',
+						}),
+					],
+					preview: {
+						select: { label: 'label', kind: 'kind', name: 'name' },
+						prepare: ({ label, kind, name }) => ({
+							title: label || name || 'Hinweistext',
+							subtitle: kinds.find((item) => item.value === kind)?.title,
+						}),
+					},
+				}),
+			],
+		}),
+		defineField({
+			name: 'submitButtonLabel',
+			title: 'Beschriftung des Buttons',
+			type: 'string',
+			initialValue: 'Senden',
+		}),
+		richTextField({
+			name: 'confirmationMessage',
+			title: 'Bestätigung nach dem Absenden',
+			variant: 'simple',
 		}),
 	],
 	preview: {
-		select: {
-			identifier: 'identifier',
-			endpoint: 'endpoint',
-		},
-		prepare: ({ identifier, endpoint }) => ({
-			title: identifier,
-			subtitle: endpoint,
+		select: { title: 'title', fields: 'fields' },
+		prepare: ({ title, fields }) => ({
+			title,
+			subtitle: `${fields?.length ?? 0} Felder`,
 		}),
 	},
 })

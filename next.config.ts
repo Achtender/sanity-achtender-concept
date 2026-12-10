@@ -10,6 +10,9 @@ const PRODUCTION_HOSTNAME = BASE_URL && new URL(BASE_URL).hostname
 const nextConfig: NextConfig = {
 	reactCompiler: true,
 
+	// The site uses trailing slashes, like the previous WordPress site and the Payload prototype
+	trailingSlash: true,
+
 	cacheComponents: true,
 	partialPrefetching: true,
 	cacheLife: { default: sanity },
@@ -22,7 +25,8 @@ const nextConfig: NextConfig = {
 	},
 
 	images: {
-		localPatterns: [{ pathname: '/api/og' }],
+		qualities: [50, 75],
+		localPatterns: [{ pathname: '/api/og' }, { pathname: '/_next/static/media/**' }],
 		remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
 	},
 
@@ -57,11 +61,12 @@ const nextConfig: NextConfig = {
 				'destination': select(
 					destination.type == 'internal' =>
 						select(
-							destination.internal->._type == 'blog.post' => '/aktuelles/' + coalesce(destination.internal->.categories[0]->slug.current, 'blog') + '/',
+							destination.internal->._type == 'blog.post' => '/aktuelles/' + coalesce(destination.internal->.category->slug.current, 'blog'),
+							destination.internal->._type == 'project' => '/referenzen',
 							''
 						) + select(
 							destination.internal->.metadata.slug.current == 'index' => '/',
-							'/' + destination.internal->.metadata.slug.current
+							'/' + destination.internal->.metadata.slug.current + '/'
 						),
 					destination.external
 				),

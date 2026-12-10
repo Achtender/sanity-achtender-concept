@@ -1,30 +1,27 @@
-import { VscChevronDown } from 'react-icons/vsc'
 import { ROUTES } from '@/lib/env'
-import HoverDetails from '@/ui/details/hover-details'
 import GlobalModules from './global-modules'
 
 export default function DraftModeBanner() {
 	return (
-		<HoverDetails className="accordion fixed right-0 bottom-0 bg-amber-200/60 backdrop-blur-xs">
-			<summary className="px-4 py-2 font-mono uppercase">
-				🚧 Draft mode
-				<VscChevronDown />
+		<details className="fixed right-0 bottom-0 z-50 bg-amber-200/80 text-sm backdrop-blur-xs">
+			<summary className="cursor-pointer px-4 py-2 font-strong uppercase">
+				Entwurfsmodus
 			</summary>
 
-			<menu className="p-4 pt-0">
+			<menu className="grid gap-1 p-4 pt-0">
 				<li>
-					<a href="/api/draft-mode/disable" className="link">
-						Exit draft mode
+					<a href="/api/draft-mode/disable" className="underline">
+						Entwurfsmodus beenden
 					</a>
 				</li>
 				<li>
-					<a href={`/${ROUTES.studio}`} className="link">
-						Open the Studio
+					<a href={`/${ROUTES.studio}`} className="underline">
+						Studio öffnen
 					</a>
 				</li>
 
 				<GlobalModules />
 			</menu>
-		</HoverDetails>
+		</details>
 	)
 }

@@ -1,86 +1,47 @@
-﻿import { defineField } from 'sanity'
-import { TfiLayoutMediaLeft } from 'react-icons/tfi'
-import { getBlockText } from '@/lib/utils'
+import { defineField } from 'sanity'
+import { ImageIcon } from '@sanity/icons/Image'
 import defineModule from '@/sanity/schemaTypes/fragments/define-module'
+import {
+	headingField,
+	imageField,
+	linksField,
+	richTextField,
+	toneField,
+} from '@/sanity/schemaTypes/fragments/fields'
 
 export default defineModule({
 	name: 'media-text',
-	title: 'Media & text',
+	title: 'Text mit Bild',
 	type: 'object',
-	icon: TfiLayoutMediaLeft,
-	groups: [
-		{ name: 'content', default: true },
-		{ name: 'image' },
-		{ name: 'options' },
-	],
+	icon: ImageIcon,
+	groups: [{ name: 'content', default: true }, { name: 'options' }],
 	fields: [
+		headingField({ group: 'content' }),
+		richTextField({ group: 'content' }),
+		linksField({ max: 4, group: 'content' }),
+		imageField({ group: 'content' }),
 		defineField({
-			name: 'eyebrow',
-			type: 'string',
-			group: 'content',
-		}),
-		defineField({
-			name: 'content',
-			type: 'array',
-			of: [{ type: 'block' }, { type: 'custom-html' }],
-			group: 'content',
-		}),
-		defineField({
-			name: 'ctas',
-			title: 'Call-to-actions',
-			type: 'array',
-			of: [{ type: 'cta' }],
-			group: 'content',
-		}),
-		defineField({
-			name: 'tone',
+			name: 'imagePosition',
+			title: 'Bildposition',
 			type: 'string',
 			options: {
-				layout: 'radio',
 				list: [
-					{ title: 'White', value: 'none' },
-					{ title: 'Cream', value: 'cream' },
-					{ title: 'Mint', value: 'mint' },
+					{ title: 'Rechts', value: 'end' },
+					{ title: 'Links', value: 'start' },
 				],
+				layout: 'radio',
 			},
-			initialValue: 'none',
+			initialValue: 'end',
 			group: 'options',
 		}),
-		defineField({
-			name: 'image',
-			type: 'image',
-			options: {
-				hotspot: true,
-				metadata: ['lqip'],
-			},
-			fieldsets: [{ name: 'options', options: { columns: 2 } }],
-			fields: [
-				defineField({
-					name: 'alt',
-					type: 'string',
-					fieldset: 'options',
-				}),
-				defineField({
-					name: 'onRight',
-					description: 'Show image on the right (desktop)',
-					type: 'boolean',
-					initialValue: false,
-					fieldset: 'options',
-				}),
-			],
-			group: 'image',
-			validation: (Rule) => Rule.required(),
-		}),
+		toneField(),
 	],
 	preview: {
-		select: {
-			content: 'content',
-			image: 'image',
-		},
-		prepare: ({ content, image }) => ({
-			title: getBlockText(content),
-			subtitle: 'Media & text',
-			media: image,
+		select: { title: 'heading', media: 'image' },
+		prepare: ({ title, media }) => ({
+			title: title || 'Text mit Bild',
+			subtitle: 'Text mit Bild',
+			media,
 		}),
 	},
 })

@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
-import { groq } from 'next-sanity'
+import { groq, stegaClean } from 'next-sanity'
+import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
-import { ROUTES } from '@/lib/env'
+import { Suspense, ViewTransition } from 'react'
+import { dev } from '@/lib/env'
 import { resolveOgImage } from '@/lib/og'
+import { pagePath, PROJECTS_BASE, projectPath } from '@/lib/paths'
 import ModulesResolver from '@/modules'
 import {
 	getDynamicFetchOptions,
@@ -11,17 +14,37 @@ import {
 	sanityFetchStaticParams,
 	type DynamicFetchOptions,
 } from '@/sanity/lib/live'
-import {
-	getSite,
-	GLOBAL_MODULE_EXCLUDE_QUERY,
-	MODULES_QUERY,
-} from '@/sanity/lib/queries'
+import { getSite, MODULES_QUERY } from '@/sanity/lib/queries'
+import { HintStartProject } from '@/ui/brand/hint-start-project'
+import { Breadcrumbs } from '@/ui/breadcrumbs'
+import { resolveHref } from '@/ui/cms-link'
+import { FooterCta } from '@/ui/layout/footer-cta'
+import Loading from '@/ui/loading'
+import { ProjectTags } from '@/ui/section'
 
 type Props = {
 	params: Promise<{ slug: string }>
 }
 
 export default async function ({ params }: Props) {
+	const { isEnabled: isDraftMode } = await draftMode()
+	const showDrafts = isDraftMode || dev
+
+	if (showDrafts) {
+		return (
+			<ViewTransition update="auto" default="none">
+				<Suspense fallback={<Loading className="wp-section" />}>
+					<DynamicProject params={params} />
+				</Suspense>
+			</ViewTransition>
+		)
+	}
+
+	const { slug } = await params
+	return <CachedProject slug={slug} perspective="published" stega={false} />
+}
+
+async function DynamicProject({ params }: Pick<Props, 'params'>) {
 	const [{ slug }, { perspective, stega }] = await Promise.all([
 		params,
 		getDynamicFetchOptions(),
@@ -36,53 +59,67 @@ async function CachedProject({
 	stega,
 }: { slug: string } & DynamicFetchOptions) {
 	'use cache'
-	const project = await getProject({ slug, perspective, stega })
+	const [project, site] = await Promise.all([
+		getProject({ slug, perspective, stega }),
+		getSite({ perspective, stega }),
+	])
 	if (!project) notFound()
 
-	const tags: { title?: string }[] = project.tags ?? []
+	const badgeHref = resolveHref(site?.projectBadgeLink as any) ?? '/projekt-starten/'
+	const tags = ((project.tags ?? []) as (string | null)[]).filter(
+		(tag): tag is string => Boolean(tag),
+	)
+	const breadcrumbs = [
+		{ label: 'Home', href: '/' },
+		{ label: project.overviewTitle ?? 'Projekte', href: pagePath(PROJECTS_BASE) },
+		{ label: project.title ?? '', href: projectPath(slug) },
+	]
+
+	// As on achtender.com, the tags are shown beside the first image of the project.
+	const first = project.modules?.[0]
+	const tagsBesideImage =
+		first?._type === 'gallery' &&
+		stegaClean(first.layout) === 'single' &&
+		!first.label
 
 	return (
-		<article>
-			<header className="section grid gap-8 py-10 md:py-14">
-				<nav aria-label="Breadcrumb" className="text-sm">
-					<ol className="flex items-center gap-2">
-						<li>
-							<a className="hover:underline" href="/">
-								Home
-							</a>
-						</li>
-						<li aria-hidden>/</li>
-						<li>
-							<a className="hover:underline" href={`/${ROUTES.projects}`}>
-								Projekte
-							</a>
-						</li>
-						<li aria-hidden>/</li>
-						<li className="line-clamp-1 text-foreground/60">{project.title}</li>
-					</ol>
-				</nav>
+		<>
+			<article>
+				<div className="wp-section">
+					<div className="wp-row">
+						<Breadcrumbs items={breadcrumbs} />
+					</div>
+					<div className="wp-row">
+						<div className="relative grid grid-cols-2 gap-6 md:grid-cols-12">
+							<div className="col-span-2 md:col-span-10 lg:col-span-9 xl:col-span-10">
+								{/* The introduction is the visible headline, the title is announced to screen readers. */}
+								<h1>
+									<span className="sr-only">{project.title}: </span>
+									<span className="page-lead block whitespace-pre-line">
+										{project.excerpt}
+									</span>
+								</h1>
+							</div>
+							<HintStartProject href={badgeHref} className="hidden lg:block" />
+						</div>
+					</div>
+					{tags.length && !tagsBesideImage ? (
+						<div className="wp-row">
+							<ProjectTags tags={tags} />
+						</div>
+					) : null}
+				</div>
 
-				<h1 className="max-w-5xl text-[clamp(1.75rem,3.6vw,3rem)] leading-tight font-medium text-balance">
-					<span className="sr-only">{project.title}: </span>
-					{project.excerpt}
-				</h1>
-
-				{!!tags.length && (
-					<ul className="flex flex-wrap gap-2">
-						{tags.map((tag, i) => (
-							<li
-								key={i}
-								className="technical rounded-full border border-stroke px-3 py-1 text-xs uppercase"
-							>
-								{tag.title}
-							</li>
-						))}
-					</ul>
-				)}
-			</header>
-
-			<ModulesResolver page={project as any} perspective={perspective} stega={stega} />
-		</article>
+				<ModulesResolver
+					modules={project.modules}
+					breadcrumbs={breadcrumbs}
+					projectTags={tagsBesideImage ? tags : undefined}
+					perspective={perspective}
+					stega={stega}
+				/>
+			</article>
+			<FooterCta perspective={perspective} stega={stega} />
+		</>
 	)
 }
 
@@ -95,21 +132,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		getProjectMetadata({ slug, perspective }),
 		getSite({ perspective, stega: false }),
 	])
-	const meta = (project as any)?.metadata ?? {}
+	const meta = project?.metadata ?? {}
+	const title = meta.title || project?.title
+	const description = meta.description || project?.excerpt
 
 	return {
-		title: meta.title || (project as any)?.title,
-		description: meta.description || (project as any)?.excerpt,
+		title,
+		description,
 		openGraph: {
 			type: 'article',
-			title: meta.title || (project as any)?.title,
-			description: meta.description || (project as any)?.excerpt,
-			url: `${process.env.NEXT_PUBLIC_BASE_URL}/${ROUTES.projects}/${slug}`,
+			title,
+			description,
+			url: projectPath(slug),
 			images: [
 				resolveOgImage({
-					image: meta.image || ((project as any)?.coverImage as any),
+					image: meta.image || project?.coverImage,
 					siteOgImage: site?.ogimage,
-					slug: `${ROUTES.projects}/${slug}`,
+					slug: `${PROJECTS_BASE}/${slug}`,
 				}),
 			],
 		},
@@ -117,7 +156,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			index: meta.noIndex ? false : undefined,
 		},
 		alternates: {
-			canonical: project ? `/${ROUTES.projects}/${slug}` : undefined,
+			canonical: project ? projectPath(slug) : undefined,
 		},
 	}
 }
@@ -140,7 +179,7 @@ async function getProject({
 	'use cache'
 	const { data } = await sanityFetch({
 		query: PROJECT_QUERY,
-		params: { slug, path: `${ROUTES.projects}/${slug}` },
+		params: { slug, overview: PROJECTS_BASE },
 		perspective,
 		stega,
 	})
@@ -160,15 +199,12 @@ async function getProjectMetadata({
 
 const PROJECT_QUERY = groq`
 	*[_type == 'project' && metadata.slug.current == $slug][0]{
-		...,
-		tags[]->{ title, 'slug': slug.current },
-		'modules': (
-			*[_type == 'global-module' && path == '*' && ${GLOBAL_MODULE_EXCLUDE_QUERY}].before[]
-			+ *[_type == 'global-module' && path != '*' && string::startsWith($path, path) && ${GLOBAL_MODULE_EXCLUDE_QUERY}].before[]
-			+ modules[]
-			+ *[_type == 'global-module' && path != '*' && string::startsWith($path, path) && ${GLOBAL_MODULE_EXCLUDE_QUERY}].after[]
-			+ *[_type == 'global-module' && path == '*' && ${GLOBAL_MODULE_EXCLUDE_QUERY}].after[]
-		)[]{ ${MODULES_QUERY} }
+		_id,
+		title,
+		excerpt,
+		'tags': tags[]->title,
+		'overviewTitle': *[_type == 'page' && metadata.slug.current == $overview][0].title,
+		'modules': modules[]{ ${MODULES_QUERY} }
 	}
 `
 

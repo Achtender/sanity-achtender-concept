@@ -1,121 +1,78 @@
 import { defineArrayMember, defineField } from 'sanity'
-import { TfiLayoutGrid3Alt } from 'react-icons/tfi'
-import { count } from '@/lib/utils'
+import { StackCompactIcon } from '@sanity/icons/StackCompact'
 import defineModule from '@/sanity/schemaTypes/fragments/define-module'
+import {
+	headingField,
+	imageField,
+	linkField,
+	toneField,
+} from '@/sanity/schemaTypes/fragments/fields'
 
 export default defineModule({
 	name: 'showcase-cards',
-	title: 'Showcase cards',
+	title: 'Karten mit Visual',
 	type: 'object',
-	icon: TfiLayoutGrid3Alt,
-	groups: [
-		{ name: 'content', default: true },
-		{ name: 'items' },
-		{ name: 'options' },
-	],
+	icon: StackCompactIcon,
+	groups: [{ name: 'content', default: true }, { name: 'options' }],
 	fields: [
-		defineField({
-			name: 'heading',
-			type: 'string',
-			group: 'content',
-		}),
+		headingField({ group: 'content' }),
 		defineField({
 			name: 'intro',
+			title: 'Einleitung',
+			description: 'Optional, steht rechts neben der Überschrift.',
 			type: 'text',
 			rows: 3,
 			group: 'content',
 		}),
 		defineField({
 			name: 'items',
+			title: 'Karten',
+			description: 'Drei Karten stehen nebeneinander, zwei oder vier in zwei Spalten.',
 			type: 'array',
-			description: 'Three cards in a row; two or four in two columns.',
-			validation: (Rule) => Rule.min(2).max(4),
 			of: [
 				defineArrayMember({
-					name: 'card',
+					name: 'item',
+					title: 'Karte',
 					type: 'object',
 					fields: [
-						defineField({
+						imageField({
 							name: 'visual',
-							type: 'image',
-							options: {
-								hotspot: true,
-								metadata: ['lqip'],
-							},
-							fields: [
-								defineField({
-									name: 'alt',
-									type: 'string',
-								}),
-							],
-							validation: (Rule) => Rule.required(),
+							title: 'Visual',
+							description: 'Füllt die Fläche im Format 3:2.',
 						}),
 						defineField({
 							name: 'title',
+							title: 'Titel',
 							type: 'string',
 							validation: (Rule) => Rule.required(),
 						}),
-						defineField({
-							name: 'text',
-							type: 'text',
-							rows: 3,
-						}),
-						defineField({
-							name: 'cta',
-							title: 'Call-to-action',
-							type: 'cta',
-						}),
+						defineField({ name: 'text', title: 'Text', type: 'text', rows: 4 }),
+						linkField(),
 					],
-					preview: {
-						select: {
-							title: 'title',
-							subtitle: 'text',
-							media: 'visual',
-						},
-					},
+					preview: { select: { title: 'title', media: 'visual' } },
 				}),
 			],
-			group: 'items',
+			validation: (Rule) => Rule.min(2).max(4),
+			group: 'content',
 		}),
 		defineField({
 			name: 'panelTone',
-			title: 'Visual panel color',
+			title: 'Farbe der Bildflächen',
 			type: 'string',
 			options: {
-				layout: 'radio',
 				list: [
-					{ title: 'Grey', value: 'muted' },
-					{ title: 'Cream', value: 'cream' },
+					{ title: 'Grau', value: 'muted' },
+					{ title: 'Creme', value: 'cream' },
 					{ title: 'Mint', value: 'mint' },
 				],
 			},
 			initialValue: 'muted',
 			group: 'options',
 		}),
-		defineField({
-			name: 'tone',
-			type: 'string',
-			options: {
-				layout: 'radio',
-				list: [
-					{ title: 'White', value: 'none' },
-					{ title: 'Cream', value: 'cream' },
-					{ title: 'Mint', value: 'mint' },
-					{ title: 'Dark', value: 'dark' },
-				],
-			},
-			initialValue: 'none',
-			group: 'options',
-		}),
+		toneField(['none', 'cream', 'mint']),
 	],
 	preview: {
-		select: {
-			heading: 'heading',
-			items: 'items',
-		},
-		prepare: ({ heading, items }) => ({
-			title: heading || 'Showcase cards',
-			subtitle: count(items, 'card'),
-		}),
+		select: { title: 'heading' },
+		prepare: ({ title }) => ({ title: title || 'Karten', subtitle: 'Karten mit Visual' }),
 	},
 })

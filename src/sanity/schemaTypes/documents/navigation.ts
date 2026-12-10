@@ -16,21 +16,10 @@ export default defineType({
 			validation: (Rule) => Rule.required(),
 		}),
 		defineField({
-			name: 'blurb',
-			type: 'array',
-			of: [
-				{
-					type: 'block',
-					styles: [{ title: 'Normal', value: 'normal' }],
-					lists: [],
-				},
-				{ type: 'custom-html' },
-			],
-		}),
-		defineField({
 			name: 'items',
+			title: 'Links',
 			type: 'array',
-			of: [{ type: 'link' }, { type: 'link.list' }, { type: 'megamenu' }],
+			of: [{ type: 'link' }],
 		}),
 	],
 	preview: {

@@ -1,17 +1,8 @@
 import { getImageAsset, isImageSource } from '@sanity/asset-utils'
 import groq from 'groq'
-import { AKTUELLES_BASE } from '@/lib/blog'
-import { BREADCRUMBS_QUERY } from '@/modules/breadcrumbs/query'
-import { CARD_LIST_QUERY } from '@/modules/card-list/query'
-import { FORM_MODULE_QUERY } from '@/modules/form-module/query'
-import { IMAGE_GALLERY_QUERY } from '@/modules/image-gallery/query'
-import { LOGO_LIST_QUERY } from '@/modules/logo-list/query'
-import { PERSON_LIST_QUERY } from '@/modules/person-list/query'
-import { PROSE_QUERY } from '@/modules/prose/query'
-import { QUOTE_LIST_QUERY } from '@/modules/quote-list/query'
-import { TABBED_CONTENT_QUERY } from '@/modules/tabbed-content/query'
+import { AKTUELLES_BASE } from '@/lib/paths'
 import { dataset, projectId } from '@/sanity/env'
-import { LINK_QUERY } from '@/sanity/lib/fragments'
+import { LINK_QUERY, MODULES_QUERY } from '@/sanity/lib/fragments'
 
 const PROJECT = { projectId, dataset } as const
 
@@ -28,37 +19,6 @@ const GLOBAL_MODULE_PATH_QUERY = groq`
 	&& ${GLOBAL_MODULE_EXCLUDE_QUERY}
 `
 
-const SIDEBAR_QUERY = groq`
-	...,
-	modules[]{
-		...,
-		_type == 'callout' => {
-			ctas[]{
-				...,
-				link{ ${LINK_QUERY} }
-			}
-		}
-	}
-`
-
-const MODULES_QUERY = groq`
-	...,
-	ctas[]{
-		...,
-		link{ ${LINK_QUERY} }
-	},
-	sidebar{ ${SIDEBAR_QUERY} },
-	${FORM_MODULE_QUERY},
-	${BREADCRUMBS_QUERY},
-	${CARD_LIST_QUERY},
-	${IMAGE_GALLERY_QUERY},
-	${LOGO_LIST_QUERY},
-	${PERSON_LIST_QUERY},
-	${PROSE_QUERY},
-	${QUOTE_LIST_QUERY},
-	${TABBED_CONTENT_QUERY},
-`
-
 const BLOG_CONTENT_QUERY = groq`
 	content[]{
 		...,
@@ -66,22 +26,8 @@ const BLOG_CONTENT_QUERY = groq`
 			...,
 			asset->
 		},
-		_type == 'ctas' => {
-			ctas[]{
-				...,
-				link{ ${LINK_QUERY} }
-			}
-		},
-		_type == 'accordion-list' => {
-			...,
-			accordions[]{
-				...,
-				content[]{ ... }
-			},
-			ctas[]{
-				...,
-				link{ ${LINK_QUERY} }
-			}
+		_type == 'link-button' => {
+			link{ ${LINK_QUERY} }
 		}
 	}
 `

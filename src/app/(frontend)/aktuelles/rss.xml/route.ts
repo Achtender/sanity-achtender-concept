@@ -1,17 +1,17 @@
 import { escapeHTML, toHTML } from '@portabletext/to-html'
 import { groq } from 'next-sanity'
-import { getBlockText } from '@/lib/utils'
+import { postPath, withTrailingSlash } from '@/lib/paths'
 import { urlFor } from '@/sanity/lib/image'
-import { getDynamicFetchOptions, sanityFetch, type DynamicFetchOptions } from '@/sanity/lib/live'
+import {
+	getDynamicFetchOptions,
+	sanityFetch,
+	type DynamicFetchOptions,
+} from '@/sanity/lib/live'
 import { LINK_QUERY } from '@/sanity/lib/queries'
-import type { AccordionList, BLOG_RSS_QUERY_RESULT, CodeGroup, Table } from '@/sanity/types'
+import type { BLOG_RSS_QUERY_RESULT } from '@/sanity/types'
+import { resolveHref, type ResolvedLink } from '@/ui/cms-link'
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL
-
-type RssCtas = Extract<
-	NonNullable<BLOG_RSS_QUERY_RESULT['posts'][number]['content']>[number],
-	{ _type: 'ctas' }
->
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? ''
 
 export async function GET() {
 	const { perspective } = await getDynamicFetchOptions({ allowDevPreview: false })
@@ -19,7 +19,7 @@ export async function GET() {
 	const rssXML = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>
 		<title><![CDATA[${site?.title ?? 'Achtender'} Aktuelles]]></title>
 		<description>${escapeHTML(blog?.metadata?.description ?? '')}</description>
-		<link>${BASE_URL}/aktuelles</link>
+		<link>${BASE_URL}/aktuelles/</link>
 		<language>de-DE</language>
 		<lastBuildDate>${new Date().toISOString()}</lastBuildDate>
 		${posts.map((post) => Item({ post })).join('')}</channel></rss>`
@@ -27,54 +27,48 @@ export async function GET() {
 	return new Response(rssXML, { headers: { 'Content-Type': 'application/rss+xml' } })
 }
 
-function Item({ post }: { post: BLOG_RSS_QUERY_RESULT['posts'][number] }) {
-	const category = (post as any).category?.slug?.current || 'blog'
-	const url = `${BASE_URL}/aktuelles/${category}/${post.metadata?.slug?.current}`
+type Post = BLOG_RSS_QUERY_RESULT['posts'][number]
+
+function Item({ post }: { post: Post }) {
+	const url = `${BASE_URL}${postPath(post.category?.slug?.current, post.metadata?.slug?.current)}`
+	const image = post.heroImage?.asset ? post.heroImage : post.metadata?.image
+
 	return `<item>
-		<title><![CDATA[${escapeHTML(post.title!)}]]></title>
-		<description><![CDATA[${escapeHTML(post.metadata?.description ?? '')}]]></description>
+		<title><![CDATA[${escapeHTML(post.title ?? '')}]]></title>
+		<description><![CDATA[${escapeHTML(post.excerpt ?? post.metadata?.description ?? '')}]]></description>
 		<link>${url}</link>
 		<guid isPermaLink="true">${url}</guid>
 		${[
-			post.publishDate && `<pubDate>${new Date(post.publishDate).toISOString()}</pubDate>`,
-			(post as any).category?.title
-				? `<category>${escapeHTML((post as any).category.title)}</category>`
-				: '',
-			post.author && `<dc:creator>${escapeHTML((post.author as any).name)}</dc:creator>`,
-			post.metadata?.image && `<enclosure url="${urlFor(post.metadata.image).format('jpg').url()}" length="0" type="image/jpeg" />`,
+			post.publishDate && `<pubDate>${new Date(post.publishDate).toUTCString()}</pubDate>`,
+			post.category?.title ? `<category>${escapeHTML(post.category.title)}</category>` : '',
+			image?.asset &&
+				`<enclosure url="${urlFor(image).format('jpg').url()}" length="0" type="image/jpeg" />`,
 			post.content &&
 				`<content:encoded><![CDATA[${toHTML(post.content as any, {
 					components: {
-						marks: { code: ({ text }: any) => `<code>${escapeHTML(text)}</code>` },
+						marks: {
+							link: ({ children, value }: any) =>
+								value?.href
+									? `<a href="${escapeHTML(withTrailingSlash(value.href))}">${children}</a>`
+									: children,
+						},
 						types: {
-							image: ({ value: { alt = '', figcaption, ...value } }: any) =>
-								`<figure>${[`<img src="${urlFor(value).url()}" alt="${escapeHTML(alt)}" />`, figcaption && `<figcaption>${escapeHTML(getBlockText(figcaption))}</figcaption>`].filter(Boolean).join('')}</figure>`,
-							code: ({ value: { code } }: any) => code && `<pre><code>${escapeHTML(code)}</code></pre>`,
-							'code-group': ({ value }: { value: CodeGroup }) => (value.tabs?.filter((t) => t.code?.code) ?? []).map((tab) => `<pre><code>${escapeHTML(tab.code!.code!)}</code></pre>`).join(''),
-							table: ({ value }: { value: Table }) => {
-								const rows = value.rows ?? []
-								if (!rows.length) return ''
-								const headerCount = Math.max(0, Math.min(value.headerRows ?? 0, rows.length))
-								const headerRows = rows.slice(0, headerCount)
-								const bodyRows = rows.slice(headerCount)
-								const renderRow = (row: any, tag: 'th' | 'td') => `<tr>${row.cells?.map((cell: any) => `<${tag}>${cell.value?.length ? toHTML(cell.value as any) : ''}</${tag}>`).join('') ?? ''}</tr>`
-								return `<table>${[headerRows.length && `<thead>${headerRows.map((r) => renderRow(r, 'th')).join('')}</thead>`, bodyRows.length && `<tbody>${bodyRows.map((r) => renderRow(r, 'td')).join('')}</tbody>`].filter(Boolean).join('')}</table>`
+							image: ({ value: { alt = '', ...value } }: any) =>
+								`<figure><img src="${urlFor(value).url()}" alt="${escapeHTML(alt)}" /></figure>`,
+							'link-button': ({ value }: any) => {
+								const link = value?.link as ResolvedLink | undefined
+								const href = resolveHref(link)
+								const label = link?.label || link?.internal?.title
+								return href && label
+									? `<p><a href="${escapeHTML(href)}">${escapeHTML(label)}</a></p>`
+									: ''
 							},
-							'schema-markup': () => '',
-							'custom-html': ({ value: { html } }: any) => html?.code?.replace(/<script\b[\s\S]*?<\/script>/gi, ''),
-							'accordion-list': ({ value: { eyebrow, intro, accordions } }: { value: AccordionList }) => [eyebrow && `<p>${escapeHTML(eyebrow)}</p>`, intro?.length && toHTML(intro as any), accordions?.map((a) => `<details${a.open ? ' open' : ''}><summary>${escapeHTML(a.summary ?? 'Details')}</summary>${a.content?.length ? toHTML(a.content as any) : ''}</details>`).join('')].filter(Boolean).join(''),
-							ctas: ({ value }: { value: RssCtas }) => value.ctas?.map((cta) => {
-								const link = cta.link as any
-								const internal = link?.internal && 'slug' in link.internal ? link.internal : null
-								const href = link?.type === 'internal' && internal?.slug ? [internal.slug, link.params].filter(Boolean).join('') : link?.type === 'external' ? link?.external : null
-								const label = link?.label || internal?.title || link?.external
-								if (!href || !label) return null
-								return `<a href="${escapeHTML(href)}">${escapeHTML(label)}</a>`
-							}).filter(Boolean).join(' ') ?? '',
 						},
 					},
 				})}]]></content:encoded>`,
-		].filter(Boolean).join('')}
+		]
+			.filter(Boolean)
+			.join('')}
 	</item>`
 }
 
@@ -94,13 +88,14 @@ const BLOG_RSS_QUERY = groq`{
 	'blog': *[_type == 'page' && metadata.slug.current == $blogDir][0]{ metadata },
 	'posts': *[_type == 'blog.post' && metadata.noIndex != true]|order(publishDate desc){
 		title,
+		excerpt,
+		heroImage,
 		content[]{
 			...,
-			_type == 'ctas' => { ctas[]{ ..., link{ ${LINK_QUERY} } } }
+			_type == 'link-button' => { link{ ${LINK_QUERY} } }
 		},
 		publishDate,
 		category->{ title, slug },
-		author->{ name },
 		metadata
 	}
 }`

@@ -13,24 +13,34 @@ export default defineType({
 	fields: [
 		defineField({
 			name: 'label',
+			title: 'Beschriftung',
 			type: 'string',
 		}),
 		defineField({
 			name: 'type',
+			title: 'Linktyp',
 			type: 'string',
 			options: {
 				layout: 'radio',
-				list: ['internal', 'external'],
+				list: [
+					{ title: 'Interne Seite', value: 'internal' },
+					{ title: 'Eigene URL', value: 'external' },
+					{ title: 'Datei', value: 'file' },
+				],
 			},
+			initialValue: 'internal',
 		}),
 		defineField({
 			name: 'internal',
+			title: 'Ziel',
 			type: 'reference',
 			to: [{ type: 'page' }, { type: 'blog.post' }, { type: 'project' }],
 			hidden: ({ parent }) => parent?.type !== 'internal',
 		}),
 		defineField({
 			name: 'external',
+			title: 'URL',
+			description: 'Z. B. https://…, /pfad/, mailto:… oder tel:…',
 			placeholder: 'https://example.com',
 			type: 'url',
 			validation: (Rule) =>
@@ -41,11 +51,23 @@ export default defineType({
 			hidden: ({ parent }) => parent?.type !== 'external',
 		}),
 		defineField({
+			name: 'file',
+			title: 'Datei',
+			description: 'Z. B. ein PDF zum Herunterladen.',
+			type: 'file',
+			hidden: ({ parent }) => parent?.type !== 'file',
+		}),
+		defineField({
 			name: 'params',
-			title: 'URL parameters',
-			placeholder: 'e.g. #jump-link or ?foo=bar',
+			title: 'URL-Parameter',
+			placeholder: 'z. B. #anker oder ?foo=bar',
 			type: 'string',
 			hidden: ({ parent }) => parent?.type !== 'internal',
+		}),
+		defineField({
+			name: 'newTab',
+			title: 'In neuem Tab öffnen',
+			type: 'boolean',
 		}),
 	],
 	preview: {

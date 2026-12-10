@@ -1,42 +1,26 @@
-﻿import { defineField } from 'sanity'
+import { defineField } from 'sanity'
 import { BlockquoteIcon } from '@sanity/icons/Blockquote'
-import { getBlockText } from '@/lib/utils'
 import defineModule from '@/sanity/schemaTypes/fragments/define-module'
+import { linkField } from '@/sanity/schemaTypes/fragments/fields'
 
 export default defineModule({
 	name: 'statement',
-	title: 'Statement',
+	title: 'Leitgedanke',
 	type: 'object',
 	icon: BlockquoteIcon,
-	groups: [{ name: 'content', default: true }],
 	fields: [
 		defineField({
-			name: 'eyebrow',
-			type: 'string',
-			group: 'content',
-		}),
-		defineField({
-			name: 'content',
-			type: 'array',
-			of: [{ type: 'block' }],
-			group: 'content',
+			name: 'text',
+			title: 'Text',
+			description: 'Großer, fett gesetzter Text, z. B. die Einleitung auf der Startseite.',
+			type: 'text',
+			rows: 4,
 			validation: (Rule) => Rule.required(),
 		}),
-		defineField({
-			name: 'ctas',
-			title: 'Call-to-actions',
-			type: 'array',
-			of: [{ type: 'cta' }],
-			group: 'content',
-		}),
+		linkField(),
 	],
 	preview: {
-		select: {
-			content: 'content',
-		},
-		prepare: ({ content }) => ({
-			title: getBlockText(content),
-			subtitle: 'Statement',
-		}),
+		select: { title: 'text' },
+		prepare: ({ title }) => ({ title, subtitle: 'Leitgedanke' }),
 	},
 })

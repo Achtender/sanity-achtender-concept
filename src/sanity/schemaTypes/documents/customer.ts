@@ -27,14 +27,25 @@ export default defineType({
 			validation: (Rule) => Rule.required(),
 		}),
 		defineField({
+			name: 'location',
+			title: 'Ort',
+			type: 'string',
+		}),
+		defineField({
 			name: 'url',
 			type: 'url',
 			title: 'Website',
 		}),
 		defineField({
 			name: 'featured',
+			title: 'Markiert (für Übersichten „Nur markierte Kunden“)',
 			type: 'boolean',
 			initialValue: false,
+		}),
+		defineField({
+			name: 'order',
+			title: 'Reihenfolge',
+			type: 'number',
 		}),
 	],
 	preview: {

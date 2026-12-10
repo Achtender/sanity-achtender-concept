@@ -1,89 +1,56 @@
-import { PortableText } from 'next-sanity'
-import { cn, toneClassName } from '@/lib/utils'
-import { Module } from '@/modules'
-import CustomHTML from '@/modules/custom-html'
+import type { ModuleBaseProps } from '@/modules'
+import { ProjectImage, ProjectSection } from '@/modules/project-intro'
 import type { ProjectReveal } from '@/sanity/types'
-import CTAList from '@/ui/cta-list'
-import ProjectSection, { ProjectImage } from '@/ui/project-section'
+import { CMSLink, resolveHref, type ResolvedLink } from '@/ui/cms-link'
+import { imageSizes } from '@/ui/media'
+import RichText, { hasRichText } from '@/ui/rich-text'
+import { SideLabel } from '@/ui/section'
 
-function richTextComponents() {
-	return {
-		types: {
-			'custom-html': ({ value }: any) => <CustomHTML {...value} />,
-		},
-	}
-}
-
-export default function ({
+export default function ProjectRevealModule({
 	label,
-	labelCta,
+	labelLink,
+	imageOne,
 	heading,
 	contentOne,
 	contentTwo,
-	imageOne,
 	imageTwo,
 	imageThree,
-	tone,
+	context: _context,
 	...props
-}: ProjectReveal) {
-	const hasText = !!contentOne?.length || !!contentTwo?.length
-	const link = labelCta?.link
+}: Omit<ProjectReveal, '_type'> & ModuleBaseProps) {
+	const hasText = hasRichText(contentOne) || hasRichText(contentTwo)
+	const link = labelLink as ResolvedLink | undefined
+
+	const sideLabel = resolveHref(link) ? (
+		<CMSLink link={link} />
+	) : label ? (
+		<SideLabel uppercase={false}>{label}</SideLabel>
+	) : null
 
 	return (
-		<Module className={cn('py-16 md:py-20', toneClassName(tone))} {...props}>
-			<ProjectSection
-				label={
-					link ? (
-						<CTAList
-							ctas={[labelCta!]}
-							className="not-prose"
-						/>
-					) : (
-						label
-					)
-				}
-			>
-				<div className="grid gap-20">
-					<ProjectImage image={imageOne} width={1400} />
+		<ProjectSection label={sideLabel} {...props}>
+			<div className="grid gap-20">
+				{imageOne?.asset ? <ProjectImage image={imageOne} size={imageSizes.wide} /> : null}
 
-					{(heading || hasText) && (
-						<div className="flex max-w-5xl flex-col gap-6">
-							{heading && <h2 className="h3">{heading}</h2>}
-							{hasText && (
-								<div className="grid gap-6 lg:grid-cols-2">
-									{contentOne?.length ? (
-										<div className="prose">
-											<PortableText
-												value={contentOne}
-												components={richTextComponents()}
-											/>
-										</div>
-									) : (
-										<div />
-									)}
-									{contentTwo?.length ? (
-										<div className="prose">
-											<PortableText
-												value={contentTwo}
-												components={richTextComponents()}
-											/>
-										</div>
-									) : (
-										<div />
-									)}
-								</div>
-							)}
-						</div>
-					)}
+				{heading || hasText ? (
+					<div className="flex max-w-270 flex-col gap-6">
+						{heading ? <h2 className="page-h2-small">{heading}</h2> : null}
+						{hasText ? (
+							<div className="grid gap-6 lg:grid-cols-2">
+								{hasRichText(contentOne) ? <RichText value={contentOne} /> : <div />}
+								{hasRichText(contentTwo) ? <RichText value={contentTwo} /> : <div />}
+							</div>
+						) : null}
+					</div>
+				) : null}
 
-					{(imageTwo || imageThree) && (
-						<div className="page-pattern-grid">
-							{imageTwo ? <ProjectImage image={imageTwo} /> : <div />}
-							{imageThree ? <ProjectImage image={imageThree} /> : <div />}
-						</div>
-					)}
-				</div>
-			</ProjectSection>
-		</Module>
+				{imageTwo?.asset || imageThree?.asset ? (
+					<div className="page-pattern-grid">
+						{imageTwo?.asset ? <ProjectImage image={imageTwo} /> : <div />}
+						{imageThree?.asset ? <ProjectImage image={imageThree} /> : <div />}
+					</div>
+				) : null}
+			</div>
+		</ProjectSection>
 	)
 }
