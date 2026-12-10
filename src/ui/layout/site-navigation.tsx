@@ -160,7 +160,7 @@ export function SiteNavigation({ mainNav, menuNav, cta }: Props) {
 					<Dialog.Overlay className="data-[state=open]:animate-in data-[state=open]:fade-in-0 fixed inset-0 z-40 bg-black/10" />
 					<Dialog.Content
 						aria-describedby={undefined}
-						className="pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center outline-none"
+						className="pointer-events-none! fixed inset-x-0 top-0 z-50 flex flex-col items-center outline-none"
 					>
 						<div className="wp-row items-end pt-[3px]">
 							<div

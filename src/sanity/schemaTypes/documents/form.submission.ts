@@ -3,17 +3,19 @@ import { InboxIcon } from '@sanity/icons/Inbox'
 
 /**
  * A form submission, created by `/api/form-submit` (never by editors).
- * Contains personal data: delete entries once they have been handled.
+ * IDs use the `form-submission.` path, so they are not readable through the
+ * public dataset API. Fields are read-only (not the whole type), so editors can
+ * still delete entries — they contain personal data.
  */
 export default defineType({
 	name: 'form.submission',
 	title: 'Formular-Eingang',
 	type: 'document',
 	icon: InboxIcon,
-	readOnly: true,
 	fields: [
 		defineField({
 			name: 'form',
+			readOnly: true,
 			title: 'Formular',
 			type: 'reference',
 			to: [{ type: 'form' }],
@@ -22,22 +24,26 @@ export default defineType({
 		}),
 		defineField({
 			name: 'formTitle',
+			readOnly: true,
 			title: 'Formular (Titel beim Absenden)',
 			type: 'string',
 		}),
 		defineField({
 			name: 'submittedAt',
+			readOnly: true,
 			title: 'Eingegangen am',
 			type: 'datetime',
 			options: { dateFormat: 'DD.MM.YYYY', timeFormat: 'HH:mm' },
 		}),
 		defineField({
 			name: 'page',
+			readOnly: true,
 			title: 'Gesendet von Seite',
 			type: 'string',
 		}),
 		defineField({
 			name: 'data',
+			readOnly: true,
 			title: 'Angaben',
 			type: 'array',
 			of: [

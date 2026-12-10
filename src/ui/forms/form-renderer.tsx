@@ -64,7 +64,8 @@ const defaultValues = (fields: FormField[] = []): Values =>
 		fields
 			.filter((field) => field.name && kindOf(field) !== 'message')
 			.map((field) => [
-				field.name as string,
+				// same key as `register()` below, which also uses the cleaned name
+				stegaClean(field.name) as string,
 				field.defaultValue ??
 					(kindOf(field) === 'checkbox'
 						? false
@@ -104,6 +105,8 @@ export function FormRenderer({ form, appearance = 'default', className }: Props)
 		setStatus('loading')
 
 		const { [HONEYPOT_FIELD]: honeypot, ...rest } = values
+		// Multiple choices stay a list (option labels may contain commas). `stegaClean`
+		// removes the invisible Visual Editing markers that option labels carry in draft mode.
 		const submissionData = Object.entries(rest).map(([field, value]) => ({
 			field,
 			value:
@@ -112,8 +115,8 @@ export function FormRenderer({ form, appearance = 'default', className }: Props)
 						? 'Ja'
 						: 'Nein'
 					: Array.isArray(value)
-						? value.join(', ')
-						: String(value ?? ''),
+						? value.map((item) => stegaClean(item))
+						: stegaClean(String(value ?? '')),
 		}))
 
 		try {

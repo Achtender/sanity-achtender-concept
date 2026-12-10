@@ -8441,6 +8441,13 @@
         },
         "optional": true
       },
+      "sendToNewsletter": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
       "fields": {
         "type": "objectAttribute",
         "value": {

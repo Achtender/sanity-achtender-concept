@@ -15820,7 +15820,7 @@
               "label": "Telefonnummer",
               "width": 50,
               "defaultValue": null,
-              "required": true,
+              "required": false,
               "blockName": null,
               "blockType": "text"
             },
@@ -16926,7 +16926,7 @@
               "label": "Telefonnummer",
               "width": 50,
               "defaultValue": null,
-              "required": true,
+              "required": false,
               "blockName": null,
               "blockType": "text"
             },

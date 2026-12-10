@@ -1295,6 +1295,7 @@ export type Form = {
 	_updatedAt: string
 	_rev: string
 	title?: string
+	sendToNewsletter?: boolean
 	fields?: Array<{
 		kind?:
 			| 'text'
@@ -3085,6 +3086,7 @@ export type POST_QUERY_RESULT = {
 					_updatedAt: string
 					_rev: string
 					title?: string
+					sendToNewsletter?: boolean
 					fields?: Array<{
 						kind?:
 							| 'checkbox'
@@ -6159,6 +6161,7 @@ export type PROJECT_QUERY_RESULT = {
 					_updatedAt: string
 					_rev: string
 					title?: string
+					sendToNewsletter?: boolean
 					fields?: Array<{
 						kind?:
 							| 'checkbox'
@@ -8523,6 +8526,7 @@ export type SITE_QUERY_RESULT = {
 		_updatedAt: string
 		_rev: string
 		title?: string
+		sendToNewsletter?: boolean
 		fields?: Array<{
 			kind?:
 				| 'checkbox'
@@ -10015,6 +10019,7 @@ export type PAGE_QUERY_RESULT = {
 					_updatedAt: string
 					_rev: string
 					title?: string
+					sendToNewsletter?: boolean
 					fields?: Array<{
 						kind?:
 							| 'checkbox'

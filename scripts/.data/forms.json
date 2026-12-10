@@ -1,767 +1,767 @@
 [
-  {
-    "id": 4,
-    "title": "Newsletteranmeldung",
-    "fields": [
-      {
-        "id": "6b17f808cd22167ed8d1447b",
-        "message": {
-          "root": {
-            "type": "root",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "type": "paragraph",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "Neuigkeiten aus der Agentur, Einblicke in aktuelle Projekte und die nächsten Termine für Linsen mit Spätzle – direkt in Ihr Postfach.",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": null,
-                "textStyle": "",
-                "textFormat": 0
-              }
-            ],
-            "direction": null
-          }
-        },
-        "blockName": null,
-        "blockType": "message"
-      },
-      {
-        "id": "6b17f808cd22167ed8d1447c",
-        "name": "email",
-        "label": "E-Mail-Adresse",
-        "width": 100,
-        "required": true,
-        "blockName": null,
-        "blockType": "email"
-      },
-      {
-        "id": "6b17f808cd22167ed8d1447f",
-        "name": "themen",
-        "label": "Themen",
-        "width": null,
-        "required": null,
-        "blockName": null,
-        "options": [
-          {
-            "id": "6b17f808cd22167ed8d1447d",
-            "label": "Agentur-News"
-          },
-          {
-            "id": "6b17f808cd22167ed8d1447e",
-            "label": "Linsen mit Spätzle"
-          }
-        ],
-        "blockType": "checkboxGroup"
-      }
-    ],
-    "submitButtonLabel": "Anmelden",
-    "confirmationType": "message",
-    "confirmationMessage": {
-      "root": {
-        "type": "root",
-        "format": "",
-        "indent": 0,
-        "version": 1,
-        "children": [
-          {
-            "type": "paragraph",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "mode": "normal",
-                "text": "Vielen Dank! Bitte bestätigen Sie Ihre Anmeldung über den Link in der E-Mail, die wir Ihnen gerade geschickt haben.",
-                "type": "text",
-                "style": "",
-                "detail": 0,
-                "format": 0,
-                "version": 1
-              }
-            ],
-            "direction": null,
-            "textStyle": "",
-            "textFormat": 0
-          }
-        ],
-        "direction": null
-      }
-    },
-    "redirect": {
-      "url": null
-    },
-    "updatedAt": "2026-12-08T12:28:56.241Z",
-    "createdAt": "2026-12-08T12:23:58.401Z",
-    "emails": []
-  },
-  {
-    "id": 3,
-    "title": "Linsenessen Anmeldung",
-    "fields": [
-      {
-        "id": "6b17f807cd22167ed8d1446e",
-        "name": "unternehmen",
-        "label": "Unternehmen",
-        "width": 50,
-        "defaultValue": null,
-        "required": null,
-        "blockName": null,
-        "blockType": "text"
-      },
-      {
-        "id": "6b17f807cd22167ed8d1446f",
-        "name": "email",
-        "label": "E-Mail Adresse",
-        "width": 50,
-        "required": true,
-        "blockName": null,
-        "blockType": "email"
-      },
-      {
-        "id": "6b17f807cd22167ed8d14470",
-        "name": "vorname",
-        "label": "Vorname",
-        "width": 50,
-        "defaultValue": null,
-        "required": true,
-        "blockName": null,
-        "blockType": "text"
-      },
-      {
-        "id": "6b17f807cd22167ed8d14471",
-        "name": "nachname",
-        "label": "Nachname",
-        "width": 50,
-        "defaultValue": null,
-        "required": true,
-        "blockName": null,
-        "blockType": "text"
-      },
-      {
-        "id": "6b17f807cd22167ed8d14476",
-        "name": "termine",
-        "label": "Terminauswahl",
-        "width": null,
-        "required": true,
-        "blockName": null,
-        "options": [
-          {
-            "id": "6b17f807cd22167ed8d14472",
-            "label": "Mittwoch, 02. Dezember 2026"
-          },
-          {
-            "id": "6b17f807cd22167ed8d14473",
-            "label": "Mittwoch, 24. Februar 2027"
-          },
-          {
-            "id": "6b17f807cd22167ed8d14474",
-            "label": "Dienstag, 06. April 2027"
-          },
-          {
-            "id": "6b17f807cd22167ed8d14475",
-            "label": "Mittwoch, 12. Mai 2027"
-          }
-        ],
-        "blockType": "checkboxGroup"
-      },
-      {
-        "id": "6b17f807cd22167ed8d14477",
-        "name": "anmerkungen",
-        "label": "Sonstige Anmerkungen",
-        "width": 100,
-        "defaultValue": null,
-        "required": null,
-        "blockName": null,
-        "blockType": "textarea"
-      },
-      {
-        "id": "6b17f807cd22167ed8d14478",
-        "message": {
-          "root": {
-            "type": "root",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "type": "paragraph",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer ",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  },
-                  {
-                    "id": "6b17f806cd22167ed8d14455",
-                    "type": "link",
-                    "fields": {
-                      "url": "/datenschutz/",
-                      "newTab": false,
-                      "linkType": "custom"
-                    },
-                    "format": "",
-                    "indent": 0,
-                    "version": 3,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Datenschutzerklärung",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": null
-                  },
-                  {
-                    "mode": "normal",
-                    "text": ".",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": null,
-                "textStyle": "",
-                "textFormat": 0
-              }
-            ],
-            "direction": null
-          }
-        },
-        "blockName": null,
-        "blockType": "message"
-      },
-      {
-        "id": "6b17f807cd22167ed8d14479",
-        "name": "datenschutz",
-        "label": "Ich habe die Datenschutzbestimmungen gelesen und akzeptiere diese.",
-        "width": 100,
-        "required": true,
-        "defaultValue": null,
-        "blockName": null,
-        "blockType": "checkbox"
-      },
-      {
-        "id": "6b17f807cd22167ed8d1447a",
-        "message": {
-          "root": {
-            "type": "root",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "type": "paragraph",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "Die Teilnahmeplätze sind begrenzt. Nach dem Absenden des Formulars erhältst du eine Bestätigung per E-Mail. Erst mit dieser Bestätigung ist deine Anmeldung verbindlich. Sollte es aufgrund unvorhergesehener Umstände (z. B. Krankheit) zu Änderungen oder Absagen kommen, informieren wir dich rechtzeitig. Gleiches gilt, falls ein Termin bereits ausgebucht ist oder nicht stattfinden kann.",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": null,
-                "textStyle": "",
-                "textFormat": 0
-              },
-              {
-                "type": "paragraph",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "Wir weisen darauf hin, dass während der Veranstaltung Foto- und Videoaufnahmen gemacht werden. Diese können in Zusammenhang mit der Berichterstattung über die Veranstaltung auf unserer Internetseite, auf Social Media-Kanälen und in der regionalen Presse veröffentlicht werden, um über diese Veranstaltung öffentlichkeitswirksam zu informieren. Wenn du nicht fotografiert oder gefilmt werden möchtest, sprich uns bitte vor oder während der Veranstaltung an, damit dein Wunsch berücksichtigt werden kann.",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": null,
-                "textStyle": "",
-                "textFormat": 0
-              }
-            ],
-            "direction": null
-          }
-        },
-        "blockName": null,
-        "blockType": "message"
-      }
-    ],
-    "submitButtonLabel": "Senden",
-    "confirmationType": "message",
-    "confirmationMessage": {
-      "root": {
-        "type": "root",
-        "format": "",
-        "indent": 0,
-        "version": 1,
-        "children": [
-          {
-            "type": "paragraph",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "mode": "normal",
-                "text": "Danke für deine Anmeldung! Du erhältst in Kürze eine Bestätigung per E-Mail.",
-                "type": "text",
-                "style": "",
-                "detail": 0,
-                "format": 0,
-                "version": 1
-              }
-            ],
-            "direction": null,
-            "textStyle": "",
-            "textFormat": 0
-          }
-        ],
-        "direction": null
-      }
-    },
-    "redirect": {
-      "url": null
-    },
-    "updatedAt": "2026-12-08T12:28:55.683Z",
-    "createdAt": "2026-12-08T12:23:58.095Z",
-    "emails": []
-  },
-  {
-    "id": 2,
-    "title": "Projektanfrage",
-    "fields": [
-      {
-        "id": "6b17f807cd22167ed8d1445d",
-        "name": "unternehmen",
-        "label": "Unternehmen",
-        "width": 100,
-        "defaultValue": null,
-        "required": null,
-        "blockName": null,
-        "blockType": "text"
-      },
-      {
-        "id": "6b17f807cd22167ed8d1445e",
-        "name": "name",
-        "label": "Name",
-        "width": 50,
-        "defaultValue": null,
-        "required": true,
-        "blockName": null,
-        "blockType": "text"
-      },
-      {
-        "id": "6b17f807cd22167ed8d1445f",
-        "name": "email",
-        "label": "E-Mail-Adresse",
-        "width": 50,
-        "required": true,
-        "blockName": null,
-        "blockType": "email"
-      },
-      {
-        "id": "6b17f807cd22167ed8d14460",
-        "name": "telefon",
-        "label": "Telefonnummer",
-        "width": 50,
-        "defaultValue": null,
-        "required": true,
-        "blockName": null,
-        "blockType": "text"
-      },
-      {
-        "id": "6b17f807cd22167ed8d14461",
-        "name": "beschreibung",
-        "label": "Kurze Beschreibung",
-        "width": 100,
-        "defaultValue": null,
-        "required": null,
-        "blockName": null,
-        "blockType": "textarea"
-      },
-      {
-        "id": "6b17f807cd22167ed8d14467",
-        "name": "projektart",
-        "label": "Welche Art von Projekt planen Sie?",
-        "width": null,
-        "required": true,
-        "blockName": null,
-        "options": [
-          {
-            "id": "6b17f807cd22167ed8d14462",
-            "label": "Marke & Strategie"
-          },
-          {
-            "id": "6b17f807cd22167ed8d14463",
-            "label": "Corporate Design"
-          },
-          {
-            "id": "6b17f807cd22167ed8d14464",
-            "label": "Brand Design"
-          },
-          {
-            "id": "6b17f807cd22167ed8d14465",
-            "label": "Web UX/UI"
-          },
-          {
-            "id": "6b17f807cd22167ed8d14466",
-            "label": "Kampagne"
-          }
-        ],
-        "blockType": "checkboxGroup"
-      },
-      {
-        "id": "6b17f807cd22167ed8d1446b",
-        "name": "zeitraum",
-        "label": "Wann soll das Projekt idealerweise umgesetzt werden?",
-        "width": null,
-        "required": true,
-        "blockName": null,
-        "options": [
-          {
-            "id": "6b17f807cd22167ed8d14468",
-            "label": "Es ist dringend"
-          },
-          {
-            "id": "6b17f807cd22167ed8d14469",
-            "label": "Normal, so in 2 - 6 Monaten"
-          },
-          {
-            "id": "6b17f807cd22167ed8d1446a",
-            "label": "Wir haben noch ca. 6 Monate Zeit"
-          }
-        ],
-        "blockType": "checkboxGroup"
-      },
-      {
-        "id": "6b17f807cd22167ed8d1446c",
-        "message": {
-          "root": {
-            "type": "root",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "type": "paragraph",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer ",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  },
-                  {
-                    "id": "6b17f806cd22167ed8d14454",
-                    "type": "link",
-                    "fields": {
-                      "url": "/datenschutz/",
-                      "newTab": false,
-                      "linkType": "custom"
-                    },
-                    "format": "",
-                    "indent": 0,
-                    "version": 3,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Datenschutzerklärung",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": null
-                  },
-                  {
-                    "mode": "normal",
-                    "text": ".",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": null,
-                "textStyle": "",
-                "textFormat": 0
-              }
-            ],
-            "direction": null
-          }
-        },
-        "blockName": null,
-        "blockType": "message"
-      },
-      {
-        "id": "6b17f807cd22167ed8d1446d",
-        "name": "datenschutz",
-        "label": "Ich habe die Datenschutzbestimmungen gelesen und akzeptiere diese.",
-        "width": 100,
-        "required": true,
-        "defaultValue": null,
-        "blockName": null,
-        "blockType": "checkbox"
-      }
-    ],
-    "submitButtonLabel": "Senden",
-    "confirmationType": "message",
-    "confirmationMessage": {
-      "root": {
-        "type": "root",
-        "format": "",
-        "indent": 0,
-        "version": 1,
-        "children": [
-          {
-            "type": "paragraph",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "mode": "normal",
-                "text": "Vielen Dank für Ihre Anfrage! Wir melden uns in Kürze, um ein unverbindliches Erstgespräch zu vereinbaren.",
-                "type": "text",
-                "style": "",
-                "detail": 0,
-                "format": 0,
-                "version": 1
-              }
-            ],
-            "direction": null,
-            "textStyle": "",
-            "textFormat": 0
-          }
-        ],
-        "direction": null
-      }
-    },
-    "redirect": {
-      "url": null
-    },
-    "updatedAt": "2026-12-08T12:28:55.130Z",
-    "createdAt": "2026-12-08T12:23:57.804Z",
-    "emails": []
-  },
-  {
-    "id": 1,
-    "title": "Kontakt",
-    "fields": [
-      {
-        "id": "6b17f806cd22167ed8d14456",
-        "name": "unternehmen",
-        "label": "Unternehmen",
-        "width": 100,
-        "defaultValue": null,
-        "required": null,
-        "blockName": null,
-        "blockType": "text"
-      },
-      {
-        "id": "6b17f806cd22167ed8d14457",
-        "name": "name",
-        "label": "Name",
-        "width": 50,
-        "defaultValue": null,
-        "required": true,
-        "blockName": null,
-        "blockType": "text"
-      },
-      {
-        "id": "6b17f806cd22167ed8d14458",
-        "name": "email",
-        "label": "E-Mail-Adresse",
-        "width": 50,
-        "required": true,
-        "blockName": null,
-        "blockType": "email"
-      },
-      {
-        "id": "6b17f806cd22167ed8d14459",
-        "name": "telefon",
-        "label": "Telefonnummer",
-        "width": 50,
-        "defaultValue": null,
-        "required": true,
-        "blockName": null,
-        "blockType": "text"
-      },
-      {
-        "id": "6b17f806cd22167ed8d1445a",
-        "name": "nachricht",
-        "label": "Nachricht",
-        "width": 100,
-        "defaultValue": null,
-        "required": true,
-        "blockName": null,
-        "blockType": "textarea"
-      },
-      {
-        "id": "6b17f806cd22167ed8d1445b",
-        "message": {
-          "root": {
-            "type": "root",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "type": "paragraph",
-                "format": "",
-                "indent": 0,
-                "version": 1,
-                "children": [
-                  {
-                    "mode": "normal",
-                    "text": "Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer ",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  },
-                  {
-                    "id": "6b17f806cd22167ed8d14453",
-                    "type": "link",
-                    "fields": {
-                      "url": "/datenschutz/",
-                      "newTab": false,
-                      "linkType": "custom"
-                    },
-                    "format": "",
-                    "indent": 0,
-                    "version": 3,
-                    "children": [
-                      {
-                        "mode": "normal",
-                        "text": "Datenschutzerklärung",
-                        "type": "text",
-                        "style": "",
-                        "detail": 0,
-                        "format": 0,
-                        "version": 1
-                      }
-                    ],
-                    "direction": null
-                  },
-                  {
-                    "mode": "normal",
-                    "text": ".",
-                    "type": "text",
-                    "style": "",
-                    "detail": 0,
-                    "format": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": null,
-                "textStyle": "",
-                "textFormat": 0
-              }
-            ],
-            "direction": null
-          }
-        },
-        "blockName": null,
-        "blockType": "message"
-      },
-      {
-        "id": "6b17f806cd22167ed8d1445c",
-        "name": "datenschutz",
-        "label": "Ich habe die Datenschutzbestimmungen gelesen und akzeptiere diese.",
-        "width": 100,
-        "required": true,
-        "defaultValue": null,
-        "blockName": null,
-        "blockType": "checkbox"
-      }
-    ],
-    "submitButtonLabel": "Senden",
-    "confirmationType": "message",
-    "confirmationMessage": {
-      "root": {
-        "type": "root",
-        "format": "",
-        "indent": 0,
-        "version": 1,
-        "children": [
-          {
-            "type": "paragraph",
-            "format": "",
-            "indent": 0,
-            "version": 1,
-            "children": [
-              {
-                "mode": "normal",
-                "text": "Vielen Dank für Ihre Nachricht! Wir melden uns so schnell wie möglich bei Ihnen.",
-                "type": "text",
-                "style": "",
-                "detail": 0,
-                "format": 0,
-                "version": 1
-              }
-            ],
-            "direction": null,
-            "textStyle": "",
-            "textFormat": 0
-          }
-        ],
-        "direction": null
-      }
-    },
-    "redirect": {
-      "url": null
-    },
-    "updatedAt": "2026-12-08T12:28:54.611Z",
-    "createdAt": "2026-12-08T12:23:57.537Z",
-    "emails": []
-  }
+	{
+		"id": 4,
+		"title": "Newsletteranmeldung",
+		"fields": [
+			{
+				"id": "6b17f808cd22167ed8d1447b",
+				"message": {
+					"root": {
+						"type": "root",
+						"format": "",
+						"indent": 0,
+						"version": 1,
+						"children": [
+							{
+								"type": "paragraph",
+								"format": "",
+								"indent": 0,
+								"version": 1,
+								"children": [
+									{
+										"mode": "normal",
+										"text": "Neuigkeiten aus der Agentur, Einblicke in aktuelle Projekte und die nächsten Termine für Linsen mit Spätzle – direkt in Ihr Postfach.",
+										"type": "text",
+										"style": "",
+										"detail": 0,
+										"format": 0,
+										"version": 1
+									}
+								],
+								"direction": null,
+								"textStyle": "",
+								"textFormat": 0
+							}
+						],
+						"direction": null
+					}
+				},
+				"blockName": null,
+				"blockType": "message"
+			},
+			{
+				"id": "6b17f808cd22167ed8d1447c",
+				"name": "email",
+				"label": "E-Mail-Adresse",
+				"width": 100,
+				"required": true,
+				"blockName": null,
+				"blockType": "email"
+			},
+			{
+				"id": "6b17f808cd22167ed8d1447f",
+				"name": "themen",
+				"label": "Themen",
+				"width": null,
+				"required": null,
+				"blockName": null,
+				"options": [
+					{
+						"id": "6b17f808cd22167ed8d1447d",
+						"label": "Agentur-News"
+					},
+					{
+						"id": "6b17f808cd22167ed8d1447e",
+						"label": "Linsen mit Spätzle"
+					}
+				],
+				"blockType": "checkboxGroup"
+			}
+		],
+		"submitButtonLabel": "Anmelden",
+		"confirmationType": "message",
+		"confirmationMessage": {
+			"root": {
+				"type": "root",
+				"format": "",
+				"indent": 0,
+				"version": 1,
+				"children": [
+					{
+						"type": "paragraph",
+						"format": "",
+						"indent": 0,
+						"version": 1,
+						"children": [
+							{
+								"mode": "normal",
+								"text": "Vielen Dank! Bitte bestätigen Sie Ihre Anmeldung über den Link in der E-Mail, die wir Ihnen gerade geschickt haben.",
+								"type": "text",
+								"style": "",
+								"detail": 0,
+								"format": 0,
+								"version": 1
+							}
+						],
+						"direction": null,
+						"textStyle": "",
+						"textFormat": 0
+					}
+				],
+				"direction": null
+			}
+		},
+		"redirect": {
+			"url": null
+		},
+		"updatedAt": "2026-12-08T12:28:56.241Z",
+		"createdAt": "2026-12-08T12:23:58.401Z",
+		"emails": []
+	},
+	{
+		"id": 3,
+		"title": "Linsenessen Anmeldung",
+		"fields": [
+			{
+				"id": "6b17f807cd22167ed8d1446e",
+				"name": "unternehmen",
+				"label": "Unternehmen",
+				"width": 50,
+				"defaultValue": null,
+				"required": null,
+				"blockName": null,
+				"blockType": "text"
+			},
+			{
+				"id": "6b17f807cd22167ed8d1446f",
+				"name": "email",
+				"label": "E-Mail Adresse",
+				"width": 50,
+				"required": true,
+				"blockName": null,
+				"blockType": "email"
+			},
+			{
+				"id": "6b17f807cd22167ed8d14470",
+				"name": "vorname",
+				"label": "Vorname",
+				"width": 50,
+				"defaultValue": null,
+				"required": true,
+				"blockName": null,
+				"blockType": "text"
+			},
+			{
+				"id": "6b17f807cd22167ed8d14471",
+				"name": "nachname",
+				"label": "Nachname",
+				"width": 50,
+				"defaultValue": null,
+				"required": true,
+				"blockName": null,
+				"blockType": "text"
+			},
+			{
+				"id": "6b17f807cd22167ed8d14476",
+				"name": "termine",
+				"label": "Terminauswahl",
+				"width": null,
+				"required": true,
+				"blockName": null,
+				"options": [
+					{
+						"id": "6b17f807cd22167ed8d14472",
+						"label": "Mittwoch, 02. Dezember 2026"
+					},
+					{
+						"id": "6b17f807cd22167ed8d14473",
+						"label": "Mittwoch, 24. Februar 2027"
+					},
+					{
+						"id": "6b17f807cd22167ed8d14474",
+						"label": "Dienstag, 06. April 2027"
+					},
+					{
+						"id": "6b17f807cd22167ed8d14475",
+						"label": "Mittwoch, 12. Mai 2027"
+					}
+				],
+				"blockType": "checkboxGroup"
+			},
+			{
+				"id": "6b17f807cd22167ed8d14477",
+				"name": "anmerkungen",
+				"label": "Sonstige Anmerkungen",
+				"width": 100,
+				"defaultValue": null,
+				"required": null,
+				"blockName": null,
+				"blockType": "textarea"
+			},
+			{
+				"id": "6b17f807cd22167ed8d14478",
+				"message": {
+					"root": {
+						"type": "root",
+						"format": "",
+						"indent": 0,
+						"version": 1,
+						"children": [
+							{
+								"type": "paragraph",
+								"format": "",
+								"indent": 0,
+								"version": 1,
+								"children": [
+									{
+										"mode": "normal",
+										"text": "Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer ",
+										"type": "text",
+										"style": "",
+										"detail": 0,
+										"format": 0,
+										"version": 1
+									},
+									{
+										"id": "6b17f806cd22167ed8d14455",
+										"type": "link",
+										"fields": {
+											"url": "/datenschutz/",
+											"newTab": false,
+											"linkType": "custom"
+										},
+										"format": "",
+										"indent": 0,
+										"version": 3,
+										"children": [
+											{
+												"mode": "normal",
+												"text": "Datenschutzerklärung",
+												"type": "text",
+												"style": "",
+												"detail": 0,
+												"format": 0,
+												"version": 1
+											}
+										],
+										"direction": null
+									},
+									{
+										"mode": "normal",
+										"text": ".",
+										"type": "text",
+										"style": "",
+										"detail": 0,
+										"format": 0,
+										"version": 1
+									}
+								],
+								"direction": null,
+								"textStyle": "",
+								"textFormat": 0
+							}
+						],
+						"direction": null
+					}
+				},
+				"blockName": null,
+				"blockType": "message"
+			},
+			{
+				"id": "6b17f807cd22167ed8d14479",
+				"name": "datenschutz",
+				"label": "Ich habe die Datenschutzbestimmungen gelesen und akzeptiere diese.",
+				"width": 100,
+				"required": true,
+				"defaultValue": null,
+				"blockName": null,
+				"blockType": "checkbox"
+			},
+			{
+				"id": "6b17f807cd22167ed8d1447a",
+				"message": {
+					"root": {
+						"type": "root",
+						"format": "",
+						"indent": 0,
+						"version": 1,
+						"children": [
+							{
+								"type": "paragraph",
+								"format": "",
+								"indent": 0,
+								"version": 1,
+								"children": [
+									{
+										"mode": "normal",
+										"text": "Die Teilnahmeplätze sind begrenzt. Nach dem Absenden des Formulars erhältst du eine Bestätigung per E-Mail. Erst mit dieser Bestätigung ist deine Anmeldung verbindlich. Sollte es aufgrund unvorhergesehener Umstände (z. B. Krankheit) zu Änderungen oder Absagen kommen, informieren wir dich rechtzeitig. Gleiches gilt, falls ein Termin bereits ausgebucht ist oder nicht stattfinden kann.",
+										"type": "text",
+										"style": "",
+										"detail": 0,
+										"format": 0,
+										"version": 1
+									}
+								],
+								"direction": null,
+								"textStyle": "",
+								"textFormat": 0
+							},
+							{
+								"type": "paragraph",
+								"format": "",
+								"indent": 0,
+								"version": 1,
+								"children": [
+									{
+										"mode": "normal",
+										"text": "Wir weisen darauf hin, dass während der Veranstaltung Foto- und Videoaufnahmen gemacht werden. Diese können in Zusammenhang mit der Berichterstattung über die Veranstaltung auf unserer Internetseite, auf Social Media-Kanälen und in der regionalen Presse veröffentlicht werden, um über diese Veranstaltung öffentlichkeitswirksam zu informieren. Wenn du nicht fotografiert oder gefilmt werden möchtest, sprich uns bitte vor oder während der Veranstaltung an, damit dein Wunsch berücksichtigt werden kann.",
+										"type": "text",
+										"style": "",
+										"detail": 0,
+										"format": 0,
+										"version": 1
+									}
+								],
+								"direction": null,
+								"textStyle": "",
+								"textFormat": 0
+							}
+						],
+						"direction": null
+					}
+				},
+				"blockName": null,
+				"blockType": "message"
+			}
+		],
+		"submitButtonLabel": "Senden",
+		"confirmationType": "message",
+		"confirmationMessage": {
+			"root": {
+				"type": "root",
+				"format": "",
+				"indent": 0,
+				"version": 1,
+				"children": [
+					{
+						"type": "paragraph",
+						"format": "",
+						"indent": 0,
+						"version": 1,
+						"children": [
+							{
+								"mode": "normal",
+								"text": "Danke für deine Anmeldung! Du erhältst in Kürze eine Bestätigung per E-Mail.",
+								"type": "text",
+								"style": "",
+								"detail": 0,
+								"format": 0,
+								"version": 1
+							}
+						],
+						"direction": null,
+						"textStyle": "",
+						"textFormat": 0
+					}
+				],
+				"direction": null
+			}
+		},
+		"redirect": {
+			"url": null
+		},
+		"updatedAt": "2026-12-08T12:28:55.683Z",
+		"createdAt": "2026-12-08T12:23:58.095Z",
+		"emails": []
+	},
+	{
+		"id": 2,
+		"title": "Projektanfrage",
+		"fields": [
+			{
+				"id": "6b17f807cd22167ed8d1445d",
+				"name": "unternehmen",
+				"label": "Unternehmen",
+				"width": 100,
+				"defaultValue": null,
+				"required": null,
+				"blockName": null,
+				"blockType": "text"
+			},
+			{
+				"id": "6b17f807cd22167ed8d1445e",
+				"name": "name",
+				"label": "Name",
+				"width": 50,
+				"defaultValue": null,
+				"required": true,
+				"blockName": null,
+				"blockType": "text"
+			},
+			{
+				"id": "6b17f807cd22167ed8d1445f",
+				"name": "email",
+				"label": "E-Mail-Adresse",
+				"width": 50,
+				"required": true,
+				"blockName": null,
+				"blockType": "email"
+			},
+			{
+				"id": "6b17f807cd22167ed8d14460",
+				"name": "telefon",
+				"label": "Telefonnummer",
+				"width": 50,
+				"defaultValue": null,
+				"required": false,
+				"blockName": null,
+				"blockType": "text"
+			},
+			{
+				"id": "6b17f807cd22167ed8d14461",
+				"name": "beschreibung",
+				"label": "Kurze Beschreibung",
+				"width": 100,
+				"defaultValue": null,
+				"required": null,
+				"blockName": null,
+				"blockType": "textarea"
+			},
+			{
+				"id": "6b17f807cd22167ed8d14467",
+				"name": "projektart",
+				"label": "Welche Art von Projekt planen Sie?",
+				"width": null,
+				"required": true,
+				"blockName": null,
+				"options": [
+					{
+						"id": "6b17f807cd22167ed8d14462",
+						"label": "Marke & Strategie"
+					},
+					{
+						"id": "6b17f807cd22167ed8d14463",
+						"label": "Corporate Design"
+					},
+					{
+						"id": "6b17f807cd22167ed8d14464",
+						"label": "Brand Design"
+					},
+					{
+						"id": "6b17f807cd22167ed8d14465",
+						"label": "Web UX/UI"
+					},
+					{
+						"id": "6b17f807cd22167ed8d14466",
+						"label": "Kampagne"
+					}
+				],
+				"blockType": "checkboxGroup"
+			},
+			{
+				"id": "6b17f807cd22167ed8d1446b",
+				"name": "zeitraum",
+				"label": "Wann soll das Projekt idealerweise umgesetzt werden?",
+				"width": null,
+				"required": true,
+				"blockName": null,
+				"options": [
+					{
+						"id": "6b17f807cd22167ed8d14468",
+						"label": "Es ist dringend"
+					},
+					{
+						"id": "6b17f807cd22167ed8d14469",
+						"label": "Normal, so in 2 - 6 Monaten"
+					},
+					{
+						"id": "6b17f807cd22167ed8d1446a",
+						"label": "Wir haben noch ca. 6 Monate Zeit"
+					}
+				],
+				"blockType": "checkboxGroup"
+			},
+			{
+				"id": "6b17f807cd22167ed8d1446c",
+				"message": {
+					"root": {
+						"type": "root",
+						"format": "",
+						"indent": 0,
+						"version": 1,
+						"children": [
+							{
+								"type": "paragraph",
+								"format": "",
+								"indent": 0,
+								"version": 1,
+								"children": [
+									{
+										"mode": "normal",
+										"text": "Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer ",
+										"type": "text",
+										"style": "",
+										"detail": 0,
+										"format": 0,
+										"version": 1
+									},
+									{
+										"id": "6b17f806cd22167ed8d14454",
+										"type": "link",
+										"fields": {
+											"url": "/datenschutz/",
+											"newTab": false,
+											"linkType": "custom"
+										},
+										"format": "",
+										"indent": 0,
+										"version": 3,
+										"children": [
+											{
+												"mode": "normal",
+												"text": "Datenschutzerklärung",
+												"type": "text",
+												"style": "",
+												"detail": 0,
+												"format": 0,
+												"version": 1
+											}
+										],
+										"direction": null
+									},
+									{
+										"mode": "normal",
+										"text": ".",
+										"type": "text",
+										"style": "",
+										"detail": 0,
+										"format": 0,
+										"version": 1
+									}
+								],
+								"direction": null,
+								"textStyle": "",
+								"textFormat": 0
+							}
+						],
+						"direction": null
+					}
+				},
+				"blockName": null,
+				"blockType": "message"
+			},
+			{
+				"id": "6b17f807cd22167ed8d1446d",
+				"name": "datenschutz",
+				"label": "Ich habe die Datenschutzbestimmungen gelesen und akzeptiere diese.",
+				"width": 100,
+				"required": true,
+				"defaultValue": null,
+				"blockName": null,
+				"blockType": "checkbox"
+			}
+		],
+		"submitButtonLabel": "Senden",
+		"confirmationType": "message",
+		"confirmationMessage": {
+			"root": {
+				"type": "root",
+				"format": "",
+				"indent": 0,
+				"version": 1,
+				"children": [
+					{
+						"type": "paragraph",
+						"format": "",
+						"indent": 0,
+						"version": 1,
+						"children": [
+							{
+								"mode": "normal",
+								"text": "Vielen Dank für Ihre Anfrage! Wir melden uns in Kürze, um ein unverbindliches Erstgespräch zu vereinbaren.",
+								"type": "text",
+								"style": "",
+								"detail": 0,
+								"format": 0,
+								"version": 1
+							}
+						],
+						"direction": null,
+						"textStyle": "",
+						"textFormat": 0
+					}
+				],
+				"direction": null
+			}
+		},
+		"redirect": {
+			"url": null
+		},
+		"updatedAt": "2026-12-08T12:28:55.130Z",
+		"createdAt": "2026-12-08T12:23:57.804Z",
+		"emails": []
+	},
+	{
+		"id": 1,
+		"title": "Kontakt",
+		"fields": [
+			{
+				"id": "6b17f806cd22167ed8d14456",
+				"name": "unternehmen",
+				"label": "Unternehmen",
+				"width": 100,
+				"defaultValue": null,
+				"required": null,
+				"blockName": null,
+				"blockType": "text"
+			},
+			{
+				"id": "6b17f806cd22167ed8d14457",
+				"name": "name",
+				"label": "Name",
+				"width": 50,
+				"defaultValue": null,
+				"required": true,
+				"blockName": null,
+				"blockType": "text"
+			},
+			{
+				"id": "6b17f806cd22167ed8d14458",
+				"name": "email",
+				"label": "E-Mail-Adresse",
+				"width": 50,
+				"required": true,
+				"blockName": null,
+				"blockType": "email"
+			},
+			{
+				"id": "6b17f806cd22167ed8d14459",
+				"name": "telefon",
+				"label": "Telefonnummer",
+				"width": 50,
+				"defaultValue": null,
+				"required": false,
+				"blockName": null,
+				"blockType": "text"
+			},
+			{
+				"id": "6b17f806cd22167ed8d1445a",
+				"name": "nachricht",
+				"label": "Nachricht",
+				"width": 100,
+				"defaultValue": null,
+				"required": true,
+				"blockName": null,
+				"blockType": "textarea"
+			},
+			{
+				"id": "6b17f806cd22167ed8d1445b",
+				"message": {
+					"root": {
+						"type": "root",
+						"format": "",
+						"indent": 0,
+						"version": 1,
+						"children": [
+							{
+								"type": "paragraph",
+								"format": "",
+								"indent": 0,
+								"version": 1,
+								"children": [
+									{
+										"mode": "normal",
+										"text": "Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer ",
+										"type": "text",
+										"style": "",
+										"detail": 0,
+										"format": 0,
+										"version": 1
+									},
+									{
+										"id": "6b17f806cd22167ed8d14453",
+										"type": "link",
+										"fields": {
+											"url": "/datenschutz/",
+											"newTab": false,
+											"linkType": "custom"
+										},
+										"format": "",
+										"indent": 0,
+										"version": 3,
+										"children": [
+											{
+												"mode": "normal",
+												"text": "Datenschutzerklärung",
+												"type": "text",
+												"style": "",
+												"detail": 0,
+												"format": 0,
+												"version": 1
+											}
+										],
+										"direction": null
+									},
+									{
+										"mode": "normal",
+										"text": ".",
+										"type": "text",
+										"style": "",
+										"detail": 0,
+										"format": 0,
+										"version": 1
+									}
+								],
+								"direction": null,
+								"textStyle": "",
+								"textFormat": 0
+							}
+						],
+						"direction": null
+					}
+				},
+				"blockName": null,
+				"blockType": "message"
+			},
+			{
+				"id": "6b17f806cd22167ed8d1445c",
+				"name": "datenschutz",
+				"label": "Ich habe die Datenschutzbestimmungen gelesen und akzeptiere diese.",
+				"width": 100,
+				"required": true,
+				"defaultValue": null,
+				"blockName": null,
+				"blockType": "checkbox"
+			}
+		],
+		"submitButtonLabel": "Senden",
+		"confirmationType": "message",
+		"confirmationMessage": {
+			"root": {
+				"type": "root",
+				"format": "",
+				"indent": 0,
+				"version": 1,
+				"children": [
+					{
+						"type": "paragraph",
+						"format": "",
+						"indent": 0,
+						"version": 1,
+						"children": [
+							{
+								"mode": "normal",
+								"text": "Vielen Dank für Ihre Nachricht! Wir melden uns so schnell wie möglich bei Ihnen.",
+								"type": "text",
+								"style": "",
+								"detail": 0,
+								"format": 0,
+								"version": 1
+							}
+						],
+						"direction": null,
+						"textStyle": "",
+						"textFormat": 0
+					}
+				],
+				"direction": null
+			}
+		},
+		"redirect": {
+			"url": null
+		},
+		"updatedAt": "2026-12-08T12:28:54.611Z",
+		"createdAt": "2026-12-08T12:23:57.537Z",
+		"emails": []
+	}
 ]

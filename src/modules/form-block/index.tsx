@@ -13,7 +13,9 @@ export default function FormBlockModule({
 	appearance,
 	context: _context,
 	...props
-}: Omit<FormBlock, '_type' | 'form'> & { form?: FormDocument | null } & ModuleBaseProps) {
+}: Omit<FormBlock, '_type' | 'form'> & {
+	form?: FormDocument | null
+} & ModuleBaseProps) {
 	if (!form?._id) return null
 
 	const isCard = stegaClean(appearance) === 'card'
@@ -24,7 +26,7 @@ export default function FormBlockModule({
 			<div className="wp-row">
 				<div
 					className={cn(
-						'relative overflow-hidden',
+						'relative',
 						isCard && 'page-bg-form-card px-6 py-12 md:px-12 md:py-16',
 					)}
 				>
@@ -32,7 +34,9 @@ export default function FormBlockModule({
 					<div className="relative z-0 grid grid-cols-2 gap-8 md:grid-cols-12">
 						{hasIntro ? (
 							<div className="col-span-2 flex flex-col gap-4 md:col-span-4">
-								{heading ? <h2 className="page-h2-balance">{heading}</h2> : null}
+								{heading ? (
+									<h2 className="page-h2-balance">{heading}</h2>
+								) : null}
 								<RichText value={intro} />
 							</div>
 						) : null}

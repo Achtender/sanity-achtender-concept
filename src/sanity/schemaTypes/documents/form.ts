@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
 import { RxInput } from 'react-icons/rx'
+import { HONEYPOT_FIELD } from '@/ui/forms/config'
 import { richTextField } from '../fragments/fields'
 
 const kinds = [
@@ -28,6 +29,22 @@ export default defineType({
 			title: 'Titel',
 			type: 'string',
 			validation: (Rule) => Rule.required(),
+		}),
+		defineField({
+			name: 'sendToNewsletter',
+			title: 'Anmeldungen an das Newsletter-Tool senden',
+			description:
+				'E-Mail-Adresse und ausgewählte Optionen werden an das Newsletter-Tool übergeben, das die Bestätigungs-E-Mail (Double-Opt-in) verschickt. Diese Anmeldungen erscheinen nicht unter „Formular-Eingänge“.',
+			type: 'boolean',
+			initialValue: false,
+			validation: (Rule) =>
+				Rule.custom((enabled, context) => {
+					if (!enabled) return true
+					const fields = (context.document?.fields ?? []) as { kind?: string }[]
+					return fields.some((field) => field.kind === 'email')
+						? true
+						: 'Das Formular braucht ein Feld der Art „E-Mail“.'
+				}),
 		}),
 		defineField({
 			name: 'fields',
@@ -60,6 +77,9 @@ export default defineType({
 									if (!name) return 'Bitte einen technischen Namen angeben.'
 									if (!/^[a-z][a-z0-9_-]*$/.test(name)) {
 										return 'Nur Kleinbuchstaben, Ziffern, „-“ und „_“, beginnend mit einem Buchstaben.'
+									}
+									if (name === HONEYPOT_FIELD) {
+										return `„${HONEYPOT_FIELD}“ ist für den Spamschutz reserviert.`
 									}
 									const fields = (context.document?.fields ?? []) as {
 										_key?: string
